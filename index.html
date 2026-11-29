@@ -1,431 +1,2096 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2563EB">
-<title>منصة إدارة إيواءات دير البلح | التدقيق والمطابقة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('family-match-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة إدارة إيواءات دير البلح</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
-:root{--navy:#e8f2fc;--blue:#6ba6df;--bg:#f8fbff;--ink:#172b40;--muted:#465b70;--line:#d5e0ec;--white:#fff;--green:#176b4e;--amber:#855000;--red:#a62632}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#edf5fd;color:#18344e;padding:22px 15px;border-left:1px solid #dce9f6}.brand{display:flex;gap:12px;align-items:center;padding:0 5px 24px;border-bottom:1px solid #d5e4f3}.logo{width:45px;height:45px;border-radius:13px;background:#d9ebfc;color:#3d78b0;display:grid;place-items:center;font-size:23px}.brand h1{font-size:16px;margin:0 0 5px}.brand small{color:#405c76;font-weight:600}.nav{padding-top:20px;display:grid;gap:7px}.nav button{background:transparent;color:#29465f;text-align:right;font-weight:700}.nav button.active,.nav button:hover{background:#d5e9fc;color:#123f6b;font-weight:800}.nav .ico{display:inline-block;width:27px}.side-note{font-size:11px;color:#718ba4;line-height:1.9;margin:28px 8px}.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.pill{background:#e7f6ef;color:var(--green);padding:7px 10px;border-radius:20px;font-size:12px}.content{padding:28px;max-width:1400px;margin:auto}.welcome{background:linear-gradient(115deg,#e8f4ff,#d9ebfc);color:#294660;border:1px solid #d5e7f8;border-radius:18px;padding:25px 28px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.welcome h2{margin:0 0 10px;font-size:24px}.welcome p{margin:0;color:#334f69;line-height:1.8;font-weight:500}.welcome .big{font-size:48px;opacity:.7;color:#76a9d8}.welcome-art{width:230px;max-width:34%;flex:0 0 230px}.welcome-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px rgba(41,76,108,.08))}strong{color:#172b40}label{color:#20384f}input,select{color:#172b40}button{font-weight:800}.top small{color:#40566c;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px}.stat .label{font-size:13px;color:#344b61;font-weight:700}.stat strong{display:block;font-size:27px;margin:12px 0 5px}.stat small{color:#465b70;font-weight:500}.panel{margin-bottom:18px}.panel h3{margin:0 0 8px;font-size:17px}.sub{font-size:13px;color:#40566c;line-height:1.8;margin:0 0 16px;font-weight:500}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.drop{border:2px dashed #b8cce0;border-radius:13px;padding:25px;text-align:center;background:#f9fbfe}.drop .symbol{font-size:34px;color:var(--blue)}.drop p{color:var(--muted);font-size:13px;line-height:1.8}.primary{background:#6ba6df;color:white}.secondary{background:#eaf1f8;color:#204b72}.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.search{border:1px solid #ced9e5;border-radius:9px;padding:11px;background:white;min-width:0;width:100%}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{padding:12px 14px;border-radius:10px;background:#fff7e6;color:#79510b;font-size:12px;line-height:1.8;margin-top:12px}.success{background:#eaf8f1;color:#166746}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line)}th{background:#eaf1f8;color:#20384f;font-weight:800}td.empty{text-align:center;color:var(--muted);padding:25px}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#fff0d7;color:#885400;font-size:11px}.hidden{display:none!important}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.section-title h2{margin:0;font-size:22px}.foot{font-size:11px;color:#40566c;text-align:center;padding:18px;font-weight:600}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:12px}.brand{padding-bottom:12px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px}.nav button{font-size:12px;padding:9px}.side-note{display:none}.top{padding:0 16px}.content{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.welcome h2{font-size:20px}.welcome .big{display:none}.welcome-art{width:155px;flex-basis:155px}}@media(max-width:480px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.top{height:60px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}}
-</style>
-<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  color-scheme: light;
-  --bg: #F5F7FB; --card: #FFFFFF; --surface: #F8FAFD;
-  --primary: #2563EB; --secondary: #0D9488; --heading: #172554;
-  --text: #29364C; --muted: #64748B; --success: #16A34A;
-  --warning: #F59E0B; --danger: #DC2626; --border: #E2E8F0;
-  --border-strong: #C9D7EA; --blue-tint: #EFF5FF; --teal-tint: #EAF9F7;
-  --green-tint: #EDF9F0; --amber-tint: #FFF7E9; --red-tint: #FFF1F0;
-  --secondary-ink: #0F766E; --success-ink: #15803D; --warning-ink: #985700;
-  --shadow: 0 12px 36px rgba(25, 46, 94, .055);
-  --line: var(--border); --ink: var(--text); --green: var(--success-ink);
-  --amber: var(--warning-ink); --red: var(--danger);
+  --bg-main: #f8fbff;
+  --primary: #6ba6df;
+  --primary-light: #e8f2fc;
+  --primary-dark: #5a95ce;
+  --text-main: #172b40;
+  --text-muted: #6b7c93;
+  --border: #d5e0ec;
+  --success: #176b4e;
+  --success-light: #e6f4ee;
+  --danger: #a62632;
+  --danger-light: #fdecee;
+  --warning: #c08a2b;
+  --warning-light: #fdf5e2;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(23, 43, 64, 0.06);
+  --shadow-md: 0 4px 12px rgba(23, 43, 64, 0.08);
+  --shadow-lg: 0 10px 30px rgba(23, 43, 64, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0B1120; --card: #151F32; --surface: #1E293B;
-  --primary: #60A5FA; --secondary: #2DD4BF; --heading: #F8FAFC;
-  --text: #DCE5F2; --muted: #94A3B8; --success: #4ADE80;
-  --warning: #FBBF24; --danger: #F87171; --border: #334155;
-  --border-strong: #43536B; --blue-tint: rgba(96, 165, 250, .11);
-  --teal-tint: rgba(45, 212, 191, .10); --green-tint: rgba(74, 222, 128, .10);
-  --amber-tint: rgba(251, 191, 36, .10); --red-tint: rgba(248, 113, 113, .10);
-  --secondary-ink: #2DD4BF; --success-ink: #4ADE80; --warning-ink: #FBBF24;
-  --shadow: 0 16px 36px rgba(0, 0, 0, .13);
+body {
+  font-family: 'Tajawal', system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
 }
-body { background: var(--bg); color: var(--text); font: 400 15px/1.7 "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; transition: background-color .25s, color .25s; }
-h1, h2, h3 { font-family: Cairo, "IBM Plex Sans Arabic", sans-serif; line-height: 1.45; }
-strong, label { color: var(--heading); }
-svg { width: 19px; height: 19px; stroke-width: 1.85; flex: none; }
-button { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s; }
-button:active:not(:disabled) { transform: translateY(1px); }
-button:disabled { cursor: not-allowed; opacity: .48; box-shadow: none !important; }
-:focus-visible { outline: 3px solid rgba(37, 99, 235, .28); outline-offset: 2px; }
-[hidden] { display: none !important; }
-.shell { grid-template-columns: 255px minmax(0, 1fr); }
-.side { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 23px 15px; background: var(--card); color: var(--text); border-left: 1px solid var(--border); transition: background-color .25s, border-color .25s; }
-.brand { gap: 11px; padding: 2px 6px 23px; border-bottom: 1px solid var(--border); }
-.logo { flex: none; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(145deg, #2563EB, #0D9488); color: #fff; font-size: inherit; }
-.logo svg { width: 22px; height: 22px; }
-.brand h1 { margin: 0 0 2px; color: var(--heading); font-size: 14px; }
-.brand small { color: var(--muted); font-size: 10px; font-weight: 500; }
-.nav { gap: 5px; padding-top: 21px; }
-.nav button { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 9px 13px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
-.nav button svg { width: 18px; height: 18px; }
-.nav button:hover { background: var(--surface); color: var(--heading); }
-.nav button.active { border-color: var(--border); background: var(--blue-tint); color: var(--primary); box-shadow: inset -3px 0 var(--primary); font-weight: 700; }
-.side-note { display: flex; gap: 9px; align-items: flex-start; padding: 12px; margin: 28px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 11px; }
-.side-note svg { width: 17px; height: 17px; margin-top: 2px; color: var(--secondary); }
-.main { min-width: 0; }
-.top { position: sticky; z-index: 10; top: 0; height: 76px; padding: 0 30px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: 0 3px 14px rgba(25, 46, 94, .025); transition: background-color .25s, border-color .25s; }
-.top #topTitle { color: var(--heading); font-family: Cairo, sans-serif; font-size: 16px; }
-.top small { color: var(--muted); font-size: 11px; font-weight: 500; }
-.top-actions { display: flex; align-items: center; gap: 10px; }
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: var(--green-tint); color: var(--success-ink); border: 1px solid var(--success); font-weight: 700; white-space: nowrap; }
-.pill svg { width: 15px; height: 15px; }
-.theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--heading); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.theme-toggle:hover { border-color: var(--primary); background: var(--blue-tint); }
-.theme-icon { display: inline-flex; align-items: center; }
-.theme-icon svg { width: 17px; height: 17px; color: var(--primary); }
-.moon-icon, :root[data-theme="dark"] .sun-icon { display: none; }
-:root[data-theme="dark"] .moon-icon { display: inline-flex; }
-.content { max-width: 1440px; padding: 27px 30px 48px; }
-.welcome { position: relative; overflow: hidden; min-height: 182px; padding: 27px 30px; border: 0; border-radius: 18px; background: linear-gradient(112deg, #172B78 4%, #2458B9 54%, #0D8C92 105%); color: #fff; box-shadow: var(--shadow); }
-:root[data-theme="dark"] .welcome { background: linear-gradient(112deg, #101C3B 4%, #153C71 54%, #0C6267 105%); }
-.welcome::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 70% 0%, rgba(180, 245, 239, .17), transparent 35%); }
-.welcome h2 { position: relative; z-index: 1; color: #fff; font-size: 24px; font-weight: 800; }
-.welcome p { position: relative; z-index: 1; max-width: 560px; color: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 500; }
-.welcome-art { position: relative; z-index: 1; }
-.welcome-art svg { filter: drop-shadow(0 9px 16px rgba(0, 21, 60, .2)); }
-.stats { gap: 14px; }
-.stat, .panel { border: 1px solid var(--border); border-radius: 15px; background: var(--card); box-shadow: var(--shadow); transition: background-color .25s, border-color .25s; }
-.stat { position: relative; overflow: hidden; padding: 19px; }
-.stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--stat-accent); }
-.stat:nth-child(1) { --stat-accent: var(--primary); }
-.stat:nth-child(2) { --stat-accent: var(--warning); }
-.stat:nth-child(3) { --stat-accent: var(--secondary); }
-.stat:nth-child(4) { --stat-accent: var(--danger); }
-.stat .label { color: var(--muted); font-size: 12px; }
-.stat strong { margin: 10px 0 2px; color: var(--stat-accent); font: 800 29px/1.4 Cairo, sans-serif; font-variant-numeric: tabular-nums; }
-.stat small { color: var(--muted); font-size: 11px; }
-.panel { padding: 22px; }
-.dashboard-tag { margin-top: 13px; }
-.panel h3 { color: var(--heading); font-size: 17px; }
-.sub { color: var(--muted); font-size: 13px; font-weight: 400; }
-.drop { border-color: var(--border-strong); border-radius: 13px; background: var(--surface); transition: background-color .2s, border-color .2s; }
-.drop:hover { border-color: var(--primary); background: var(--blue-tint); }
-.drop .symbol { color: var(--primary); }
-.drop .symbol svg { width: 30px; height: 30px; }
-.drop p { color: var(--muted); }
-.drop input[type=file] { color: var(--text); }
-.primary, .secondary, .danger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; }
-.primary { background: #2563EB; color: #fff; }
-.primary:hover:not(:disabled) { background: #1D4ED8; box-shadow: 0 8px 18px rgba(37, 99, 235, .22); transform: translateY(-1px); }
-.secondary { border-color: var(--border); background: var(--blue-tint); color: var(--primary); }
-.secondary:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
-.danger { background: var(--red-tint); color: var(--danger); }
-.actions { gap: 10px; }
-.field label { color: var(--heading); font-size: 12px; }
-.field input, .field select, .search { min-height: 44px; border-color: var(--border-strong); border-radius: 10px; background: var(--card); color: var(--text); }
-.field select:disabled { background: var(--surface); color: var(--muted); }
-.field input:focus, .field select:focus, .search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); }
-.notice { border: 1px solid var(--warning); background: var(--amber-tint); color: var(--warning-ink); font-size: 12px; }
-.notice.success { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
-.tablewrap { border: 1px solid var(--border); border-radius: 10px; scrollbar-color: var(--border-strong) transparent; }
-table { min-width: 580px; color: var(--text); }
-th, td { border-bottom-color: var(--border); }
-th { background: var(--surface); color: var(--heading); }
-tbody tr:nth-child(even) { background: var(--surface); }
-tbody tr:hover { background: var(--blue-tint); }
-.tag { border: 1px solid var(--warning); background: var(--amber-tint); color: var(--warning-ink); }
-.section-title h2 { color: var(--heading); font-size: 22px; }
-.foot { color: var(--muted); font-weight: 400; }
-@media (max-width: 1050px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 900px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; min-width: 0; height: auto; overflow: visible; padding: 12px 17px 8px; border-left: 0; border-bottom: 1px solid var(--border); }
-  .brand { padding: 0 0 10px; }
-  .nav { display: flex; min-width: 0; max-width: 100%; gap: 7px; padding: 10px 0 2px; overflow-x: auto; scrollbar-color: var(--border-strong) transparent; }
-  .nav button { flex: none; min-height: 40px; padding: 7px 11px; font-size: 11px; }
-  .side-note { display: none; }
-  .content { padding: 20px 18px 38px; }
+.hidden { display: none !important; }
+
+/* ============ Login Page ============ */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%);
 }
-@media (max-width: 600px) {
-  .top { min-height: 66px; height: auto; padding: 9px 16px; }
-  .top #topTitle { font-size: 14px; }
-  .top small { font-size: 10px; }
-  .pill { display: none; }
-  .theme-toggle { padding: 8px; }
-  .theme-toggle > span:last-child { display: none; }
-  .content { padding: 16px 14px 34px; }
-  .welcome { padding: 22px; }
-  .welcome h2 { font-size: 20px; }
-  .welcome-art { display: none; }
-  .stat { padding: 15px; }
-  .stat strong { font-size: 25px; }
-  .columns, .grid2 { grid-template-columns: 1fr; }
-  .section-title { align-items: flex-start; flex-wrap: wrap; }
-  .actions button { max-width: 100%; }
+.login-container {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--border);
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.login-header { text-align: center; margin-bottom: 32px; }
+.login-logo {
+  width: 96px;
+  height: 96px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 3px solid var(--primary);
+  font-size: 48px;
+}
+.login-title { color: var(--text-main); font-size: 24px; font-weight: 700; margin: 0 0 8px; }
+.login-subtitle { color: var(--primary); font-size: 15px; margin: 0; }
+.login-form { display: flex; flex-direction: column; gap: 20px; }
+.login-field label {
+  display: block;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.login-input-wrapper { position: relative; display: flex; align-items: center; }
+.login-input-wrapper input {
+  width: 100%;
+  padding: 14px 44px 14px 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text-main);
+  background: var(--bg-main);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.login-input-wrapper input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(107, 166, 223, 0.15);
+}
+.password-toggle {
+  position: absolute;
+  left: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--primary);
+  font-size: 18px;
+}
+.login-error {
+  background: var(--danger-light);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.login-button {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.login-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(107, 166, 223, 0.3);
+}
+.login-button:disabled { opacity: 0.7; cursor: not-allowed; }
+.login-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.login-footer {
+  text-align: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ============ App Layout ============ */
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  background: var(--white);
+  border-left: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+.sidebar-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sidebar-logo {
+  width: 44px;
+  height: 44px;
+  background: var(--primary-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.sidebar-title { font-size: 14px; font-weight: 700; }
+.sidebar-subtitle { font-size: 11px; color: var(--text-muted); }
+.sidebar-nav { padding: 16px 12px; flex: 1; }
+.sidebar-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 12px 12px 6px;
+  text-transform: uppercase;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: right;
+  transition: all 0.2s;
+  margin-bottom: 2px;
+  font-family: inherit;
+}
+.sidebar-link:hover { background: var(--primary-light); }
+.sidebar-link.active { background: var(--primary); color: var(--white); }
+.sidebar-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+.user-info {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.user-details { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 11px; color: var(--text-muted); }
+.logout-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logout-btn:hover { background: var(--danger-light); }
+
+.main-content { flex: 1; margin-right: 260px; min-height: 100vh; }
+.page-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.page-title { font-size: 20px; font-weight: 700; }
+.page-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.page-body { padding: 28px 32px; }
+
+/* ============ Cards ============ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.card-title { font-size: 16px; font-weight: 700; }
+
+/* ============ Stats ============ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.stat-icon.blue { background: var(--primary-light); }
+.stat-icon.green { background: var(--success-light); }
+.stat-icon.red { background: var(--danger-light); }
+.stat-icon.orange { background: var(--warning-light); }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.stat-value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); box-shadow: 0 4px 12px rgba(107, 166, 223, 0.3); }
+.btn-success { background: var(--success); color: var(--white); }
+.btn-success:hover:not(:disabled) { background: #135a41; }
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-danger:hover:not(:disabled) { background: #8c1f2a; }
+.btn-outline { background: var(--white); color: var(--text-main); border-color: var(--border); }
+.btn-outline:hover:not(:disabled) { background: var(--bg-main); border-color: var(--primary); color: var(--primary); }
+.btn-ghost { background: transparent; color: var(--text-main); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-main); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-lg { padding: 14px 24px; font-size: 15px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ============ Tables ============ */
+.table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table thead { background: var(--primary-light); }
+.data-table th { padding: 12px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 13px; }
+.data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.data-table tbody tr:hover { background: var(--bg-main); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+/* ============ Forms ============ */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-main);
+  background: var(--white);
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(107, 166, 223, 0.15);
+}
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.form-error { font-size: 12px; color: var(--danger); margin-top: 4px; }
+
+/* ============ Upload Zone ============ */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg-main);
+}
+.upload-zone:hover { border-color: var(--primary); background: var(--primary-light); }
+.upload-zone-icon { font-size: 48px; margin-bottom: 12px; }
+.upload-zone-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.upload-zone-hint { font-size: 13px; color: var(--text-muted); }
+
+/* ============ Badges ============ */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-success { background: var(--success-light); color: var(--success); }
+.badge-danger { background: var(--danger-light); color: var(--danger); }
+.badge-warning { background: var(--warning-light); color: var(--warning); }
+.badge-info { background: var(--primary-light); color: var(--primary); }
+.badge-neutral { background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* ============ Alerts ============ */
+.alert {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+.alert-info { background: var(--primary-light); border-color: var(--primary); color: var(--text-main); }
+.alert-warning { background: var(--warning-light); border-color: var(--warning); }
+.alert-success { background: var(--success-light); border-color: var(--success); color: var(--success); }
+.alert-danger { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+/* ============ Modal ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 43, 64, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.2s;
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title { font-size: 18px; font-weight: 700; }
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+}
+.modal-close:hover { background: var(--bg-main); color: var(--text-main); }
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+/* ============ Empty State ============ */
+.empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
+.empty-state-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.4; }
+.empty-state-title { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+.empty-state-text { font-size: 14px; }
+
+/* ============ Loading ============ */
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.loading-spinner-big {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-right: 0; }
+  .mobile-menu-btn { display: flex !important; }
+  .page-body { padding: 20px 16px; }
+  .page-header { padding: 16px 20px; }
+}
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-value { font-size: 22px; }
+  .page-title { font-size: 17px; }
+  .login-container { padding: 32px 24px; }
+  .login-title { font-size: 20px; }
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 24px;
+}
+.mobile-menu-btn:hover { background: var(--bg-main); }
+
+/* ============ Scrollbar ============ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+.fade-in { animation: fadeIn 0.3s; }
 </style>
-<style>
-.matcher { min-width: 0; }
-.matcher h2, .matcher h3 { margin: 0; color: var(--heading); }
-.match-hero { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 27px 29px; border-radius: 18px; overflow: hidden; background: linear-gradient(112deg, #172B78 4%, #2458B9 54%, #0D8C92 105%); color: #fff; box-shadow: var(--shadow); }
-:root[data-theme="dark"] .match-hero { background: linear-gradient(112deg, #101C3B 4%, #153C71 54%, #0C6267 105%); }
-.match-hero h2 { margin: 10px 0 5px; color: #fff; font-size: clamp(23px, 2.3vw, 30px); font-weight: 800; }
-.match-hero p { max-width: 610px; margin: 0; color: rgba(255,255,255,.85); font-size: 13px; line-height: 1.9; }
-.match-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 100px; background: rgba(255,255,255,.1); color: #E4FAF8; font-size: 11px; font-weight: 700; }
-.match-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8AF4DC; }
-.match-hero-steps { flex: none; width: 220px; padding: 15px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; background: rgba(6,33,75,.22); }
-.match-hero-steps strong { display: block; margin-bottom: 7px; color: #fff; font-size: 12px; }
-.match-hero-steps span { display: block; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.85); font-size: 11px; }
-.match-privacy { display: flex; align-items: center; gap: 11px; padding: 13px 16px; margin-top: 16px; border: 1px solid var(--border); border-right: 3px solid var(--secondary); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); }
-.match-privacy svg { width: 20px; height: 20px; color: var(--secondary); }
-.match-privacy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.match-privacy strong { color: var(--heading); }
-.match-section-heading { margin: 30px 0 15px; }
-.match-section-heading .match-kicker, .match-kicker { color: var(--secondary-ink); font-size: 11px; font-weight: 700; }
-.match-section-heading h2 { margin: 3px 0; font-size: 21px; font-weight: 800; }
-.match-section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
-.match-grid, .match-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.match-card, .match-stat, .match-result { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); transition: background-color .25s, border-color .25s, box-shadow .25s, transform .25s; }
-.match-card { padding: 22px; }
-.match-file-card { position: relative; overflow: hidden; }
-.match-file-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,var(--match-accent),transparent 80%); }
-.match-file-card:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(25,46,94,.11); }
-.match-base-card { --match-accent: var(--primary); --match-ink: var(--primary); --match-tint: var(--blue-tint); }
-.match-check-card { --match-accent: var(--secondary); --match-ink: var(--secondary-ink); --match-tint: var(--teal-tint); }
-.match-file-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin-bottom: 17px; }
-.match-file-title { display: flex; align-items: center; gap: 11px; }
-.match-file-icon, .match-search-icon, .match-compare-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--match-tint,var(--blue-tint)); color: var(--match-accent,var(--primary)); }
-.match-file-icon svg, .match-search-icon svg, .match-compare-icon svg { width: 22px; height: 22px; }
-.match-file-title small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
-.match-file-title h3 { font-size: 16px; }
-.match-file-tag { flex: none; padding: 4px 8px; border-radius: 7px; background: var(--match-tint); color: var(--match-ink); font-size: 10px; font-weight: 700; }
-.match-upload { position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; min-height: 151px; padding: 18px 10px; border: 1.5px dashed var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); text-align: center; cursor: pointer; transition: border-color .2s, background-color .2s; }
-.match-upload:hover, .match-upload:focus-within { border-color: var(--match-accent); background: var(--match-tint); }
-.match-upload svg { width: 22px; height: 22px; margin-bottom: 6px; color: var(--match-accent); }
-.match-upload strong { color: var(--heading); font-size: 13px; }
-.match-upload span { color: var(--muted); font-size: 11px; }
-.match-upload small { padding: 3px 8px; margin-top: 8px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); direction: ltr; font: 700 10px Arial,sans-serif; }
-.match-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.match-file-feedback { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 8px 10px; margin-top: 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
-.match-file-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--muted); }
-.match-file-card.has-file .match-file-dot { background: var(--success); box-shadow: 0 0 0 4px var(--green-tint); }
-.match-file-feedback small { display: block; color: var(--muted); font-size: 10px; line-height: 1.2; }
-.match-filename { color: var(--muted); font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
-.match-file-card.has-file .match-filename { color: var(--success-ink); }
-.match-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
-.match-field { min-width: 0; }
-.match-field label { display: block; margin-bottom: 6px; color: var(--heading); font-size: 11px; font-weight: 700; }
-.match-select { position: relative; }
-.match-select select { width: 100%; min-height: 44px; padding: 8px 11px 8px 32px; appearance: none; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); color: var(--text); font-size: 11px; text-overflow: ellipsis; }
-.match-select select:disabled { background: var(--surface); color: var(--muted); cursor: not-allowed; }
-.match-select select:focus, .matcher textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
-.match-select svg { position: absolute; inset-inline-end: 10px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.match-help { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-.match-file-help { padding-top: 11px; margin-top: 16px; border-top: 1px solid var(--border); }
-.match-search-card { margin-top: 18px; }
-.match-search-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.match-search-head h2 { font-size: 18px; }
-.match-search-head p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
-.match-search-layout { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 18px; margin-top: 17px; }
-.match-field-label { display: block; margin-bottom: 7px; color: var(--heading); font-size: 12px; font-weight: 700; }
-.matcher textarea { width: 100%; min-height: 118px; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; resize: vertical; }
-.matcher textarea::placeholder { color: var(--muted); opacity: .85; }
-.match-search-guide { padding: 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.match-search-guide svg { width: 20px; height: 20px; color: var(--secondary); }
-.match-search-guide h3 { margin: 8px 0 3px; font-size: 14px; }
-.match-search-guide p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-.match-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
-.match-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; padding: 9px 15px; border: 1px solid transparent; border-radius: 9px; font-size: 12px; font-weight: 700; }
-.match-btn svg { width: 17px; height: 17px; }
-.match-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(22,51,104,.14); }
-.match-btn:disabled { opacity: .48; }
-.match-search-btn { border-color: var(--border); background: var(--blue-tint); color: var(--primary); }
-.match-export-btn { background: #0F766E; color: #fff; }
-.match-export-btn:hover:not(:disabled) { background: #115E59; }
-.match-search-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
-.match-summary-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid; border-radius: 8px; font-size: 11px; font-weight: 600; }
-.match-summary-chip svg { width: 15px; height: 15px; }
-.match-summary-chip strong { font-size: 15px; }
-.match-summary-found { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
-.match-summary-missing { border-color: var(--warning); background: var(--amber-tint); color: var(--warning-ink); }
-.match-search-status:not(:empty) { padding: 9px 11px; margin-top: 10px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.9; overflow-wrap: anywhere; }
-.match-compare-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin-top: 18px; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(105deg,var(--blue-tint),var(--card) 55%,var(--teal-tint)); box-shadow: var(--shadow); }
-.match-compare-panel.is-ready { border-color: var(--primary); }
-.match-compare-intro { display: flex; align-items: center; gap: 11px; }
-.match-compare-intro h2 { font-size: 16px; }
-.match-compare-intro p { margin: 0; color: var(--muted); font-size: 11px; }
-.match-compare-panel .match-actions { margin: 0; flex: none; }
-.match-compare-btn { min-height: 50px; padding-inline: 19px; background: linear-gradient(115deg,#2563EB,#0D9488); color: #fff; font-size: 13px; }
-.match-reset-btn { border-color: var(--border-strong); background: var(--card); color: var(--text); }
-.match-reset-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-.match-status { display: flex; align-items: center; gap: 9px; padding: 11px 13px; margin-top: 12px; border: 1px solid; border-radius: 9px; font-size: 12px; }
-.match-status:empty { display: none; }
-.match-status svg { width: 17px; height: 17px; }
-.match-status.ok { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
-.match-status.err { border-color: var(--danger); background: var(--red-tint); color: var(--danger); }
-.match-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
-.match-stat { padding: 17px; }
-.match-stat-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
-.match-stat .label { color: var(--muted); font-size: 11px; font-weight: 600; }
-.match-stat svg { width: 20px; height: 20px; color: var(--match-stat-accent); }
-.match-stat .num { margin-top: 7px; color: var(--match-stat-accent); font: 800 30px/1.4 Cairo,sans-serif; font-variant-numeric: tabular-nums; }
-.match-stat-total { --match-stat-accent: var(--primary); }
-.match-stat-found { --match-stat-accent: var(--success-ink); }
-.match-stat-missing { --match-stat-accent: var(--warning-ink); }
-.match-result { position: relative; padding: 21px; overflow: hidden; }
-.match-result::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--match-result-accent); }
-.match-result-found { --match-result-accent: var(--success); --match-result-ink: var(--success-ink); --match-result-tint: var(--green-tint); }
-.match-result-missing { --match-result-accent: var(--warning); --match-result-ink: var(--warning-ink); --match-result-tint: var(--amber-tint); }
-.match-result-head { display: flex; align-items: center; gap: 9px; }
-.match-result-head svg { width: 21px; height: 21px; color: var(--match-result-ink); }
-.match-result h3 { font-size: 16px; }
-.match-result p { min-height: 42px; margin: 11px 0 14px; color: var(--muted); font-size: 12px; }
-.match-result .match-btn { border-color: var(--match-result-accent); background: var(--match-result-tint); color: var(--match-result-ink); }
-.match-preview-card { margin-top: 16px; }
-.match-preview-head { display: flex; align-items: center; gap: 8px; }
-.match-preview-head svg { color: var(--primary); }
-.match-preview-head h2 { font-size: 17px; }
-.match-preview-card .match-help { margin: 5px 0 13px; }
-.match-preview { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; }
-.match-preview table { min-width: 650px; border-collapse: separate; border-spacing: 0; white-space: nowrap; font-size: 12px; }
-.match-preview th, .match-preview td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
-.match-preview th { background: var(--surface); color: var(--heading); }
-.match-foot { display: flex; gap: 9px; align-items: flex-start; padding: 13px; margin-top: 22px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.9; }
-.match-foot svg { width: 17px; height: 17px; margin-top: 2px; color: var(--primary); }
-.match-foot p { margin: 0; }
-@media (max-width: 1150px) {
-  .match-grid, .match-results { grid-template-columns: 1fr; }
-  .match-compare-panel { align-items: flex-start; flex-direction: column; }
-}
-@media (max-width: 700px) {
-  .match-hero-steps, .match-search-guide { display: none; }
-  .match-search-layout { grid-template-columns: 1fr; }
-  .match-stats { grid-template-columns: 1fr; }
-  .match-stat { display: flex; align-items: center; justify-content: space-between; }
-  .match-stat .num { margin: 0; }
-}
-@media (max-width: 560px) {
-  .match-hero { padding: 21px; }
-  .match-card { padding: 18px; }
-  .match-fields { grid-template-columns: 1fr; }
-  .match-search-head { align-items: flex-start; }
-  .match-compare-panel { padding: 17px; }
-  .match-compare-panel .match-actions, .match-actions .match-btn, .match-result .match-btn { width: 100%; }
-  .match-result p { min-height: 0; }
-}
-</style></head><body>
-<div class="shell"><aside class="side"><div class="brand"><div class="logo"><i data-lucide="git-compare" aria-hidden="true"></i></div><div><h1>إدارة إيواءات دير البلح</h1><small>منصة تدقيق ومطابقة الكشوفات</small></div></div><nav class="nav" aria-label="أقسام المنصة"><button class="active" data-page="dashboard" type="button"><i data-lucide="layout-dashboard" aria-hidden="true"></i>لوحة التحكم</button><button data-page="process" type="button"><i data-lucide="files" aria-hidden="true"></i>رفع وتدقيق الكشوفات</button><button data-page="matching" type="button"><i data-lucide="git-compare" aria-hidden="true"></i>مطابقة كشوف الأسر</button><button data-page="duplicates" type="button"><i data-lucide="copy-check" aria-hidden="true"></i>السجلات المكررة</button><button data-page="names" type="button"><i data-lucide="users" aria-hidden="true"></i>الأسماء غير الرباعية</button><button data-page="phones" type="button"><i data-lucide="smartphone" aria-hidden="true"></i>تدقيق الهواتف</button><button data-page="reports" type="button"><i data-lucide="file-spreadsheet" aria-hidden="true"></i>التقارير والتصدير</button><button data-page="settings" type="button"><i data-lucide="settings-2" aria-hidden="true"></i>الإعدادات</button></nav><div class="side-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>تتم معالجة ملفات التدقيق والمطابقة داخل المتصفح، دون رفع بيانات الأسر إلى خادم.</span></div></aside>
-<main class="main"><header class="top"><div><strong id="topTitle">لوحة التحكم</strong><br><small>منصة إدارة بيانات الأسر النازحة</small></div><div class="top-actions"><span class="pill"><i data-lucide="shield-check" aria-hidden="true"></i> معالجة محلية</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الليلي" aria-pressed="false"><span class="theme-icon sun-icon"><i data-lucide="sun" aria-hidden="true"></i></span><span class="theme-icon moon-icon"><i data-lucide="moon" aria-hidden="true"></i></span><span id="themeLabel">الوضع النهاري</span></button></div></header><div class="content">
-<section id="page-dashboard">
-  <div class="welcome"><div><h2>مرحبًا بك في منصة إدارة الإيواءات</h2><p>دقّق بيانات الأسر، طابق أرقام الهويات بين كشفين، وجهّز نتائج واضحة للمراجعة والتصدير.</p></div><div class="welcome-art" role="img" aria-label="رسم توضيحي لخيام الإيواء"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="205" cy="30" r="17" fill="#f4c86b"/><path d="M0 120 Q60 105 115 120 T260 115 V150 H0Z" fill="#c7dff3"/><path d="M12 119 L61 49 L111 119Z" fill="#8eb9df" stroke="#416f9c" stroke-width="2"/><path d="M61 49 L61 119 L12 119Z" fill="#d9ebfa"/><path d="M61 49 L111 119 L61 119Z" fill="#6f9fc9"/><path d="M88 121 L137 62 L186 121Z" fill="#f7fbff" stroke="#416f9c" stroke-width="2"/><path d="M137 62 L137 121 L88 121Z" fill="#c1dcef"/><path d="M137 62 L186 121 L137 121Z" fill="#7daed6"/><path d="M155 124 L195 75 L235 124Z" fill="#e7f3fc" stroke="#416f9c" stroke-width="2"/><path d="M195 75 L195 124 L155 124Z" fill="#b8d5ed"/><path d="M195 75 L235 124 L195 124Z" fill="#77a5cf"/><path d="M61 49 L61 119 M137 62 L137 121 M195 75 L195 124" stroke="#315e87" stroke-width="2"/><path d="M0 134 Q45 126 83 136 T170 134 T260 131" fill="none" stroke="#9bbfdf" stroke-width="2"/></svg></div></div>
-  <div class="stats"><div class="stat"><span class="label">إجمالي السجلات المستوردة</span><strong id="totalCount">0</strong><small>من الملفات التي رفعتها</small></div><div class="stat"><span class="label">سجلات الهوية المكررة</span><strong id="dupCount">0</strong><small>تحتاج إلى مراجعة</small></div><div class="stat"><span class="label">أسماء غير رباعية</span><strong id="nameCount">0</strong><small>أقل من أربعة أجزاء</small></div><div class="stat"><span class="label">أرقام هواتف مخالفة</span><strong id="phoneCount">0</strong><small>حسب البادئات المحددة</small></div></div>
-  <div class="grid2"><div class="panel"><h3>تدقيق كشف الأسر</h3><p class="sub">ارفع ملف Excel أو CSV، وحدد أعمدة الاسم والهوية والهاتف، ثم شغّل الفحص.</p><button class="primary" type="button" onclick="showPage('process')"><i data-lucide="files" aria-hidden="true"></i> فتح صفحة التدقيق</button></div><div class="panel"><h3>مطابقة كشفين</h3><p class="sub">ارفع الكشف المرجعي والكشف الثاني، وطابق الهويات ثم صدّر الأسر المسجلة وغير المسجلة.</p><button class="secondary" type="button" onclick="showPage('matching')"><i data-lucide="git-compare" aria-hidden="true"></i> فتح صفحة المطابقة</button><div class="dashboard-tag"><span class="tag">لا يتم حذف السجلات تلقائيًا</span></div></div></div>
-</section>
-<section id="page-process" class="hidden"><div class="section-title"><h2>رفع وتدقيق الكشوفات</h2><span class="tag">Excel / CSV</span></div><div class="panel"><h3>1. اختيار ملف الكشف</h3><p class="sub">تُعالج البيانات في المتصفح على هذا الجهاز. لا ترفع ملفات الأسر إلى أجهزة عامة.</p><div class="drop"><div class="symbol"><i data-lucide="files" aria-hidden="true"></i></div><strong>اختر كشف الأسر المراد تدقيقه</strong><p>يدعم XLSX وXLS وCSV. يُفضّل أن يحتوي الصف الأول على أسماء الأعمدة.</p><input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="max-width:100%"></div><div class="field"><label for="sheetSelect">اسم ورقة العمل</label><select id="sheetSelect" disabled><option>ارفع ملفًا أولًا</option></select></div><div class="notice">هذه الصفحة تدقق كشفًا واحدًا لاكتشاف الأخطاء والتكرار. لمقارنة أرقام الهويات بين ملفين، انتقل إلى صفحة «مطابقة كشوف الأسر» من القائمة.</div></div><div class="panel"><h3>2. تحديد الأعمدة</h3><p class="sub">سيحاول النظام اكتشاف الأعمدة تلقائيًا، ويمكنك تعديلها يدويًا.</p><div class="columns"><div class="field"><label for="nameCol">اسم رب الأسرة</label><select id="nameCol" disabled></select></div><div class="field"><label for="idCol">رقم الهوية</label><select id="idCol" disabled></select></div><div class="field"><label for="phoneCol">رقم الهاتف</label><select id="phoneCol" disabled></select></div></div><div class="actions"><button id="runBtn" class="primary" type="button" disabled><i data-lucide="scan-line" aria-hidden="true"></i> تشغيل التدقيق</button><button class="secondary" id="resetBtn" type="button"><i data-lucide="refresh-ccw" aria-hidden="true"></i> مسح البيانات من الصفحة</button></div><div id="status" class="notice hidden" role="status" aria-live="polite"></div></div></section>
-<section id="page-duplicates" class="hidden"><div class="section-title"><h2>السجلات ذات الهوية المكررة</h2><button class="secondary" onclick="exportRows('duplicates')"><i data-lucide="download" aria-hidden="true"></i> تصدير Excel</button></div><div class="panel"><p class="sub">تُعرض كل السجلات التي يتكرر رقم هويتها. راجعها قبل اتخاذ قرار الحذف أو الدمج.</p><div class="tablewrap"><table id="dupTable"></table></div></div></section>
-<section id="page-names" class="hidden"><div class="section-title"><h2>الأسماء غير الرباعية</h2><button class="secondary" onclick="exportRows('names')"><i data-lucide="download" aria-hidden="true"></i> تصدير Excel</button></div><div class="panel"><p class="sub">الأسماء التي يقل عدد أجزائها بعد تقسيم المسافات عن أربعة.</p><div class="tablewrap"><table id="nameTable"></table></div></div></section>
-<section id="page-phones" class="hidden"><div class="section-title"><h2>تدقيق أرقام الهواتف</h2><button class="secondary" onclick="exportRows('phoneAudit')"><i data-lucide="download" aria-hidden="true"></i> تصدير تدقيق الهواتف Excel</button></div><div class="panel"><p class="sub">تظهر ملاحظة بجانب كل رقم: «مقبول» إذا بدأ بـ 059 أو 59 أو 056 أو 56، و«غير مقبول» إذا لم يبدأ بأيٍّ منها أو كان فارغًا.</p><div class="tablewrap"><table id="phoneTable"></table></div></div></section>
-<section id="page-reports" class="hidden"><div class="section-title"><h2>التقارير والتصدير</h2></div><div class="panel"><h3>تنزيل نتائج التدقيق</h3><p class="sub">صدّر كل نتيجة في ملف منفصل أو نزّل تقريرًا واحدًا يحتوي على أوراق متعددة.</p><div class="actions"><button class="primary" onclick="exportRows('validPhones')"><i data-lucide="check-circle-2" aria-hidden="true"></i> تصدير البيانات الصحيحة والهواتف المقبولة بدون تكرار الهوية</button><button class="secondary" onclick="exportRows('duplicates')"><i data-lucide="download" aria-hidden="true"></i> المكررات</button><button class="secondary" onclick="exportRows('names')"><i data-lucide="download" aria-hidden="true"></i> الأسماء غير الرباعية</button><button class="secondary" onclick="exportRows('phones')"><i data-lucide="download" aria-hidden="true"></i> الهواتف المخالفة</button><button class="secondary" onclick="exportRows('empties')"><i data-lucide="download" aria-hidden="true"></i> الخلايا الفارغة</button><button class="secondary" onclick="exportRows('femaleHeads')"><i data-lucide="download" aria-hidden="true"></i> ربّات الأسر (أسماء أنثوية)</button><button class="secondary" onclick="exportAll()"><i data-lucide="file-spreadsheet" aria-hidden="true"></i> تصدير تقرير شامل</button></div><div class="notice">تصدير البيانات الصحيحة يستبعد الهوية الفارغة، وأي هوية مكررة، وأي سجل هاتفه غير مقبول. تُصدّر فقط السجلات ذات الهوية الفريدة ورقم الهاتف المقبول.</div></div></section>
-<section id="page-settings" class="hidden"><div class="section-title"><h2>الإعدادات ومعلومات النسخة</h2></div><div class="panel"><h3>إعدادات التدقيق</h3><p class="sub">بادئات الهواتف المقبولة: 059 و59 و056 و56. معيار التكرار: رقم الهوية. معيار الاسم غير الرباعي: أقل من أربعة أجزاء اسمية.</p><h3>الخصوصية</h3><p class="sub">هذه النسخة تعمل محليًا داخل المتصفح ولا تحتوي على حسابات مستخدمين أو قاعدة بيانات مركزية أو صلاحيات متعددة. لا تشارك الجهاز أو ملفات النتائج مع أشخاص غير مخولين.</p><h3>الخطوة اللازمة للنشر عبر الإنترنت</h3><p class="sub">يلزم إعداد استضافة وقاعدة بيانات آمنة وتسجيل دخول وصلاحيات واختبار أمني قبل استخدامها كمنصة مشتركة بين مسؤولي الإيواءات.</p></div></section>
-<section id="page-matching" class="hidden" aria-labelledby="matchingHeading"><div class="matcher">
-  <div class="match-hero"><div><span class="match-eyebrow">مساحة عمل موحّدة للمطابقة</span><h2 id="matchingHeading">نظام مطابقة كشوف الأسر</h2><p>قارن أرقام الهويات بين كشفين، استخرج الأسر المسجلة ببيانات الكشف الأساسي، واحتفظ ببيانات الكشف الثاني للأسر غير المسجلة.</p></div><div class="match-hero-steps"><strong>مسار العمل</strong><span>01 / ارفع الكشفين</span><span>02 / حدّد ورقة العمل والهوية</span><span>03 / طابق وراجع وصدّر</span></div></div>
-  <div class="match-privacy"><i data-lucide="lock-keyhole" aria-hidden="true"></i><p><strong>خصوصية بيانات الأسر:</strong> تتم معالجة ملفَي المطابقة داخل المتصفح ولا يُرسلان إلى خادم. بيانات التدقيق والمطابقة منفصلة؛ يلزم اتصال بالإنترنت لتحميل مكتبة Excel عند فتح الصفحة أول مرة.</p></div>
-  <div class="match-section-heading"><span class="match-kicker">01 / إعداد مصادر البيانات</span><h2>ارفع الكشوف وحدّد الأعمدة</h2><p>ابدأ بالكشف المرجعي، ثم أضف الكشف المطلوب فحصه.</p></div>
-  <div class="match-grid">
-    <div class="match-card match-file-card match-base-card" id="baseCard"><div class="match-file-head"><div class="match-file-title"><span class="match-file-icon"><i data-lucide="database" aria-hidden="true"></i></span><div><small>الملف 01 / مصدر البيانات</small><h3>الكشف الأساسي (المرجعي)</h3></div></div><span class="match-file-tag">المرجع</span></div>
-      <label class="match-upload" for="baseFile"><i data-lucide="files" aria-hidden="true"></i><strong>اختر ملف الكشف الأساسي</strong><span>اضغط لتصفح الملف من جهازك</span><small>XLSX · XLS · CSV</small><input id="baseFile" class="match-file-input" type="file" accept=".xlsx,.xls,.csv"></label>
-      <div class="match-file-feedback"><span class="match-file-dot" aria-hidden="true"></span><div><small>حالة الملف</small><div class="match-filename" id="baseName" role="status" aria-live="polite">لم يتم اختيار ملف بعد</div></div></div>
-      <div class="match-fields"><div class="match-field"><label for="baseSheet">ورقة العمل</label><div class="match-select"><select id="baseSheet" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div><div class="match-field"><label for="baseId">عمود رقم الهوية</label><div class="match-select"><select id="baseId" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div></div>
-      <p class="match-help match-file-help">الصيغ المقبولة: Excel ‏(.xlsx أو .xls) وCSV ‏(.csv). عند العثور على الهوية، يُصدَّر السجل من هذا الكشف بجميع أعمدته.</p>
+</head>
+<body>
+
+<!-- ============ Login Page ============ -->
+<div id="loginPage" class="login-page">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-logo">⌂</div>
+      <h1 class="login-title">منصة إدارة إيواءات دير البلح</h1>
+      <p class="login-subtitle">نظام إدارة وتدقيق بيانات الأسر</p>
     </div>
-    <div class="match-card match-file-card match-check-card" id="checkCard"><div class="match-file-head"><div class="match-file-title"><span class="match-file-icon"><i data-lucide="file-spreadsheet" aria-hidden="true"></i></span><div><small>الملف 02 / الكشف المطلوب فحصه</small><h3>الكشف الثاني</h3></div></div><span class="match-file-tag">للفحص</span></div>
-      <label class="match-upload" for="checkFile"><i data-lucide="file-spreadsheet" aria-hidden="true"></i><strong>اختر ملف الكشف الثاني</strong><span>اضغط لتصفح الملف من جهازك</span><small>XLSX · XLS · CSV</small><input id="checkFile" class="match-file-input" type="file" accept=".xlsx,.xls,.csv"></label>
-      <div class="match-file-feedback"><span class="match-file-dot" aria-hidden="true"></span><div><small>حالة الملف</small><div class="match-filename" id="checkName" role="status" aria-live="polite">لم يتم اختيار ملف بعد</div></div></div>
-      <div class="match-fields"><div class="match-field"><label for="checkSheet">ورقة العمل</label><div class="match-select"><select id="checkSheet" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div><div class="match-field"><label for="checkId">عمود رقم الهوية</label><div class="match-select"><select id="checkId" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div></div>
-      <p class="match-help match-file-help">الأسر غير الموجودة في الكشف الأساسي ستُصدَّر من الكشف الثاني نفسه، مع الحفاظ على أعمدته وبياناته الأصلية.</p>
+    <form class="login-form" id="loginForm">
+      <div id="loginError" class="login-error hidden"></div>
+      <div class="login-field">
+        <label for="username">اسم المستخدم</label>
+        <div class="login-input-wrapper">
+          <input type="text" id="username" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+        </div>
+      </div>
+      <div class="login-field">
+        <label for="password">كلمة المرور</label>
+        <div class="login-input-wrapper">
+          <input type="password" id="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+          <button type="button" class="password-toggle" onclick="togglePassword()" title="إظهار/إخفاء">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="login-button" id="loginBtn">
+        <span id="loginBtnText">تسجيل الدخول</span>
+      </button>
+    </form>
+    <div class="login-footer">
+      <p>© 2026 منصة إدارة إيواءات دير البلح</p>
     </div>
   </div>
-  <div class="match-card match-search-card"><div class="match-search-head"><span class="match-search-icon"><i data-lucide="search" aria-hidden="true"></i></span><div><span class="match-kicker">02 / بحث مستقل</span><h2>استخراج أسر بأرقام هويات محددة</h2><p>ابحث عن عدة أرقام داخل الكشف الأساسي، دون الحاجة إلى رفع الكشف الثاني.</p></div></div>
-    <div class="match-search-layout"><div><label class="match-field-label" for="singleId">أرقام الهويات المطلوبة</label><textarea id="singleId" rows="4" placeholder="أدخل أرقام الهويات، كل رقم في سطر مستقل أو افصل بينها بفاصلة&#10;801234567&#10;802345678"></textarea><p class="match-help">سيبحث النظام عن الأرقام في الكشف الأساسي ويصدّر السجلات الموجودة ببياناتها الكاملة.</p>
-      <div class="match-actions"><button id="findSingleBtn" class="match-btn match-search-btn" type="button"><i data-lucide="search" aria-hidden="true"></i> البحث في الكشف الأساسي</button><button id="exportSingleBtn" class="match-btn match-export-btn" type="button" disabled><i data-lucide="download" aria-hidden="true"></i> تصدير بيانات الأسر Excel</button></div>
-      <div id="searchSummary" class="match-search-summary" hidden aria-live="polite"><span class="match-summary-chip match-summary-found"><i data-lucide="check-circle-2" aria-hidden="true"></i> هويات عُثر عليها <strong id="foundCount">0</strong></span><span class="match-summary-chip match-summary-missing"><i data-lucide="alert-circle" aria-hidden="true"></i> هويات لم يُعثر عليها <strong id="missingCount">0</strong></span></div><div id="singleStatus" class="match-search-status" role="status" aria-live="polite"></div>
-    </div><aside class="match-search-guide"><i data-lucide="scan-search" aria-hidden="true"></i><h3>بحث مرن وسريع</h3><p>أدخل رقماً في كل سطر أو افصل الأرقام بفواصل، ثم نزّل السجلات التي عُثر عليها من الكشف الأساسي.</p></aside></div>
+</div>
+
+<!-- ============ Loading Screen ============ -->
+<div id="loadingScreen" class="loading-screen hidden">
+  <div class="loading-spinner-big"></div>
+  <p>جاري التحميل...</p>
+</div>
+
+<!-- ============ Main App ============ -->
+<div id="appLayout" class="app-layout hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">⌂</div>
+      <div>
+        <div class="sidebar-title">إدارة إيواءات دير البلح</div>
+        <div class="sidebar-subtitle">منصة تدقيق الكشوفات</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">الرئيسية</div>
+      <button class="sidebar-link active" data-page="dashboard" onclick="showPage('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15"/></svg>
+        <span>لوحة التحكم</span>
+      </button>
+      <button class="sidebar-link" data-page="import" onclick="showPage('import')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17M16 11L12 7M12 7L8 11M12 7V17"/></svg>
+        <span>رفع وتدقيق الكشوفات</span>
+      </button>
+      <button class="sidebar-link" data-page="audit" onclick="showPage('audit')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/></svg>
+        <span>التدقيق والمراجعة</span>
+      </button>
+      <button class="sidebar-link" data-page="search" onclick="showPage('search')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"/></svg>
+        <span>البحث عن الأسر</span>
+      </button>
+      <button class="sidebar-link" data-page="reports" onclick="showPage('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12H15M9 16H15M13 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V9L13 2Z"/></svg>
+        <span>التقارير والتصدير</span>
+      </button>
+
+      <div class="sidebar-section-title" id="adminSectionTitle" style="display:none;">الإدارة</div>
+      <button class="sidebar-link admin-only" data-page="users" onclick="showPage('users')" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21M23 21V19C22.9986 17.177 21.765 15.5857 20 15.13M16 3.13C17.7699 3.58317 19.0078 5.17799 19.0078 7.005C19.0078 8.83201 17.7699 10.4268 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z"/></svg>
+        <span>إدارة المستخدمين</span>
+      </button>
+      <button class="sidebar-link admin-only" data-page="settings" onclick="showPage('settings')" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"/><path d="M19.4 15C19.7333 15.3333 20 15.7333 20 16.2C20 16.6667 19.7333 17.0667 19.4 17.4L18.2 18.6C17.8667 18.9333 17.4667 19.2 17 19.2C16.5333 19.2 16.1333 18.9333 15.8 18.6L14.6 17.4C14.2667 17.0667 13.8667 16.8 13.4 16.8C12.9333 16.8 12.5333 17.0667 12.2 17.4L11 18.6C10.6667 18.9333 10.2667 19.2 9.8 19.2C9.33333 19.2 8.93333 18.9333 8.6 18.6L7.4 17.4C7.06667 17.0667 6.66667 16.8 6.2 16.8C5.73333 16.8 5.33333 17.0667 5 17.4L3.8 18.6C3.46667 18.9333 3.06667 19.2 2.6 19.2C2.13333 19.2 1.73333 18.9333 1.4 18.6C1.06667 18.2667 0.8 17.8667 0.8 17.4C0.8 16.9333 1.06667 16.5333 1.4 16.2L2.6 15C2.93333 14.6667 3.2 14.2667 3.2 13.8C3.2 13.3333 2.93333 12.9333 2.6 12.6L1.4 11.4C1.06667 11.0667 0.8 10.6667 0.8 10.2C0.8 9.73333 1.06667 9.33333 1.4 9L2.6 7.8C2.93333 7.46667 3.33333 7.2 3.8 7.2C4.26667 7.2 4.66667 7.46667 5 7.8L6.2 9C6.53333 9.33333 6.93333 9.6 7.4 9.6C7.86667 9.6 8.26667 9.33333 8.6 9L9.8 7.8C10.1333 7.46667 10.5333 7.2 11 7.2C11.4667 7.2 11.8667 7.46667 12.2 7.8L13.4 9C13.7333 9.33333 14.1333 9.6 14.6 9.6C15.0667 9.6 15.4667 9.33333 15.8 9L17 7.8C17.3333 7.46667 17.7333 7.2 18.2 7.2C18.6667 7.2 19.0667 7.46667 19.4 7.8C19.7333 8.13333 20 8.53333 20 9C20 9.46667 19.7333 9.86667 19.4 10.2L18.2 11.4C17.8667 11.7333 17.6 12.1333 17.6 12.6C17.6 13.0667 17.8667 13.4667 18.2 13.8L19.4 15Z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">م</div>
+      <div class="user-details">
+        <div class="user-name" id="userName">المستخدم</div>
+        <div class="user-role" id="userRole">مدير</div>
+      </div>
+      <button class="logout-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">لوحة التحكم</div>
+          <div class="page-subtitle">منصة إدارة إيواءات دير البلح</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+      <!-- ============ Dashboard Page ============ -->
+      <div id="dashboardPage" class="page-content">
+        <div class="card" style="background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%); margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px;">
+              <h2 style="font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
+                مرحبًا <span id="welcomeName">بك</span> 👋
+              </h2>
+              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">
+                منصة إدارة بيانات الأسر النازحة • جاهز لاستيراد ملف
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="showPage('import')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17M16 11L12 7M12 7L8 11M12 7V17"/></svg>
+              ابدأ تدقيق الكشوفات
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">📊</div>
+            <div style="flex: 1;">
+              <div class="stat-label">إجمالي السجلات</div>
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-hint">من الملفات المستوردة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">⚠️</div>
+            <div style="flex: 1;">
+              <div class="stat-label">سجلات الهوية المكررة</div>
+              <div class="stat-value" id="statDuplicates">0</div>
+              <div class="stat-hint">تحتاج إلى مراجعة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">📝</div>
+            <div style="flex: 1;">
+              <div class="stat-label">أسماء غير رباعية</div>
+              <div class="stat-value" id="statInvalidNames">0</div>
+              <div class="stat-hint">أقل من أربعة أجزاء</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">📱</div>
+            <div style="flex: 1;">
+              <div class="stat-label">أرقام هواتف مخالفة</div>
+              <div class="stat-value" id="statInvalidPhones">0</div>
+              <div class="stat-hint">حسب البادئات المحددة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">👩</div>
+            <div style="flex: 1;">
+              <div class="stat-label">ربّات الأسر</div>
+              <div class="stat-value" id="statFemaleHeads">0</div>
+              <div class="stat-hint">أسماء أنثوية</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">⬜</div>
+            <div style="flex: 1;">
+              <div class="stat-label">الخلايا الفارغة</div>
+              <div class="stat-value" id="statEmptyCells">0</div>
+              <div class="stat-hint">بيانات ناقصة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">معايير التدقيق المعتمدة</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📌 معيار التكرار</div>
+              <div style="font-size: 13px; color: var(--text-muted);">مطابقة رقم الهوية لاكتشاف السجلات المكررة</div>
+            </div>
+            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📝 الاسم الرباعي</div>
+              <div style="font-size: 13px; color: var(--text-muted);">يجب أن يحتوي الاسم على 4 أجزاء على الأقل</div>
+            </div>
+            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📱 بادئات الهواتف</div>
+              <div style="font-size: 13px; color: var(--text-muted);">059 / 59 / 056 / 56</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Import Page ============ -->
+      <div id="importPage" class="page-content hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">رفع وتدقيق الكشوفات</div>
+            <span class="badge badge-info">Excel / CSV</span>
+          </div>
+
+          <div class="alert alert-warning">
+            <strong>⚠️ تنبيه:</strong> عند استيراد ملف جديد، سيتم مسح البيانات القديمة لنفس مركز الإيواء واستبدالها بالبيانات الجديدة.
+          </div>
+
+          <div id="step1">
+            <h3 style="margin-bottom: 16px;">1. اختيار ملف الكشف</h3>
+            <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+              <div class="upload-zone-icon">⇧</div>
+              <div class="upload-zone-title">اختر كشف الأسر المراد تدقيقه</div>
+              <div class="upload-zone-hint">يدعم XLSX وXLS وCSV</div>
+              <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileSelect(event)">
+            </div>
+          </div>
+
+          <div id="step2" class="hidden">
+            <h3 style="margin-bottom: 16px;">2. تحديد الأعمدة</h3>
+            <div class="alert alert-info">
+              تم اكتشاف <strong id="recordCount">0</strong> سجل في الملف. سيتم فحص هذه السجلات فقط.
+            </div>
+            <div class="form-group">
+              <label class="form-label">اسم ورقة العمل</label>
+              <select class="form-select" id="sheetSelect" onchange="loadSheetData()"></select>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">اسم رب الأسرة *</label>
+                <select class="form-select" id="colName"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">رقم الهوية *</label>
+                <select class="form-select" id="colId"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">رقم الهاتف *</label>
+                <select class="form-select" id="colPhone"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">مركز الإيواء *</label>
+                <select class="form-select" id="shelterSelect"></select>
+              </div>
+            </div>
+            <div style="margin-top: 20px;">
+              <div class="form-label">معاينة (أول 5 سجلات):</div>
+              <div id="previewTable" style="margin-top: 8px;"></div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="proceedToConfirm()">متابعة ←</button>
+              <button class="btn btn-outline" onclick="resetImport()">إعادة التعيين</button>
+            </div>
+            <div id="step2Error" class="alert alert-danger hidden" style="margin-top: 16px;"></div>
+          </div>
+
+          <div id="step3" class="hidden">
+            <h3 style="margin-bottom: 16px;">3. تأكيد الاستيراد</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon blue">📄</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">الملف</div>
+                  <div class="stat-value" style="font-size: 16px;" id="confirmFileName">—</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon green">📊</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">عدد السجلات</div>
+                  <div class="stat-value" id="confirmRecordCount">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon blue">🏠</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">مركز الإيواء</div>
+                  <div class="stat-value" style="font-size: 14px;" id="confirmShelter">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="alert alert-danger">
+              <strong>⚠️ تحذير:</strong> سيتم مسح البيانات القديمة لهذا المركز واستبدالها بالبيانات الجديدة.
+            </div>
+            <div id="step3Error" class="alert alert-danger hidden" style="margin-top: 16px;"></div>
+            <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+              <button class="btn btn-success btn-lg" onclick="confirmImport()" id="confirmBtn">
+                ✓ تأكيد المسح والاستيراد
+              </button>
+              <button class="btn btn-outline" onclick="backToStep2()">← رجوع</button>
+            </div>
+          </div>
+
+          <div id="step4" class="hidden">
+            <h3 style="margin-bottom: 16px;">✓ تم الاستيراد بنجاح</h3>
+            <div class="alert alert-success">
+              تم مسح البيانات القديمة واستيراد <strong id="resultTotal">0</strong> سجل جديد
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon red">⚠️</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">هويات مكررة</div>
+                  <div class="stat-value" id="resultDuplicates">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon orange">📝</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">أسماء غير رباعية</div>
+                  <div class="stat-value" id="resultInvalidNames">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon red">📱</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">هواتف مخالفة</div>
+                  <div class="stat-value" id="resultInvalidPhones">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon blue">👩</div>
+                <div style="flex: 1;">
+                  <div class="stat-label">ربّات الأسر</div>
+                  <div class="stat-value" id="resultFemaleHeads">0</div>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="showPage('audit')">عرض نتائج الفحص</button>
+              <button class="btn btn-success" onclick="exportLastImport()">تصدير النتائج</button>
+              <button class="btn btn-outline" onclick="resetImport()">استيراد ملف آخر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Audit Page ============ -->
+      <div id="auditPage" class="page-content hidden">
+        <div class="card" style="margin-bottom: 20px; background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%);">
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="flex: 1;">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">نتائج فحص البيانات الحالية</h3>
+              <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                إجمالي السجلات: <strong id="auditTotal">0</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+          <button class="btn btn-primary" data-audit="duplicates" onclick="showAuditTab('duplicates')">
+            <span>⚠️</span><span>الهويات المكررة</span>
+            <span class="badge badge-neutral" id="badgeDuplicates">0</span>
+          </button>
+          <button class="btn btn-outline" data-audit="names" onclick="showAuditTab('names')">
+            <span>📝</span><span>الأسماء غير الرباعية</span>
+            <span class="badge badge-neutral" id="badgeNames">0</span>
+          </button>
+          <button class="btn btn-outline" data-audit="phones" onclick="showAuditTab('phones')">
+            <span>📱</span><span>الهواتف المخالفة</span>
+            <span class="badge badge-neutral" id="badgePhones">0</span>
+          </button>
+          <button class="btn btn-outline" data-audit="empty" onclick="showAuditTab('empty')">
+            <span>⬜</span><span>الخلايا الفارغة</span>
+            <span class="badge badge-neutral" id="badgeEmpty">0</span>
+          </button>
+          <button class="btn btn-outline" data-audit="female" onclick="showAuditTab('female')">
+            <span>👩</span><span>ربّات الأسر</span>
+            <span class="badge badge-neutral" id="badgeFemale">0</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="auditTitle">الهويات المكررة</div>
+            <button class="btn btn-outline btn-sm" onclick="exportCurrentAudit()">تصدير Excel</button>
+          </div>
+          <div id="auditTable"></div>
+        </div>
+      </div>
+
+      <!-- ============ Search Page ============ -->
+      <div id="searchPage" class="page-content hidden">
+        <div class="alert alert-info">
+          <strong>ℹ️ ملاحظة:</strong> البحث يعمل على البيانات الحالية فقط (آخر ملف تم استيراده).
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="filter-bar" style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <input type="text" class="form-input" id="searchText" placeholder="ابحث بالاسم أو رقم الهوية أو الهاتف..." style="flex: 1; min-width: 250px;">
+            <select class="form-select" id="searchShelter" style="min-width: 200px;">
+              <option value="">جميع المراكز</option>
+            </select>
+            <button class="btn btn-primary" onclick="handleSearch()">بحث</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">نتائج البحث (<span id="searchCount">0</span>)</div>
+          </div>
+          <div id="searchResults"></div>
+        </div>
+      </div>
+
+      <!-- ============ Reports Page ============ -->
+      <div id="reportsPage" class="page-content hidden">
+        <div class="alert alert-info">
+          <strong>ℹ️ ملاحظة:</strong> التقارير تعمل على البيانات الحالية فقط.
+          إجمالي السجلات: <strong id="reportsTotal">0</strong>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div class="card-title">تصفية حسب مركز الإيواء</div>
+          </div>
+          <div class="filter-bar" style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <select class="form-select" id="reportShelter" onchange="loadReportsData()" style="min-width: 200px;">
+              <option value="">جميع المراكز</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">تنزيل نتائج التدقيق</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">✅ البيانات الصحيحة</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">الهواتف المقبولة بدون تكرار الهوية</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('valid')">تصدير Excel</button>
+            </div>
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">⚠️ السجلات المكررة</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">الهويات المتكررة تحتاج مراجعة</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('duplicates')">تصدير Excel</button>
+            </div>
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">📝 الأسماء غير الرباعية</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">أقل من 4 أجزاء</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('names')">تصدير Excel</button>
+            </div>
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">📱 الهواتف المخالفة</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">خارج البادئات المقبولة</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('phones')">تصدير Excel</button>
+            </div>
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">⬜ الخلايا الفارغة</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">سجلات ينقصها بيانات أساسية</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('empty')">تصدير Excel</button>
+            </div>
+            <div class="stat-card" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">👩 ربّات الأسر</div>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">أسماء أنثوية</div>
+              <button class="btn btn-outline btn-sm" onclick="exportReport('female')">تصدير Excel</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; padding: 20px; background: var(--primary-light); border-radius: 12px;">
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 8px;">📊 تقرير شامل متعدد الأوراق</div>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              ملف Excel واحد يحتوي على جميع النتائج في أوراق منفصلة
+            </div>
+            <button class="btn btn-primary" onclick="exportComprehensive()">تصدير التقرير الشامل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Users Management Page ============ -->
+      <div id="usersPage" class="page-content hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">المستخدمون (<span id="usersCount">0</span>)</div>
+            <button class="btn btn-primary" onclick="openUserModal()">+ إضافة مستخدم</button>
+          </div>
+          <div id="usersTable"></div>
+        </div>
+      </div>
+
+      <!-- ============ Settings Page ============ -->
+      <div id="settingsPage" class="page-content hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">الإعدادات ومعلومات النسخة</div>
+          </div>
+          <h4 style="margin-bottom: 12px;">إعدادات التدقيق</h4>
+          <p>بادئات الهواتف المقبولة: 059 و59 و056 و56.</p>
+          <p>معيار التكرار: رقم الهوية.</p>
+          <p>معيار الاسم غير الرباعي: أقل من أربعة أجزاء اسمية.</p>
+          <h4 style="margin: 20px 0 12px;">معلومات النظام</h4>
+          <p>نسخة: 1.0.0</p>
+          <p>قاعدة البيانات: Supabase (سحابية مركزية)</p>
+          <p>نظام المصادقة: اسم المستخدم وكلمة المرور فقط</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ User Modal ============ -->
+<div id="userModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="userModalTitle">إضافة مستخدم جديد</div>
+      <button class="modal-close" onclick="closeUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="userModalError" class="alert alert-danger hidden"></div>
+      <div id="userModalSuccess" class="alert alert-success hidden"></div>
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم *</label>
+        <input type="text" class="form-input" id="modalUsername">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الاسم الكامل *</label>
+        <input type="text" class="form-input" id="modalFullName">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الصلاحية</label>
+        <select class="form-select" id="modalRole">
+          <option value="viewer">مشاهد (عرض فقط)</option>
+          <option value="editor">محرر (إضافة وتعديل)</option>
+          <option value="admin">مدير (تحكم كامل)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور *</label>
+        <input type="password" class="form-input" id="modalPassword">
+        <div class="form-hint">8 أحرف على الأقل</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">تأكيد كلمة المرور *</label>
+        <input type="password" class="form-input" id="modalPasswordConfirm">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveUser()" id="saveUserBtn">حفظ</button>
+      <button class="btn btn-outline" onclick="closeUserModal()">إلغاء</button>
+    </div>
   </div>
-  <div class="match-compare-panel" id="comparePanel"><div class="match-compare-intro"><span class="match-compare-icon"><i data-lucide="git-compare" aria-hidden="true"></i></span><div><span class="match-kicker">03 / تنفيذ المطابقة</span><h2>جاهز لبدء المطابقة؟</h2><p>بعد تجهيز الملفين، ابدأ المقارنة واستعرض النتائج.</p></div></div><div class="match-actions"><button id="compareBtn" class="match-btn match-compare-btn" type="button" disabled><i data-lucide="git-compare" aria-hidden="true"></i> بدء المطابقة</button><button id="matchResetBtn" class="match-btn match-reset-btn" type="button"><i data-lucide="refresh-ccw" aria-hidden="true"></i> مسح بيانات المطابقة</button></div></div>
-  <div id="matchStatus" class="match-status" role="status" aria-live="polite"></div>
-  <div id="output" hidden><div class="match-section-heading"><span class="match-kicker">04 / ملخص المعالجة</span><h2>نظرة عامة على نتائج المطابقة</h2><p>إحصائيات مباشرة من الكشفين اللذين اخترتهما.</p></div>
-    <div class="match-stats"><div class="match-stat match-stat-total"><div class="match-stat-head"><span class="label">سجلات الكشف الثاني المفحوصة</span><i data-lucide="users" aria-hidden="true"></i></div><div class="num" id="totalNum">0</div></div><div class="match-stat match-stat-found"><div class="match-stat-head"><span class="label">الأسر المطابقة من الكشف الأساسي</span><i data-lucide="check-circle-2" aria-hidden="true"></i></div><div class="num" id="matchedNum">0</div></div><div class="match-stat match-stat-missing"><div class="match-stat-head"><span class="label">الأسر غير المسجلة من الكشف الثاني</span><i data-lucide="alert-circle" aria-hidden="true"></i></div><div class="num" id="unmatchedNum">0</div></div></div>
-    <div class="match-section-heading"><span class="match-kicker">05 / ملفات النتائج</span><h2>تنزيل البيانات النهائية</h2><p>كل ملف يحتفظ ببيانات الكشف الأصلي الذي أُخذ منه.</p></div>
-    <div class="match-results"><div class="match-result match-result-found"><div class="match-result-head"><i data-lucide="check-circle-2" aria-hidden="true"></i><h3>الأسر المسجلة / المطابقة</h3></div><p>بيانات كاملة مأخوذة من الكشف الأساسي، بجميع أعمدته الأصلية.</p><button id="exportMatched" class="match-btn" type="button"><i data-lucide="download" aria-hidden="true"></i> تصدير الأسر المسجلة Excel</button></div><div class="match-result match-result-missing"><div class="match-result-head"><i data-lucide="alert-circle" aria-hidden="true"></i><h3>الأسر غير المسجلة</h3></div><p>بيانات محفوظة كما وردت في الكشف الثاني، مع أعمدته وترتيبها الأصلي.</p><button id="exportUnmatched" class="match-btn" type="button"><i data-lucide="download" aria-hidden="true"></i> تصدير الأسر غير المسجلة Excel</button></div></div>
-    <div class="match-card match-preview-card"><div class="match-preview-head"><i data-lucide="eye" aria-hidden="true"></i><h2>معاينة الأسر غير المسجلة</h2></div><p class="match-help">تعرض المعاينة أول 10 سجلات فقط من الكشف الثاني. التصدير يشمل جميع السجلات الناتجة.</p><div id="preview" class="match-preview" tabindex="0" aria-label="جدول معاينة الأسر غير المسجلة"></div></div>
-  </div>
-  <div class="match-foot"><i data-lucide="info" aria-hidden="true"></i><p>تتم مقارنة رقم الهوية بعد إزالة المسافات والشرطات والرموز غير الرقمية. تُحافظ ملفات Excel المصدّرة على قيم الأعمدة المقروءة من الملف. إذا كانت أرقام الهوية مخزنة بصيغة علمية أو فقدت أصفارًا بادئة في الملف الأصلي، يُفضّل أن يكون عمود الهوية منسقًا كنص.</p></div>
-</div></section>
-<div class="foot">منصة إدارة إيواءات دير البلح • معالجة محلية للكشوف • راجع النتائج قبل اعتمادها</div></div></main></div>
+</div>
+
 <script>
-const titles={dashboard:'لوحة التحكم',process:'رفع وتدقيق الكشوفات',matching:'مطابقة كشوف الأسر',duplicates:'السجلات المكررة',names:'الأسماء غير الرباعية',phones:'تدقيق الهواتف',reports:'التقارير والتصدير',settings:'الإعدادات'};let workbook=null,rows=[],headers=[],results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};
-function showPage(p){document.querySelectorAll('.content > section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=titles[p]||''}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function norm(s){return String(s??'').trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[ _-]/g,'')}
-function guess(keys,terms){return keys.find(k=>terms.some(t=>norm(k).includes(norm(t))))||''}
-function fillSelect(id,selected){const el=document.getElementById(id);el.innerHTML='';headers.forEach(h=>{let o=document.createElement('option');o.value=h;o.textContent=h;el.appendChild(o)});el.disabled=!headers.length;if(selected&&headers.includes(selected))el.value=selected}
-document.getElementById('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(!window.XLSX)throw new Error('تعذر تحميل مكتبة قراءة Excel. تأكد من اتصال الإنترنت ثم أعد المحاولة.');const data=await f.arrayBuffer();workbook=XLSX.read(data,{type:'array',raw:false});const sel=document.getElementById('sheetSelect');sel.innerHTML='';workbook.SheetNames.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});sel.disabled=false;loadSheet();}catch(err){alert(err.message||'تعذر قراءة الملف')}});
-document.getElementById('sheetSelect').addEventListener('change',loadSheet);
-function loadSheet(){if(!workbook)return;const ws=workbook.Sheets[document.getElementById('sheetSelect').value];const data=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});rows=data;headers=data.length?Object.keys(data[0]):(ws?((XLSX.utils.sheet_to_json(ws,{header:1})[0]||[]).map(String)):[]);fillSelect('nameCol',guess(headers,['اسم رب الاسره','اسم رب الأسرة','اسم الاسره','الاسم الكامل','الاسم']));fillSelect('idCol',guess(headers,['رقم الهويه','رقم الهوية','الهويه','هوية','id number','nationalid']));fillSelect('phoneCol',guess(headers,['رقم الهاتف','رقم الجوال','الهاتف','جوال','موبايل','phone','mobile']));document.getElementById('runBtn').disabled=!headers.length;document.getElementById('status').classList.remove('hidden');document.getElementById('status').textContent=`تمت قراءة ${rows.length} سجلًا من ورقة «${document.getElementById('sheetSelect').value}». راجع الأعمدة ثم شغّل التدقيق.`;}
-document.getElementById('runBtn').addEventListener('click',runAudit);function val(r,k){return k?String(r[k]??'').trim():''}function phoneNorm(s){return String(s??'').replace(/[\s()-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'')}
-const femaleNames=["آمنة", "آمنه", "آية", "آيه", "أسماء", "أمل", "أميرة", "أميره", "أية", "أيه", "إيمان", "اروى", "اسماء", "اسيا", "امل", "امنة", "امنه", "امنية", "امنيه", "امونة", "امونه", "اميرة", "اميره", "امينة", "امينه", "انوار", "اية", "ايمان", "ايه", "باسمة", "باسمه", "بثينة", "بثينه", "بركة", "بركه", "بسمة", "بسمه", "بسيمة", "بسيمه", "بشارة", "بشاره", "بشرى", "بيان", "ثورة", "ثوره", "جمانة", "جمانه", "جميلة", "جميله", "جنى", "جودة", "جوده", "جومانة", "جومانه", "حديفة", "حديفه", "حسنة", "حسنه", "حليمة", "حليمه", "حمدة", "حمده", "حمودة", "حموده", "حياة", "حياه", "خالدية", "خالديه", "خديجة", "خديجه", "خضرة", "خضره", "خلدية", "خلديه", "خولة", "خوله", "داليا", "دنيا", "ديانا", "ديما", "دينا", "رؤى", "رئيسة", "رئيسه", "رائدة", "رائده", "رابعة", "رابعه", "رانية", "رانيه", "راوية", "راويه", "رايقة", "رايقه", "ربا", "رحمة", "رحمه", "رزان", "رسمية", "رسميه", "رشا", "رغد", "رقية", "رقيه", "رنا", "رندة", "رنده", "روان", "رولا", "رويدة", "رويده", "ريم", "ريما", "زهرة", "زهره", "زهرية", "زهريه", "زهية", "زهيه", "ساجدة", "ساجده", "سارة", "ساره", "سارية", "ساريه", "سامية", "ساميه", "سجى", "سحر", "سعدية", "سعديه", "سلمى", "سلمي", "سلمية", "سلميه", "سلوى", "سما", "سماحة", "سماحه", "سمية", "سميرة", "سميره", "سميه", "سهيلة", "سهيله", "شادية", "شاديه", "شكرية", "شكريه", "شهد", "صالحة", "صالحه", "صبحة", "صبحه", "صبحية", "صبحيه", "صفية", "صفيه", "عائشة", "عائشه", "عايدة", "عايده", "عايشة", "عايشه", "عبيدة", "عبيده", "عبير", "عزة", "عزه", "عزيزة", "عزيزه", "عطرة", "عطره", "عميرة", "عميره", "غادة", "غاده", "غالية", "غاليه", "فادية", "فاديه", "فاطمة", "فاطمه", "فايزة", "فايزه", "فايقة", "فايقه", "فتحية", "فتحيه", "فدوة", "فدوه", "فدوى", "فرح", "فرحانة", "فرحانه", "فلسطينة", "فلسطينه", "فوزية", "فوزيه", "كفاية", "كفايه", "لطيفة", "لطيفه", "لمياء", "ليلى", "ليلي", "لينا", "ماجدة", "ماجده", "ماريا", "مرام", "مروة", "مروه", "مروى", "مريم", "مسيرة", "مسيره", "مفيدة", "مفيده", "مقبولة", "مقبوله", "منى", "مني", "منيرة", "منيره", "مي", "ميسرة", "ميسره", "ميمونة", "ميمونه", "نادرة", "نادره", "نادية", "ناديه", "ناهدة", "ناهده", "نجاة", "نجاه", "ندى", "ندي", "نزهة", "نزهه", "نسمة", "نسمه", "نسيبة", "نسيبه", "نصرة", "نصره", "نهاية", "نهايه", "نهلة", "نهله", "نور", "نورا", "نورة", "نوره", "نورهان", "هالة", "هاله", "هبة", "هبه", "هداية", "هدايه", "هدى", "هدي", "هدية", "هديه", "هذبة", "هذبه", "هنادي", "هيفا", "وردة", "ورده", "وصفية", "وصفيه", "وهبة", "وهبه", "يسرى", "يسري"];
-function isFemaleName(name){const parts=String(name??'').trim().split(/\s+/).filter(Boolean);if(!parts.length)return false;const first=parts[0].replace(/[أإآ]/g,'ا');return femaleNames.some(f=>first===f);}
-function runAudit(){if(!rows.length){alert('ارفع ملفًا يحتوي على بيانات أولًا.');return}const nk=document.getElementById('nameCol').value,ik=document.getElementById('idCol').value,pk=document.getElementById('phoneCol').value;if(!nk||!ik||!pk){alert('حدد أعمدة الاسم والهوية والهاتف.');return}const counts={};rows.forEach(r=>{const id=val(r,ik);if(id)counts[id]=(counts[id]||0)+1});results.duplicates=rows.filter(r=>{const id=val(r,ik);return id&&counts[id]>1});results.names=rows.filter(r=>{const n=val(r,nk);return n.split(/\s+/).filter(Boolean).length<4});results.empties=rows.filter(r=>!val(r,nk)||!val(r,ik)||!val(r,pk));results.femaleHeads=rows.filter(r=>isFemaleName(val(r,nk)));const phoneAuditHeader='ملاحظة رقم الهاتف';results.phoneAudit=rows.map(r=>{const p=phoneNorm(val(r,pk));const accepted=!!p&&(p.startsWith('059')||p.startsWith('59')||p.startsWith('056')||p.startsWith('56'));return {...r,[phoneAuditHeader]:accepted?'مقبول':'غير مقبول'}});results.phones=results.phoneAudit.filter(r=>r[phoneAuditHeader]==='غير مقبول');const seen=new Set();results.clean=rows.filter(r=>{const id=val(r,ik);if(!id)return true;if(seen.has(id))return false;seen.add(id);return true});results.validPhones=rows.filter(r=>{const id=val(r,ik);const p=phoneNorm(val(r,pk));const accepted=!!p&&(p.startsWith('059')||p.startsWith('59')||p.startsWith('056')||p.startsWith('56'));return !!id&&counts[id]===1&&accepted}).map(r=>({...r,[phoneAuditHeader]:'مقبول'}));document.getElementById('totalCount').textContent=rows.length.toLocaleString('en-US');document.getElementById('dupCount').textContent=results.duplicates.length.toLocaleString('en-US');document.getElementById('nameCount').textContent=results.names.length.toLocaleString('en-US');document.getElementById('phoneCount').textContent=results.phones.length.toLocaleString('en-US');renderTable('dupTable',results.duplicates);renderTable('nameTable',results.names);renderTable('phoneTable',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف'));document.getElementById('status').classList.remove('hidden');document.getElementById('status').className='notice success';document.getElementById('status').textContent=`اكتمل التدقيق: ${rows.length} سجلًا، ${results.duplicates.length} سجلًا ضمن مجموعة مكررة، ${results.names.length} اسمًا غير رباعي، ${results.phones.length} رقم هاتف مخالف، ${results.empties.length} سجلًا يحتوي على خلايا فارغة، و${results.femaleHeads.length} سجلًا لربّة أسرة (اسم أنثوي).`;showPage('dashboard')}
-function renderTable(id,data,displayHeaders=headers){const t=document.getElementById(id);if(!displayHeaders.length){t.innerHTML='';return}t.innerHTML='<thead><tr>'+displayHeaders.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(data.length?data.slice(0,500).map(r=>'<tr>'+displayHeaders.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${displayHeaders.length}">لا توجد سجلات للعرض</td></tr>` )+'</tbody>';if(data.length>500){t.insertAdjacentHTML('beforeend',`<caption>يُعرض أول 500 سجل فقط في الشاشة؛ ملف Excel يحتوي على جميع النتائج.</caption>`)}}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportRows(type){if(!window.XLSX){alert('مكتبة Excel غير متاحة. تحقق من الإنترنت.');return}if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const data=type==='clean'?results.clean:results[type];if(!data){alert('شغّل التدقيق أولًا.');return}const outHeaders=(type==='phoneAudit'||type==='phones'||type==='validPhones')?headers.concat('ملاحظة رقم الهاتف'):headers;const ws=XLSX.utils.json_to_sheet(data,{header:outHeaders});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'النتائج');const names={clean:'الكشف_بعد_إزالة_التكرار',duplicates:'السجلات_المكررة',names:'الأسماء_غير_الرباعية',phones:'الهواتف_غير_المقبولة',phoneAudit:'تدقيق_أرقام_الهواتف',validPhones:'البيانات_الصحيحة_والهواتف_المقبولة_بدون_تكرار_الهوية',empties:'الخلايا_الفارغة',femaleHeads:'ربات_الأسر_الأسماء_الأنثوية'};XLSX.writeFile(wb,(names[type]||'التقرير')+'.xlsx')}
-function exportAll(){if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const wb=XLSX.utils.book_new();[['الكشف النهائي',results.clean,headers],['بيانات صحيحة بهاتف مقبول',results.validPhones,headers.concat('ملاحظة رقم الهاتف')],['المكررات',results.duplicates,headers],['أسماء غير رباعية',results.names,headers],['هواتف غير مقبولة',results.phones,headers.concat('ملاحظة رقم الهاتف')],['تدقيق كل الهواتف',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف')],['الخلايا الفارغة',results.empties,headers],['ربّات الأسر (أسماء أنثوية)',results.femaleHeads,headers]].forEach(([n,d,h])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d,{header:h}),n));XLSX.writeFile(wb,'تقرير_تدقيق_إيواءات_دير_البلح.xlsx')}
-document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('هل تريد مسح بيانات الملف من الصفحة؟'))return;workbook=null;rows=[];headers=[];results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};document.getElementById('fileInput').value='';document.getElementById('sheetSelect').innerHTML='<option>ارفع ملفًا أولًا</option>';document.getElementById('sheetSelect').disabled=true;['nameCol','idCol','phoneCol'].forEach(id=>{document.getElementById(id).innerHTML='';document.getElementById(id).disabled=true});document.getElementById('runBtn').disabled=true;['totalCount','dupCount','nameCount','phoneCount'].forEach(id=>document.getElementById(id).textContent='0');['dupTable','nameTable','phoneTable'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('status').classList.add('hidden');showPage('dashboard')});
-</script>
-<script>
-(() => {
-  const $=id=>document.getElementById(id);let baseBook=null,checkBook=null,baseRows=[],checkRows=[],matchedRows=[],unmatchedRows=[],baseHeaders=[],checkHeaders=[],singleRows=[];
-  function setStatus(msg,type='ok'){const s=$('matchStatus');s.textContent=msg;s.className='match-status '+type;const icon=document.createElement('i');icon.setAttribute('data-lucide',type==='err'?'alert-circle':'check-circle-2');icon.setAttribute('aria-hidden','true');s.prepend(icon);if(window.lucide)window.lucide.createIcons()}
-  function norm(v){if(v===null||v===undefined)return '';let s=String(v).trim();if(!s)return '';return s.replace(/[\s\-‐‑‒–—_./\\()]/g,'').replace(/[^0-9]/g,'')}
-  function readFile(file,which){if(!file)return; if(typeof XLSX==='undefined'){setStatus('تعذّر تحميل مكتبة Excel. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.','err');return}const reader=new FileReader();reader.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:false});if(which==='base'){baseBook=wb;$('baseName').textContent=file.name;fillSheets(wb,'baseSheet','baseId');$('baseCard').classList.add('has-file')}else{checkBook=wb;$('checkName').textContent=file.name;fillSheets(wb,'checkSheet','checkId');$('checkCard').classList.add('has-file')}checkReady()}catch(err){setStatus('تعذرت قراءة الملف. تأكد أن الملف بصيغة Excel أو CSV صالح.','err')}};reader.readAsArrayBuffer(file)}
-  function fillSheets(wb,sheetId,idId){const s=$(sheetId);s.innerHTML='';wb.SheetNames.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.disabled=false;loadSheet(sheetId,idId)}
-  function loadSheet(sheetId,idId){const wb=sheetId==='baseSheet'?baseBook:checkBook;if(!wb)return;const name=$(sheetId).value;const ws=wb.Sheets[name];const arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const headers=(arr[0]||[]).map((v,i)=>String(v||('عمود '+(i+1))).trim());const sel=$(idId);sel.innerHTML='';headers.forEach((h,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(h||('عمود '+(i+1)))+' — العمود '+(i+1);sel.appendChild(o)});sel.disabled=!headers.length;sel.dataset.headers=JSON.stringify(headers);if(headers.length){const likely=headers.findIndex(h=>/هوية|رقم.*(هوية|وطني)|identity|national.?id|id number/i.test(h));sel.value=String(likely>=0?likely:0)}}
-  function rowsFrom(wb,sheetId){const ws=wb.Sheets[$(sheetId).value];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const headers=(aoa.shift()||[]).map((v,i)=>String(v||('عمود '+(i+1))).trim());const rows=aoa.filter(r=>r.some(v=>String(v??'').trim()!==''));return {headers,rows}}
-  function checkReady(){const ready=!!(baseBook&&checkBook&&$('baseId').options.length&&$('checkId').options.length);$('compareBtn').disabled=!ready;$('comparePanel').classList.toggle('is-ready',ready)}
-  $('baseFile').addEventListener('change',e=>readFile(e.target.files[0],'base'));$('checkFile').addEventListener('change',e=>readFile(e.target.files[0],'check'));$('baseSheet').addEventListener('change',()=>{loadSheet('baseSheet','baseId');checkReady()});$('checkSheet').addEventListener('change',()=>{loadSheet('checkSheet','checkId');checkReady()});
-  $('findSingleBtn').addEventListener('click',()=>{
-    const raw=$('singleId').value;
-    const ids=[...new Set(raw.split(/[\n\r,;،]+/).map(v=>norm(v)).filter(Boolean))];
-    singleRows=[];
-    $('exportSingleBtn').disabled=true;
-    $('searchSummary').hidden=true;
-    if(!baseBook){$('singleStatus').textContent='يرجى رفع الكشف الأساسي أولًا.';return;}
-    if(!ids.length){$('singleStatus').textContent='أدخل رقم هوية واحدًا على الأقل. افصل بين الأرقام بأسطر أو فواصل.';return;}
-    try{
-      const b=rowsFrom(baseBook,'baseSheet');
-      baseHeaders=b.headers;
-      const bi=Number($('baseId').value);
-      const wanted=new Set(ids);
-      singleRows=b.rows.filter(r=>wanted.has(norm(r[bi])));
-      const found=new Set(singleRows.map(r=>norm(r[bi])).filter(Boolean));
-      const missing=ids.filter(id=>!found.has(id));
-      $('foundCount').textContent=found.size.toLocaleString('en-US');
-      $('missingCount').textContent=missing.length.toLocaleString('en-US');
-      $('searchSummary').hidden=false;
-      if(singleRows.length){
-        $('singleStatus').textContent='عدد أرقام الهوية المدخلة: '+ids.length+'؛ السجلات التي عُثر عليها: '+singleRows.length+'؛ أرقام لم يُعثر عليها: '+missing.length+(missing.length?' — '+missing.join('، '):'')+'. سيتم تصدير البيانات الكاملة من الكشف الأساسي.';
-        $('exportSingleBtn').disabled=false;
-      }else{
-        $('singleStatus').textContent='لم يتم العثور على أي من أرقام الهوية المدخلة في الكشف الأساسي.';
+// ============================================================
+// Supabase Configuration
+// ============================================================
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_FUNCTIONS_URL = `${SUPABASE_URL}/functions/v1`;
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ============================================================
+// Global State
+// ============================================================
+let currentUser = null;
+let authToken = null;
+let currentData = [];
+let workbook = null;
+let currentSheet = '';
+let currentAuditTab = 'duplicates';
+let shelters = [];
+
+// ============================================================
+// Authentication (بدون بريد إلكتروني)
+// ============================================================
+async function checkAuth() {
+  const token = localStorage.getItem('auth_token');
+  const userData = localStorage.getItem('user_data');
+  
+  if (token && userData) {
+    try {
+      const user = JSON.parse(userData);
+      if (user.exp > Date.now()) {
+        authToken = token;
+        currentUser = user;
+        showApp();
+      } else {
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user_data');
+        showLogin();
       }
-    }catch(err){$('singleStatus').textContent='تعذر البحث. تأكد من رفع الكشف الأساسي واختيار ورقة العمل وعمود الهوية.';}
+    } catch (e) {
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('user_data');
+      showLogin();
+    }
+  } else {
+    showLogin();
+  }
+}
+
+function showLogin() {
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('appLayout').classList.add('hidden');
+  document.getElementById('loadingScreen').classList.add('hidden');
+}
+
+function showApp() {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('appLayout').classList.remove('hidden');
+  document.getElementById('loadingScreen').classList.add('hidden');
+  
+  document.getElementById('userName').textContent = currentUser.full_name;
+  document.getElementById('userRole').textContent = 
+    currentUser.role === 'admin' ? 'مدير النظام' :
+    currentUser.role === 'editor' ? 'محرر البيانات' : 'مستخدم عرض';
+  document.getElementById('userAvatar').textContent = currentUser.full_name.charAt(0);
+  document.getElementById('welcomeName').textContent = currentUser.full_name;
+  
+  // إظهار/إخفاء عناصر المدير
+  const adminElements = document.querySelectorAll('.admin-only');
+  const adminSectionTitle = document.getElementById('adminSectionTitle');
+  if (currentUser.role === 'admin') {
+    adminElements.forEach(el => el.style.display = 'flex');
+    adminSectionTitle.style.display = 'block';
+  } else {
+    adminElements.forEach(el => el.style.display = 'none');
+    adminSectionTitle.style.display = 'none';
+  }
+  
+  loadDashboard();
+  loadShelters();
+}
+
+async function logout() {
+  if (!confirm('هل تريد تسجيل الخروج؟')) return;
+  localStorage.removeItem('auth_token');
+  localStorage.removeItem('user_data');
+  authToken = null;
+  currentUser = null;
+  currentData = [];
+  showLogin();
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const loginBtn = document.getElementById('loginBtn');
+  const loginBtnText = document.getElementById('loginBtnText');
+  const errorDiv = document.getElementById('loginError');
+  
+  if (!username) {
+    errorDiv.textContent = 'يرجى إدخال اسم المستخدم';
+    errorDiv.classList.remove('hidden');
+    return;
+  }
+  if (!password) {
+    errorDiv.textContent = 'يرجى إدخال كلمة المرور';
+    errorDiv.classList.remove('hidden');
+    return;
+  }
+  
+  loginBtn.disabled = true;
+  loginBtnText.innerHTML = '<span class="login-spinner"></span> جاري تسجيل الدخول...';
+  errorDiv.classList.add('hidden');
+  
+  try {
+    const response = await fetch(`${SUPABASE_FUNCTIONS_URL}/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ username, password }),
+    });
+    
+    const data = await response.json();
+    
+    if (!data.success) {
+      throw new Error(data.error || 'اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+    
+    localStorage.setItem('auth_token', data.token);
+    localStorage.setItem('user_data', JSON.stringify(data.user));
+    authToken = data.token;
+    currentUser = data.user;
+    
+    showApp();
+  } catch (error) {
+    errorDiv.textContent = error.message || 'حدث خطأ أثناء تسجيل الدخول';
+    errorDiv.classList.remove('hidden');
+  } finally {
+    loginBtn.disabled = false;
+    loginBtnText.textContent = 'تسجيل الدخول';
+  }
+});
+
+function togglePassword() {
+  const input = document.getElementById('password');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+// ============================================================
+// Navigation
+// ============================================================
+function showPage(page) {
+  const pages = ['dashboard', 'import', 'audit', 'search', 'reports', 'users', 'settings'];
+  pages.forEach(p => {
+    const el = document.getElementById(`${p}Page`);
+    if (el) el.classList.add('hidden');
   });
-  $('exportSingleBtn').addEventListener('click',()=>{
-    if(!singleRows.length)return;
-    exportXlsx([...baseHeaders,'نتيجة المطابقة'],singleRows.map(r=>[...r,'تم العثور عليه — بيانات من الكشف الأساسي']),'بيانات_الهويات_المحددة_من_الكشف_الأساسي.xlsx');
+  const target = document.getElementById(`${page}Page`);
+  if (target) target.classList.remove('hidden');
+  
+  document.querySelectorAll('.sidebar-link').forEach(link => {
+    link.classList.remove('active');
+    if (link.dataset.page === page) link.classList.add('active');
   });
-  $('compareBtn').addEventListener('click',()=>{try{if(typeof XLSX==='undefined')throw Error('مكتبة Excel غير متاحة. تحقق من الإنترنت.');const b=rowsFrom(baseBook,'baseSheet'),c=rowsFrom(checkBook,'checkSheet');baseHeaders=b.headers;checkHeaders=c.headers;baseRows=b.rows;checkRows=c.rows;const bi=Number($('baseId').value),ci=Number($('checkId').value);const ids=new Set(baseRows.map(r=>norm(r[bi])).filter(Boolean));matchedRows=baseRows.filter(r=>{const id=norm(r[bi]);return id&&checkRows.some(cr=>norm(cr[ci])===id)});unmatchedRows=checkRows.filter(r=>{const id=norm(r[ci]);return !id||!ids.has(id)});$('totalNum').textContent=checkRows.length.toLocaleString('en-US');$('matchedNum').textContent=matchedRows.length.toLocaleString('en-US');$('unmatchedNum').textContent=unmatchedRows.length.toLocaleString('en-US');$('output').hidden=false;setStatus('اكتملت المطابقة. ملف المسجلين مأخوذ من الكشف الأساسي، وملف غير المسجلين مأخوذ من الكشف الثاني.');renderPreview();}catch(e){setStatus(e.message||'حدث خطأ أثناء المطابقة.','err')}});
-  function renderPreview(){const headers=checkHeaders;const rows=unmatchedRows.slice(0,10);let html='<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>';if(!rows.length)html+='<tr><td colspan="'+Math.max(headers.length,1)+'">لا توجد أسر غير مسجلة.</td></tr>';rows.forEach(r=>{html+='<tr>'+headers.map((_,i)=>'<td>'+esc(r[i]??'')+'</td>').join('')+'</tr>'});html+='</tbody></table>'; $('preview').innerHTML=html}
-  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function exportXlsx(headers,rows,name){if(typeof XLSX==='undefined'){setStatus('مكتبة Excel غير متاحة. تحقق من الإنترنت.','err');return}const aoa=[headers,...rows];const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=headers.map((h,i)=>({wch:Math.min(35,Math.max(12,String(h).length+3))}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'نتائج المطابقة');XLSX.writeFile(wb,name,{compression:true})}
-  $('exportMatched').addEventListener('click',()=>exportXlsx([...baseHeaders,'نتيجة المطابقة'],matchedRows.map(r=>[...r,'مطابق — بيانات من الكشف الأساسي']),'الأسر_المسجلة_حسب_الكشف_الأساسي.xlsx'));
-  $('exportUnmatched').addEventListener('click',()=>exportXlsx([...checkHeaders,'نتيجة المطابقة'],unmatchedRows.map(r=>[...r,'غير مسجل — بيانات من الكشف الثاني']),'الأسر_غير_المسجلة_حسب_الكشف_الثاني.xlsx'));
-  $('matchResetBtn').addEventListener('click',()=>{baseBook=checkBook=null;baseRows=checkRows=matchedRows=unmatchedRows=singleRows=[];baseHeaders=checkHeaders=[];$('singleId').value='';$('singleStatus').textContent='';$('searchSummary').hidden=true;$('exportSingleBtn').disabled=true;$('baseFile').value='';$('checkFile').value='';$('baseName').textContent='لم يتم اختيار ملف بعد';$('checkName').textContent='لم يتم اختيار ملف بعد';$('baseCard').classList.remove('has-file');$('checkCard').classList.remove('has-file');$('comparePanel').classList.remove('is-ready');['baseSheet','checkSheet','baseId','checkId'].forEach(id=>{ $(id).innerHTML='<option>ارفع الملف أولًا</option>';$(id).disabled=true});$('compareBtn').disabled=true;$('output').hidden=true;$('matchStatus').className='match-status';$('matchStatus').textContent=''});
-})();
-const themeToggle=document.getElementById('themeToggle');
-function syncThemeToggle(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');document.getElementById('themeLabel').textContent=dark?'الوضع الليلي':'الوضع النهاري';document.querySelector('meta[name="theme-color"]').content=dark?'#0B1120':'#2563EB'}
-themeToggle.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('family-match-theme',document.documentElement.dataset.theme)}catch(e){}syncThemeToggle()});
-syncThemeToggle();
-window.addEventListener('DOMContentLoaded',()=>{if(window.lucide)window.lucide.createIcons()});
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61895d2799fafa7',t:'MTc5NTg2MDY1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61895d2799fafa7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+  
+  const titles = {
+    dashboard: 'لوحة التحكم',
+    import: 'رفع وتدقيق الكشوفات',
+    audit: 'التدقيق والمراجعة',
+    search: 'البحث عن الأسر',
+    reports: 'التقارير والتصدير',
+    users: 'إدارة المستخدمين',
+    settings: 'الإعدادات'
+  };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+  
+  if (page === 'dashboard') loadDashboard();
+  if (page === 'audit') loadAuditData();
+  if (page === 'search') { loadSearchShelters(); handleSearch(); }
+  if (page === 'reports') { loadReportsShelters(); loadReportsData(); }
+  if (page === 'users') loadUsers();
+  if (page === 'import') loadShelters();
+  
+  // إغلاق القائمة في الموبايل
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ============================================================
+// Dashboard
+// ============================================================
+async function loadDashboard() {
+  const { data: families } = await supabase.from('families').select('*');
+  if (!families) return;
+  
+  currentData = families;
+  updateStats(families);
+}
+
+function updateStats(families) {
+  const idCounts = {};
+  families.forEach(r => {
+    if (!r.national_id) return;
+    idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+  });
+  const duplicateCount = Object.values(idCounts).filter(c => c > 1).reduce((a, b) => a + b, 0);
+  
+  document.getElementById('statTotal').textContent = families.length.toLocaleString('ar-EG');
+  document.getElementById('statDuplicates').textContent = duplicateCount.toLocaleString('ar-EG');
+  document.getElementById('statInvalidNames').textContent = 
+    families.filter(r => r.name_parts_count < 4 && r.full_name).length.toLocaleString('ar-EG');
+  document.getElementById('statInvalidPhones').textContent = 
+    families.filter(r => r.phone_status === 'invalid').length.toLocaleString('ar-EG');
+  document.getElementById('statFemaleHeads').textContent = 
+    families.filter(r => r.is_female_head).length.toLocaleString('ar-EG');
+  document.getElementById('statEmptyCells').textContent = 
+    families.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty').length.toLocaleString('ar-EG');
+}
+
+// ============================================================
+// Shelters
+// ============================================================
+async function loadShelters() {
+  const { data } = await supabase.from('shelters').select('*').eq('is_active', true).order('shelter_name');
+  shelters = data || [];
+  
+  const select = document.getElementById('shelterSelect');
+  if (select) {
+    select.innerHTML = '<option value="">— اختر مركز الإيواء —</option>';
+    shelters.forEach(s => {
+      select.innerHTML += `<option value="${s.id}">${s.shelter_name}</option>`;
+    });
+  }
+}
+
+async function loadSearchShelters() {
+  const { data } = await supabase.from('shelters').select('*').eq('is_active', true).order('shelter_name');
+  const select = document.getElementById('searchShelter');
+  if (select && data) {
+    select.innerHTML = '<option value="">جميع المراكز</option>';
+    data.forEach(s => {
+      select.innerHTML += `<option value="${s.id}">${s.shelter_name}</option>`;
+    });
+  }
+}
+
+async function loadReportsShelters() {
+  const { data } = await supabase.from('shelters').select('*').eq('is_active', true).order('shelter_name');
+  const select = document.getElementById('reportShelter');
+  if (select && data) {
+    select.innerHTML = '<option value="">جميع المراكز</option>';
+    data.forEach(s => {
+      select.innerHTML += `<option value="${s.id}">${s.shelter_name}</option>`;
+    });
+  }
+}
+
+// ============================================================
+// Import
+// ============================================================
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    workbook = XLSX.read(e.target.result, { type: 'array' });
+    const sheetSelect = document.getElementById('sheetSelect');
+    sheetSelect.innerHTML = '';
+    workbook.SheetNames.forEach(name => {
+      sheetSelect.innerHTML += `<option value="${name}">${name}</option>`;
+    });
+    loadSheetData();
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function loadSheetData() {
+  const sheetName = document.getElementById('sheetSelect').value;
+  if (!sheetName || !workbook) return;
+  
+  const sheet = workbook.Sheets[sheetName];
+  const data = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+  
+  if (data.length === 0) return;
+  
+  document.getElementById('recordCount').textContent = data.length.toLocaleString('ar-EG');
+  
+  const headers = Object.keys(data[0]);
+  const colName = document.getElementById('colName');
+  const colId = document.getElementById('colId');
+  const colPhone = document.getElementById('colPhone');
+  
+  colName.innerHTML = '<option value="">— اختر —</option>';
+  colId.innerHTML = '<option value="">— اختر —</option>';
+  colPhone.innerHTML = '<option value="">— اختر —</option>';
+  
+  headers.forEach(h => {
+    colName.innerHTML += `<option value="${h}">${h}</option>`;
+    colId.innerHTML += `<option value="${h}">${h}</option>`;
+    colPhone.innerHTML += `<option value="${h}">${h}</option>`;
+  });
+  
+  // Auto-detect
+  headers.forEach(h => {
+    const lower = h.toLowerCase();
+    if ((lower.includes('اسم') || lower.includes('name')) && !colName.value) colName.value = h;
+    if ((lower.includes('هوية') || lower.includes('national') || lower.includes('id')) && !colId.value) colId.value = h;
+    if ((lower.includes('هاتف') || lower.includes('جوال') || lower.includes('phone') || lower.includes('mobile')) && !colPhone.value) colPhone.value = h;
+  });
+  
+  // Preview
+  renderPreview(data.slice(0, 5), headers);
+}
+
+function renderPreview(data, headers) {
+  const container = document.getElementById('previewTable');
+  if (!data || data.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+  
+  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr>';
+  headers.slice(0, 6).forEach(h => html += `<th>${h}</th>`);
+  html += '</tr></thead><tbody>';
+  
+  data.forEach(row => {
+    html += '<tr>';
+    headers.slice(0, 6).forEach(h => {
+      html += `<td>${String(row[h] || '').substring(0, 50)}</td>`;
+    });
+    html += '</tr>';
+  });
+  
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function proceedToConfirm() {
+  const shelterId = document.getElementById('shelterSelect').value;
+  const colName = document.getElementById('colName').value;
+  const colId = document.getElementById('colId').value;
+  const colPhone = document.getElementById('colPhone').value;
+  const errorDiv = document.getElementById('step2Error');
+  
+  if (!colName || !colId || !colPhone) {
+    errorDiv.textContent = 'يجب تحديد جميع الأعمدة الأساسية (الاسم، الهوية، الهاتف)';
+    errorDiv.classList.remove('hidden');
+    return;
+  }
+  if (!shelterId) {
+    errorDiv.textContent = 'يجب اختيار مركز الإيواء';
+    errorDiv.classList.remove('hidden');
+    return;
+  }
+  
+  errorDiv.classList.add('hidden');
+  
+  const sheetName = document.getElementById('sheetSelect').value;
+  const sheet = workbook.Sheets[sheetName];
+  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+  
+  document.getElementById('confirmFileName').textContent = document.getElementById('fileInput').files[0].name;
+  document.getElementById('confirmRecordCount').textContent = rows.length.toLocaleString('ar-EG');
+  document.getElementById('confirmShelter').textContent = shelters.find(s => s.id === shelterId)?.shelter_name || '—';
+  
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.remove('hidden');
+}
+
+function backToStep2() {
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  document.getElementById('step3Error').classList.add('hidden');
+}
+
+async function confirmImport() {
+  const shelterId = document.getElementById('shelterSelect').value;
+  const colName = document.getElementById('colName').value;
+  const colId = document.getElementById('colId').value;
+  const colPhone = document.getElementById('colPhone').value;
+  const confirmBtn = document.getElementById('confirmBtn');
+  const errorDiv = document.getElementById('step3Error');
+  
+  confirmBtn.disabled = true;
+  confirmBtn.innerHTML = '<span class="login-spinner"></span> جاري المسح والاستيراد...';
+  errorDiv.classList.add('hidden');
+  
+  try {
+    // مسح البيانات القديمة
+    await supabase.from('families').delete().eq('shelter_id', shelterId);
+    
+    const sheetName = document.getElementById('sheetSelect').value;
+    const sheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+    
+    const families = rows.map(row => {
+      const fullName = String(row[colName] || '').trim();
+      const nationalId = String(row[colId] || '').trim();
+      const phone = String(row[colPhone] || '').trim();
+      
+      return {
+        shelter_id: shelterId,
+        full_name: fullName,
+        national_id: nationalId,
+        phone: phone,
+        is_female_head: isFemaleName(fullName),
+        name_parts_count: countNameParts(fullName),
+        phone_status: validatePhone(phone),
+        original_data: row,
+      };
+    });
+    
+    // Insert in batches
+    const BATCH_SIZE = 500;
+    for (let i = 0; i < families.length; i += BATCH_SIZE) {
+      const chunk = families.slice(i, i + BATCH_SIZE);
+      const { error } = await supabase.from('families').insert(chunk);
+      if (error) throw error;
+    }
+    
+    // Calculate stats
+    const idCounts = {};
+    families.forEach(r => {
+      if (!r.national_id) return;
+      idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+    });
+    const duplicateCount = Object.values(idCounts).filter(c => c > 1).reduce((a, b) => a + b, 0);
+    
+    document.getElementById('resultTotal').textContent = families.length.toLocaleString('ar-EG');
+    document.getElementById('resultDuplicates').textContent = duplicateCount.toLocaleString('ar-EG');
+    document.getElementById('resultInvalidNames').textContent = 
+      families.filter(r => r.name_parts_count < 4 && r.full_name).length.toLocaleString('ar-EG');
+    document.getElementById('resultInvalidPhones').textContent = 
+      families.filter(r => r.phone_status === 'invalid').length.toLocaleString('ar-EG');
+    document.getElementById('resultFemaleHeads').textContent = 
+      families.filter(r => r.is_female_head).length.toLocaleString('ar-EG');
+    
+    currentData = families;
+    
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('step4').classList.remove('hidden');
+  } catch (error) {
+    errorDiv.textContent = 'حدث خطأ: ' + error.message;
+    errorDiv.classList.remove('hidden');
+  } finally {
+    confirmBtn.disabled = false;
+    confirmBtn.innerHTML = '✓ تأكيد المسح والاستيراد';
+  }
+}
+
+function resetImport() {
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('step4').classList.add('hidden');
+  document.getElementById('fileInput').value = '';
+  workbook = null;
+  currentData = [];
+}
+
+// ============================================================
+// Validation Functions
+// ============================================================
+const FEMALE_NAMES = new Set([
+  'فاطمة', 'عائشة', 'مريم', 'خديجة', 'زينب', 'رقية', 'أمينة', 'آمنة',
+  'سارة', 'هدى', 'نور', 'ليلى', 'سلمى', 'هند', 'رانيا', 'دانا', 'لينا',
+  'ريم', 'دينا', 'سمر', 'هبة', 'منى', 'سها', 'رنا', 'غادة', 'نادية',
+  'سامية', 'علية', 'جميلة', 'حليمة', 'آسيا', 'بلقيس', 'ياسمين', 'جنى',
+  'تالا', 'لارا', 'جودي', 'ميساء', 'أسماء', 'سعاد', 'سعيدة', 'حمدة',
+  'منيرة', 'شذى', 'وفاء', 'إيمان', 'أمل', 'سهام', 'نوال', 'حنان',
+  'سائدة', 'فردوس', 'جنات', 'كوثر', 'تقوى', 'وردة', 'زهرة', 'دلال',
+  'غيداء', 'ميس', 'ألاء', 'آية', 'تسنيم', 'سجى', 'شروق', 'مها',
+  'هيا', 'روان', 'جوان', 'سندس', 'نرمين', 'سهى', 'إسلام', 'جهاد',
+  'عبير', 'نجلاء', 'سميرة', 'فريدة', 'لطيفة', 'صفية', 'راضية', 'زينة',
+  'شادية', 'خولة', 'سمية', 'أم', 'ميسون', 'نفيسة', 'ثريا', 'هيفاء',
+  'لمياء', 'نهاد', 'ابتسام', 'اعتدال', 'إخلاص', 'بثينة', 'بشرى',
+  'تغريد', 'تمام', 'جليلة', 'حياة', 'خلود', 'دارين', 'دعاء', 'ديما',
+  'ربى', 'رحمة', 'رزان', 'رشا', 'رفيف', 'رمال', 'رهف', 'رويدة',
+  'ريما', 'ريمان', 'زهور', 'سارا', 'سدن', 'سدين', 'سلسبيل', 'سما',
+  'سماح', 'سماء', 'سوزان', 'سوسن', 'ضحى', 'ضياء', 'طاهرة', 'ظلال',
+  'عفاف', 'علياء', 'غدير', 'غرام', 'غزل', 'فتحية', 'فدوى', 'فريال',
+  'فطوم', 'فلة', 'لمى', 'لميس', 'لنا', 'لورا', 'لورينا', 'لونا',
+  'مايا', 'مجدولين', 'مرح', 'مروة', 'مشيرة', 'ملك', 'ناردين', 'نبال',
+  'نجوى', 'ندى', 'نسرين', 'نغم', 'نور', 'نيروز', 'هالة', 'هديل'
+]);
+
+function normalizeArabic(text) {
+  if (!text) return '';
+  return String(text)
+    .trim()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[إأآا]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ');
+}
+
+function isFemaleName(fullName) {
+  if (!fullName) return false;
+  const parts = normalizeArabic(fullName).split(' ').filter(Boolean);
+  if (parts.length === 0) return false;
+  const firstName = parts[0];
+  
+  if (FEMALE_NAMES.has(firstName)) return true;
+  for (const name of FEMALE_NAMES) {
+    if (normalizeArabic(name) === firstName) return true;
+  }
+  return false;
+}
+
+function countNameParts(fullName) {
+  if (!fullName) return 0;
+  return String(fullName).trim().split(/\s+/).filter(p => p.length > 0).length;
+}
+
+function normalizePhone(phone) {
+  if (!phone) return '';
+  const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  let result = String(phone).trim();
+  arabicNums.forEach((n, i) => { result = result.replace(new RegExp(n, 'g'), i); });
+  result = result.replace(/[\s\-\(\)]/g, '');
+  return result;
+}
+
+function validatePhone(phone) {
+  const normalized = normalizePhone(phone);
+  if (!normalized) return 'empty';
+  if (!/^\d+$/.test(normalized)) return 'invalid';
+  
+  const prefixes = ['059', '59', '056', '56'];
+  for (const prefix of prefixes) {
+    if (normalized.startsWith(prefix)) {
+      const expectedLength = prefix.startsWith('0') ? 10 : 9;
+      if (normalized.length === expectedLength) return 'valid';
+    }
+  }
+  return 'invalid';
+}
+
+// ============================================================
+// Audit
+// ============================================================
+async function loadAuditData() {
+  const { data: families } = await supabase.from('families').select('*');
+  if (!families) return;
+  
+  currentData = families;
+  
+  const idCounts = {};
+  families.forEach(r => {
+    if (!r.national_id) return;
+    idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+  });
+  const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
+  
+  const duplicates = families.filter(r => r.national_id && duplicateIds.has(r.national_id));
+  const names = families.filter(r => r.name_parts_count < 4 && r.full_name);
+  const phones = families.filter(r => r.phone_status === 'invalid');
+  const empty = families.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
+  const female = families.filter(r => r.is_female_head);
+  
+  document.getElementById('auditTotal').textContent = families.length.toLocaleString('ar-EG');
+  document.getElementById('badgeDuplicates').textContent = duplicates.length;
+  document.getElementById('badgeNames').textContent = names.length;
+  document.getElementById('badgePhones').textContent = phones.length;
+  document.getElementById('badgeEmpty').textContent = empty.length;
+  document.getElementById('badgeFemale').textContent = female.length;
+  
+  showAuditTab('duplicates');
+}
+
+function showAuditTab(tab) {
+  currentAuditTab = tab;
+  
+  // Update buttons
+  document.querySelectorAll('[data-audit]').forEach(btn => {
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-outline');
+  });
+  const activeBtn = document.querySelector(`[data-audit="${tab}"]`);
+  if (activeBtn) {
+    activeBtn.classList.remove('btn-outline');
+    activeBtn.classList.add('btn-primary');
+  }
+  
+  const titles = {
+    duplicates: 'الهويات المكررة',
+    names: 'الأسماء غير الرباعية',
+    phones: 'الهواتف المخالفة',
+    empty: 'الخلايا الفارغة',
+    female: 'ربّات الأسر'
+  };
+  document.getElementById('auditTitle').textContent = titles[tab];
+  
+  let data = [];
+  if (tab === 'duplicates') {
+    const idCounts = {};
+    currentData.forEach(r => {
+      if (!r.national_id) return;
+      idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+    });
+    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
+    data = currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
+  } else if (tab === 'names') {
+    data = currentData.filter(r => r.name_parts_count < 4 && r.full_name);
+  } else if (tab === 'phones') {
+    data = currentData.filter(r => r.phone_status === 'invalid');
+  } else if (tab === 'empty') {
+    data = currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
+  } else if (tab === 'female') {
+    data = currentData.filter(r => r.is_female_head);
+  }
+  
+  renderAuditTable(data, tab);
+}
+
+function renderAuditTable(data, tab) {
+  const container = document.getElementById('auditTable');
+  if (!data || data.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><div class="empty-state-title">لا توجد سجلات</div><div class="empty-state-text">لا توجد سجلات مطابقة في هذه الفئة</div></div>';
+    return;
+  }
+  
+  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr>';
+  html += '<th>الاسم</th><th>رقم الهوية</th><th>الهاتف</th><th>ملاحظات</th>';
+  html += '</tr></thead><tbody>';
+  
+  data.forEach(r => {
+    html += '<tr>';
+    html += `<td style="font-weight: 600;">${r.full_name || '—'}</td>`;
+    html += `<td>${r.national_id || '—'}</td>`;
+    html += `<td>${r.phone || '—'}</td>`;
+    html += '<td>';
+    if (tab === 'duplicates') html += '<span class="badge badge-danger">هوية مكررة</span>';
+    else if (tab === 'names') html += `<span class="badge badge-warning">${r.name_parts_count} أجزاء فقط</span>`;
+    else if (tab === 'phones') html += '<span class="badge badge-danger">هاتف مخالف</span>';
+    else if (tab === 'empty') html += '<span class="badge badge-neutral">بيانات ناقصة</span>';
+    else if (tab === 'female') html += '<span class="badge badge-info">ربّة أسرة</span>';
+    html += '</td>';
+    html += '</tr>';
+  });
+  
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function exportCurrentAudit() {
+  let data = [];
+  let filename = '';
+  
+  if (currentAuditTab === 'duplicates') {
+    const idCounts = {};
+    currentData.forEach(r => {
+      if (!r.national_id) return;
+      idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+    });
+    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
+    data = currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
+    filename = 'المكررات';
+  } else if (currentAuditTab === 'names') {
+    data = currentData.filter(r => r.name_parts_count < 4 && r.full_name);
+    filename = 'الأسماء_غير_الرباعية';
+  } else if (currentAuditTab === 'phones') {
+    data = currentData.filter(r => r.phone_status === 'invalid');
+    filename = 'الهواتف_المخالفة';
+  } else if (currentAuditTab === 'empty') {
+    data = currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
+    filename = 'الخلايا_الفارغة';
+  } else if (currentAuditTab === 'female') {
+    data = currentData.filter(r => r.is_female_head);
+    filename = 'ربّات_الأسر';
+  }
+  
+  exportToExcel(data, filename);
+}
+
+// ============================================================
+// Search
+// ============================================================
+async function handleSearch() {
+  const searchText = document.getElementById('searchText').value.trim();
+  const shelterId = document.getElementById('searchShelter').value;
+  
+  let query = supabase.from('families').select('*');
+  if (shelterId) query = query.eq('shelter_id', shelterId);
+  
+  const { data } = await query;
+  if (!data) return;
+  
+  let filtered = data;
+  if (searchText) {
+    const text = searchText.toLowerCase();
+    filtered = data.filter(r =>
+      (r.full_name && r.full_name.toLowerCase().includes(text)) ||
+      (r.national_id && r.national_id.includes(text)) ||
+      (r.phone && r.phone.includes(text))
+    );
+  }
+  
+  document.getElementById('searchCount').textContent = filtered.length;
+  renderSearchResults(filtered);
+}
+
+function renderSearchResults(data) {
+  const container = document.getElementById('searchResults');
+  if (!data || data.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">لا توجد نتائج</div><div class="empty-state-text">جرّب كلمات بحث مختلفة</div></div>';
+    return;
+  }
+  
+  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr>';
+  html += '<th>الاسم</th><th>رقم الهوية</th><th>الهاتف</th><th>الحالة</th>';
+  html += '</tr></thead><tbody>';
+  
+  data.forEach(r => {
+    html += '<tr>';
+    html += `<td style="font-weight: 600;">${r.full_name || '—'}</td>`;
+    html += `<td>${r.national_id || '—'}</td>`;
+    html += `<td>${r.phone || '—'}</td>`;
+    html += '<td>';
+    if (r.is_female_head) html += '<span class="badge badge-info" style="margin-left: 4px;">ربّة أسرة</span>';
+    if (r.phone_status === 'valid') html += '<span class="badge badge-success">هاتف مقبول</span>';
+    else if (r.phone_status === 'invalid') html += '<span class="badge badge-danger">هاتف مخالف</span>';
+    else html += '<span class="badge badge-neutral">بدون هاتف</span>';
+    html += '</td>';
+    html += '</tr>';
+  });
+  
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+// ============================================================
+// Reports
+// ============================================================
+async function loadReportsData() {
+  const shelterId = document.getElementById('reportShelter').value;
+  let query = supabase.from('families').select('*');
+  if (shelterId) query = query.eq('shelter_id', shelterId);
+  const { data } = await query;
+  currentData = data || [];
+  document.getElementById('reportsTotal').textContent = currentData.length.toLocaleString('ar-EG');
+}
+
+function filterReportData(type) {
+  if (type === 'valid') {
+    const idCounts = {};
+    currentData.forEach(r => {
+      if (!r.national_id) return;
+      idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+    });
+    return currentData.filter(r =>
+      r.national_id && idCounts[r.national_id] === 1 && r.phone_status === 'valid'
+    );
+  }
+  if (type === 'duplicates') {
+    const idCounts = {};
+    currentData.forEach(r => {
+      if (!r.national_id) return;
+      idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1;
+    });
+    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
+    return currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
+  }
+  if (type === 'names') return currentData.filter(r => r.name_parts_count < 4 && r.full_name);
+  if (type === 'phones') return currentData.filter(r => r.phone_status === 'invalid');
+  if (type === 'empty') return currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
+  if (type === 'female') return currentData.filter(r => r.is_female_head);
+  return currentData;
+}
+
+function exportReport(type) {
+  const data = filterReportData(type);
+  const names = {
+    valid: 'البيانات_الصحيحة',
+    duplicates: 'المكررات',
+    names: 'الأسماء_غير_الرباعية',
+    phones: 'الهواتف_المخالفة',
+    empty: 'الخلايا_الفارغة',
+    female: 'ربّات_الأسر'
+  };
+  exportToExcel(data, names[type] || 'تقرير');
+}
+
+function exportComprehensive() {
+  const wb = XLSX.utils.book_new();
+  
+  const toRows = (arr) => arr.map(r => ({
+    'اسم رب الأسرة': r.full_name || '',
+    'رقم الهوية': r.national_id || '',
+    'رقم الهاتف': r.phone || '',
+    'ربّة أسرة': r.is_female_head ? 'نعم' : 'لا',
+    'عدد أجزاء الاسم': r.name_parts_count || '',
+    'حالة الهاتف': r.phone_status === 'valid' ? 'مقبول' : r.phone_status === 'invalid' ? 'مخالف' : 'فارغ',
+  }));
+  
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('valid'))), 'البيانات الصحيحة');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('duplicates'))), 'المكررات');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('names'))), 'الأسماء غير الرباعية');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('phones'))), 'الهواتف المخالفة');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('empty'))), 'الخلايا الفارغة');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('female'))), 'ربّات الأسر');
+  
+  XLSX.writeFile(wb, `تقرير_شامل_${new Date().toISOString().split('T')[0]}.xlsx`);
+}
+
+function exportToExcel(data, filename) {
+  if (!data || data.length === 0) {
+    alert('لا توجد بيانات للتصدير');
+    return;
+  }
+  
+  const rows = data.map(r => ({
+    'اسم رب الأسرة': r.full_name || '',
+    'رقم الهوية': r.national_id || '',
+    'رقم الهاتف': r.phone || '',
+    'ربّة أسرة': r.is_female_head ? 'نعم' : 'لا',
+    'عدد أجزاء الاسم': r.name_parts_count || '',
+    'حالة الهاتف': r.phone_status === 'valid' ? 'مقبول' : r.phone_status === 'invalid' ? 'مخالف' : 'فارغ',
+  }));
+  
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  XLSX.writeFile(wb, `${filename}_${new Date().toISOString().split('T')[0]}.xlsx`);
+}
+
+function exportLastImport() {
+  exportComprehensive();
+}
+
+// ============================================================
+// Users Management
+// ============================================================
+async function loadUsers() {
+  if (currentUser.role !== 'admin') return;
+  
+  const { data, error } = await supabase.from('users').select('*').order('created_at', { ascending: false });
+  if (error) {
+    document.getElementById('usersTable').innerHTML = '<div class="alert alert-danger">خطأ في تحميل المستخدمين: ' + error.message + '</div>';
+    return;
+  }
+  
+  document.getElementById('usersCount').textContent = (data || []).length;
+  
+  if (!data || data.length === 0) {
+    document.getElementById('usersTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><div class="empty-state-title">لا يوجد مستخدمون</div></div>';
+    return;
+  }
+  
+  const roleLabels = { admin: 'مدير', editor: 'محرر', viewer: 'مشاهد' };
+  const roleColors = { admin: 'badge-danger', editor: 'badge-info', viewer: 'badge-neutral' };
+  
+  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr>';
+  html += '<th>اسم المستخدم</th><th>الاسم الكامل</th><th>الصلاحية</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>إجراءات</th>';
+  html += '</tr></thead><tbody>';
+  
+  data.forEach(u => {
+    html += '<tr>';
+    html += `<td style="font-weight: 600;">${u.username}</td>`;
+    html += `<td>${u.full_name}</td>`;
+    html += `<td><span class="badge ${roleColors[u.role] || 'badge-neutral'}">${roleLabels[u.role] || u.role}</span></td>`;
+    html += `<td><span class="badge ${u.is_active ? 'badge-success' : 'badge-neutral'}">${u.is_active ? 'نشط' : 'معطّل'}</span></td>`;
+    html += `<td>${new Date(u.created_at).toLocaleDateString('ar-EG')}</td>`;
+    html += '<td>';
+    html += `<button class="btn btn-outline btn-sm" onclick="toggleUserActive('${u.id}', ${!u.is_active})" style="margin-left: 4px;">${u.is_active ? 'تعطيل' : 'تفعيل'}</button>`;
+    if (u.username !== currentUser.username) {
+      html += `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">حذف</button>`;
+    }
+    html += '</td>';
+    html += '</tr>';
+  });
+  
+  html += '</tbody></table></div>';
+  document.getElementById('usersTable').innerHTML = html;
+}
+
+function openUserModal() {
+  document.getElementById('userModalTitle').textContent = 'إضافة مستخدم جديد';
+  document.getElementById('modalUsername').value = '';
+  document.getElementById('modalFullName').value = '';
+  document.getElementById('modalRole').value = 'viewer';
+  document.getElementById('modalPassword').value = '';
+  document.getElementById('modalPasswordConfirm').value = '';
+  document.getElementById('userModalError').classList.add('hidden');
+  document.getElementById('userModalSuccess').classList.add('hidden');
+  document.getElementById('userModal').classList.remove('hidden');
+}
+
+function closeUserModal() {
+  document.getElementById('userModal').classList.add('hidden');
+}
+
+async function saveUser() {
+  const username = document.getElementById('modalUsername').value.trim();
+  const full_name = document.getElementById('modalFullName').value.trim();
+  const role = document.getElementById('modalRole').value;
+  const password = document.getElementById('modalPassword').value;
+  const password_confirm = document.getElementById('modalPasswordConfirm').value;
+  const errorDiv = document.getElementById('userModalError');
+  const successDiv = document.getElementById('userModalSuccess');
+  const saveBtn = document.getElementById('saveUserBtn');
+  
+  if (!username || !full_name || !password) {
+    errorDiv.textContent = 'جميع الحقول مطلوبة';
+    errorDiv.classList.remove('hidden');
+    successDiv.classList.add('hidden');
+    return;
+  }
+  if (password !== password_confirm) {
+    errorDiv.textContent = 'كلمتا المرور غير متطابقتين';
+    errorDiv.classList.remove('hidden');
+    successDiv.classList.add('hidden');
+    return;
+  }
+  if (password.length < 8) {
+    errorDiv.textContent = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+    errorDiv.classList.remove('hidden');
+    successDiv.classList.add('hidden');
+    return;
+  }
+  
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'جاري الحفظ...';
+  errorDiv.classList.add('hidden');
+  
+  try {
+    const response = await fetch(`${SUPABASE_FUNCTIONS_URL}/create-user`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${authToken}`,
+      },
+      body: JSON.stringify({ username, password, full_name, role }),
+    });
+    
+    const data = await response.json();
+    
+    if (!data.success) {
+      throw new Error(data.error || 'فشل إنشاء المستخدم');
+    }
+    
+    successDiv.textContent = '✓ تم إنشاء المستخدم بنجاح';
+    successDiv.classList.remove('hidden');
+    
+    setTimeout(() => {
+      closeUserModal();
+      loadUsers();
+    }, 1000);
+  } catch (error) {
+    errorDiv.textContent = error.message;
+    errorDiv.classList.remove('hidden');
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'حفظ';
+  }
+}
+
+async function toggleUserActive(userId, isActive) {
+  if (!confirm(`هل تريد ${isActive ? 'تفعيل' : 'تعطيل'} هذا الحساب؟`)) return;
+  
+  const { error } = await supabase.from('users').update({ is_active: isActive }).eq('id', userId);
+  if (error) {
+    alert('خطأ: ' + error.message);
+    return;
+  }
+  await loadUsers();
+}
+
+async function deleteUser(userId) {
+  if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+  
+  const { error } = await supabase.from('users').delete().eq('id', userId);
+  if (error) {
+    alert('خطأ: ' + error.message);
+    return;
+  }
+  await loadUsers();
+}
+
+// ============================================================
+// Initialize
+// ============================================================
+checkAuth();
+</script>
+
+</body>
+</html>
