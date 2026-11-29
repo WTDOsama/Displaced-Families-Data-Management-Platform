@@ -551,18 +551,47 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   errorDiv.classList.add('hidden');
   
   try {
-    const response = await fetch(SUPABASE_FUNCTIONS_URL + '/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await response.json();
-    if (!data.success) throw new Error(data.error || 'اسم المستخدم أو كلمة المرور غير صحيحة');
+    // 🔑 تسجيل الدخول مباشرة من الواجهة بدون Edge Function
+    const { data: user, error } = await db
+      .from('users')
+      .select('*')
+      .eq('username', username)
+      .single();
     
-    localStorage.setItem('auth_token', data.token);
-    localStorage.setItem('user_data', JSON.stringify(data.user));
-    authToken = data.token;
-    currentUser = data.user;
+    if (error || !user) {
+      throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+    
+    if (!user.is_active) {
+      throw new Error('الحساب معطل - تواصل مع المدير');
+    }
+    
+    if (user.password_hash !== password) {
+      throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+    }
+    
+    // إنشاء token بسيط
+    const token = btoa(JSON.stringify({
+      user_id: user.id,
+      username: user.username,
+      full_name: user.full_name,
+      role: user.role,
+      exp: Date.now() + 24 * 60 * 60 * 1000
+    }));
+    
+    const userData = {
+      id: user.id,
+      username: user.username,
+      full_name: user.full_name,
+      role: user.role,
+      exp: Date.now() + 24 * 60 * 60 * 1000
+    };
+    
+    localStorage.setItem('auth_token', token);
+    localStorage.setItem('user_data', JSON.stringify(userData));
+    authToken = token;
+    currentUser = userData;
+    
     showApp();
   } catch (error) {
     errorDiv.textContent = error.message || 'حدث خطأ أثناء تسجيل الدخول';
