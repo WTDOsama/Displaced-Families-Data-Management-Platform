@@ -570,14 +570,14 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
       throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
     }
     
-    // إنشاء token بسيط
-    const token = btoa(JSON.stringify({
+      // إنشاء token بسيط
+    const token = btoa(unescape(encodeURIComponent(JSON.stringify({
       user_id: user.id,
       username: user.username,
       full_name: user.full_name,
       role: user.role,
       exp: Date.now() + 24 * 60 * 60 * 1000
-    }));
+    }))));
     
     const userData = {
       id: user.id,
