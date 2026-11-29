@@ -1,26 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة إدارة إيواءات دير البلح</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg-main: #f8fbff; --primary: #6ba6df; --primary-light: #e8f2fc;
-  --primary-dark: #5a95ce; --text-main: #172b40; --text-muted: #6b7c93;
-  --border: #d5e0ec; --success: #176b4e; --success-light: #e6f4ee;
-  --danger: #a62632; --danger-light: #fdecee; --warning: #c08a2b;
-  --warning-light: #fdf5e2; --white: #ffffff;
-  --shadow-sm: 0 1px 3px rgba(23,43,64,0.06); --shadow-md: 0 4px 12px rgba(23,43,64,0.08);
-  --shadow-lg: 0 10px 30px rgba(23,43,64,0.1);
-  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px;
-}
-body { font-family: 'Tajawal', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); line-height: 1.6; }
-.hidden { display: none !important; }
+:root{--navy:#e8f2fc;--blue:#6ba6df;--bg:#f8fbff;--ink:#172b40;--muted:#465b70;--line:#d5e0ec;--white:#fff;--green:#176b4e;--amber:#855000;--red:#a62632}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#edf5fd;color:#18344e;padding:22px 15px;border-left:1px solid #dce9f6}.brand{display:flex;gap:12px;align-items:center;padding:0 5px 24px;border-bottom:1px solid #d5e4f3}.logo{width:45px;height:45px;border-radius:13px;background:#d9ebfc;color:#3d78b0;display:grid;place-items:center;font-size:23px}.brand h1{font-size:16px;margin:0 0 5px}.brand small{color:#405c76;font-weight:600}.nav{padding-top:20px;display:grid;gap:7px}.nav button{background:transparent;color:#29465f;text-align:right;font-weight:700}.nav button.active,.nav button:hover{background:#d5e9fc;color:#123f6b;font-weight:800}.nav .ico{display:inline-block;width:27px}.side-note{font-size:11px;color:#718ba4;line-height:1.9;margin:28px 8px}.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.pill{background:#e7f6ef;color:var(--green);padding:7px 10px;border-radius:20px;font-size:12px}.content{padding:28px;max-width:1400px;margin:auto}.welcome{background:linear-gradient(115deg,#e8f4ff,#d9ebfc);color:#294660;border:1px solid #d5e7f8;border-radius:18px;padding:25px 28px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.welcome h2{margin:0 0 10px;font-size:24px}.welcome p{margin:0;color:#334f69;line-height:1.8;font-weight:500}.welcome .big{font-size:48px;opacity:.7;color:#76a9d8}.welcome-art{width:230px;max-width:34%;flex:0 0 230px}.welcome-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px rgba(41,76,108,.08))}strong{color:#172b40}label{color:#20384f}input,select{color:#172b40}button{font-weight:800}.top small{color:#40566c;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px}.stat .label{font-size:13px;color:#344b61;font-weight:700}.stat strong{display:block;font-size:27px;margin:12px 0 5px}.stat small{color:#465b70;font-weight:500}.panel{margin-bottom:18px}.panel h3{margin:0 0 8px;font-size:17px}.sub{font-size:13px;color:#40566c;line-height:1.8;margin:0 0 16px;font-weight:500}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.drop{border:2px dashed #b8cce0;border-radius:13px;padding:25px;text-align:center;background:#f9fbfe}.drop .symbol{font-size:34px;color:var(--blue)}.drop p{color:var(--muted);font-size:13px;line-height:1.8}.primary{background:#6ba6df;color:white}.secondary{background:#eaf1f8;color:#204b72}.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.search{border:1px solid #ced9e5;border-radius:9px;padding:11px;background:white;min-width:0;width:100%}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{padding:12px 14px;border-radius:10px;background:#fff7e6;color:#79510b;font-size:12px;line-height:1.8;margin-top:12px}.success{background:#eaf8f1;color:#166746}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line)}th{background:#eaf1f8;color:#20384f;font-weight:800}td.empty{text-align:center;color:var(--muted);padding:25px}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#fff0d7;color:#885400;font-size:11px}.hidden{display:none!important}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.section-title h2{margin:0;font-size:22px}.foot{font-size:11px;color:#40566c;text-align:center;padding:18px;font-weight:600}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:12px}.brand{padding-bottom:12px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px}.nav button{font-size:12px;padding:9px}.side-note{display:none}.top{padding:0 16px}.content{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.welcome h2{font-size:20px}.welcome .big{display:none}.welcome-art{width:155px;flex-basis:155px}}@media(max-width:480px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.top{height:60px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}}
 
 /* Login */
 .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%); }
@@ -44,1207 +29,123 @@ body { font-family: 'Tajawal', system-ui, sans-serif; background: var(--bg-main)
 .login-footer { text-align: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px; }
 
 /* Layout */
-.app-layout { display: flex; min-height: 100vh; }
-.sidebar { width: 260px; background: var(--white); border-left: 1px solid var(--border); position: fixed; top: 0; right: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; z-index: 100; }
-.sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
-.sidebar-logo { width: 44px; height: 44px; background: var(--primary-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
-.sidebar-title { font-size: 14px; font-weight: 700; }
-.sidebar-subtitle { font-size: 11px; color: var(--text-muted); }
-.sidebar-nav { padding: 16px 12px; flex: 1; }
-.sidebar-section-title { font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 12px 12px 6px; }
-.sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--text-main); font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: none; width: 100%; text-align: right; transition: all 0.2s; margin-bottom: 2px; font-family: inherit; }
-.sidebar-link:hover { background: var(--primary-light); }
-.sidebar-link.active { background: var(--primary); color: var(--white); }
-.sidebar-link svg { width: 20px; height: 20px; flex-shrink: 0; }
-.user-info { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
-.user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
-.user-details { flex: 1; min-width: 0; }
-.user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-role { font-size: 11px; color: var(--text-muted); }
-.logout-btn { background: none; border: none; color: var(--danger); padding: 6px; cursor: pointer; border-radius: 6px; }
-.logout-btn:hover { background: var(--danger-light); }
-.main-content { flex: 1; margin-right: 260px; min-height: 100vh; }
-.page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 20px 32px; position: sticky; top: 0; z-index: 50; }
-.page-title { font-size: 20px; font-weight: 700; }
-.page-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-.page-body { padding: 28px 32px; }
 
-/* Cards */
-.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
-.card-title { font-size: 16px; font-weight: 700; }
+</style></head><body>
 
-/* Stats */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
-.stat-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
-.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.stat-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
-.stat-icon.blue { background: var(--primary-light); }
-.stat-icon.green { background: var(--success-light); }
-.stat-icon.red { background: var(--danger-light); }
-.stat-icon.orange { background: var(--warning-light); }
-.stat-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-.stat-value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; font-family: inherit; white-space: nowrap; }
-.btn-primary { background: var(--primary); color: var(--white); }
-.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-.btn-success { background: var(--success); color: var(--white); }
-.btn-success:hover:not(:disabled) { background: #135a41; }
-.btn-danger { background: var(--danger); color: var(--white); }
-.btn-danger:hover:not(:disabled) { background: #8c1f2a; }
-.btn-outline { background: var(--white); color: var(--text-main); border-color: var(--border); }
-.btn-outline:hover:not(:disabled) { background: var(--bg-main); border-color: var(--primary); color: var(--primary); }
-.btn-sm { padding: 6px 12px; font-size: 13px; }
-.btn-lg { padding: 14px 24px; font-size: 15px; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-/* Tables */
-.table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
-.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.data-table thead { background: var(--primary-light); }
-.data-table th { padding: 12px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 13px; }
-.data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.data-table tbody tr:hover { background: var(--bg-main); }
-
-/* Forms */
-.form-group { margin-bottom: 16px; }
-.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
-.form-input, .form-select { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; color: var(--text-main); background: var(--white); font-family: inherit; transition: all 0.2s; }
-.form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(107,166,223,0.15); }
-.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-
-/* Upload */
-.upload-zone { border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: 40px 24px; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--bg-main); }
-.upload-zone:hover { border-color: var(--primary); background: var(--primary-light); }
-.upload-zone-icon { font-size: 48px; margin-bottom: 12px; }
-.upload-zone-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-.upload-zone-hint { font-size: 13px; color: var(--text-muted); }
-
-/* Badges */
-.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
-.badge-success { background: var(--success-light); color: var(--success); }
-.badge-danger { background: var(--danger-light); color: var(--danger); }
-.badge-warning { background: var(--warning-light); color: var(--warning); }
-.badge-info { background: var(--primary-light); color: var(--primary); }
-.badge-neutral { background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border); }
-
-/* Alerts */
-.alert { padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid; margin-bottom: 16px; font-size: 14px; }
-.alert-info { background: var(--primary-light); border-color: var(--primary); color: var(--text-main); }
-.alert-warning { background: var(--warning-light); border-color: var(--warning); }
-.alert-success { background: var(--success-light); border-color: var(--success); color: var(--success); }
-.alert-danger { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
-
-/* Modal */
-.modal-overlay { position: fixed; inset: 0; background: rgba(23,43,64,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; animation: fadeIn 0.2s; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal { background: var(--white); border-radius: var(--radius-lg); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp 0.2s; }
-@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.modal-title { font-size: 18px; font-weight: 700; }
-.modal-close { background: none; border: none; color: var(--text-muted); padding: 4px; border-radius: 6px; cursor: pointer; font-size: 20px; }
-.modal-close:hover { background: var(--bg-main); }
-.modal-body { padding: 24px; }
-.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
-
-/* Empty */
-.empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
-.empty-state-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.4; }
-.empty-state-title { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
-.empty-state-text { font-size: 14px; }
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .sidebar { transform: translateX(100%); transition: transform 0.3s; }
-  .sidebar.open { transform: translateX(0); }
-  .main-content { margin-right: 0; }
-  .mobile-menu-btn { display: flex !important; }
-  .page-body { padding: 20px 16px; }
-}
-@media (max-width: 640px) {
-  .stats-grid { grid-template-columns: 1fr; }
-  .stat-value { font-size: 22px; }
-  .login-container { padding: 32px 24px; }
-}
-.mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); padding: 8px; border-radius: 8px; cursor: pointer; font-size: 24px; }
-</style>
-</head>
-<body>
-
-<!-- Login Page -->
-<div id="loginPage" class="login-page">
-  <div class="login-container">
-    <div class="login-header">
-      <div class="login-logo">⌂</div>
-      <h1 class="login-title">منصة إدارة إيواءات دير البلح</h1>
-      <p class="login-subtitle">نظام إدارة وتدقيق بيانات الأسر</p>
-    </div>
-    <form class="login-form" id="loginForm" onsubmit="return false;">
-      <div id="loginError" class="login-error hidden"></div>
-      <div class="login-field">
-        <label for="username">اسم المستخدم</label>
-        <div class="login-input-wrapper">
-          <input type="text" id="username" placeholder="أدخل اسم المستخدم" required autocomplete="username">
-        </div>
-      </div>
-      <div class="login-field">
-        <label for="password">كلمة المرور</label>
-        <div class="login-input-wrapper">
-          <input type="password" id="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
-          <button type="button" class="password-toggle" onclick="togglePassword()">👁</button>
-        </div>
-      </div>
-      <button type="submit" class="login-button" id="loginBtn">
-        <span id="loginBtnText">تسجيل الدخول</span>
-      </button>
-    </form>
-    <div class="login-footer"><p>© 2026 منصة إدارة إيواءات دير البلح</p></div>
-  </div>
-</div>
-
-<!-- Main App -->
-<div id="appLayout" class="app-layout hidden">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-logo">⌂</div>
-      <div>
-        <div class="sidebar-title">إدارة إيواءات دير البلح</div>
-        <div class="sidebar-subtitle">منصة تدقيق الكشوفات</div>
-      </div>
-    </div>
-    <nav class="sidebar-nav">
-      <div class="sidebar-section-title">الرئيسية</div>
-      <button class="sidebar-link active" data-page="dashboard" onclick="showPage('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.55 5.45 21 6 21H9M19 10V20C19 20.55 18.55 21 18 21H15M9 21C9.55 21 10 20.55 10 20V16C10 15.45 10.45 15 11 15H13C13.55 15 14 15.45 14 16V20C14 20.55 14.45 21 15 21M9 21H15"/></svg>
-        <span>لوحة التحكم</span>
-      </button>
-      <button class="sidebar-link" data-page="import" onclick="showPage('import')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V17M16 11L12 7M12 7L8 11M12 7V17"/></svg>
-        <span>رفع وتدقيق الكشوفات</span>
-      </button>
-      <button class="sidebar-link" data-page="audit" onclick="showPage('audit')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z"/></svg>
-        <span>التدقيق والمراجعة</span>
-      </button>
-      <button class="sidebar-link" data-page="search" onclick="showPage('search')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21L16.65 16.65M19 11C19 15.42 15.42 19 11 19C6.58 19 3 15.42 3 11C3 6.58 6.58 3 11 3C15.42 3 19 6.58 19 11Z"/></svg>
-        <span>البحث عن الأسر</span>
-      </button>
-      <button class="sidebar-link" data-page="reports" onclick="showPage('reports')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12H15M9 16H15M13 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V9L13 2Z"/></svg>
-        <span>التقارير والتصدير</span>
-      </button>
-      <div class="sidebar-section-title admin-only hidden">الإدارة</div>
-      <button class="sidebar-link admin-only hidden" data-page="users" onclick="showPage('users')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21V19C17 16.79 15.21 15 13 15H5C2.79 15 1 16.79 1 19V21M23 21V19C23 17.18 21.77 15.59 20 15.13M16 3.13C17.77 3.58 19.01 5.18 19.01 7C19.01 8.82 17.77 10.42 16 10.88M13 7C13 9.21 11.21 11 9 11C6.79 11 5 9.21 5 7C5 4.79 6.79 3 9 3C11.21 3 13 4.79 13 7Z"/></svg>
-        <span>إدارة المستخدمين</span>
-      </button>
-      <button class="sidebar-link admin-only hidden" data-page="shelters" onclick="showPage('shelters')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5C19 3.9 18.1 3 17 3H7C5.9 3 5 3.9 5 5V21M19 21H21M5 21H3"/></svg>
-        <span>إدارة مراكز الإيواء</span>
-      </button>
-    </nav>
-    <div class="user-info">
-      <div class="user-avatar" id="userAvatar">م</div>
-      <div class="user-details">
-        <div class="user-name" id="userName">المستخدم</div>
-        <div class="user-role" id="userRole">مدير</div>
-      </div>
-      <button class="logout-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
-    </div>
-  </aside>
-  <main class="main-content">
-    <header class="page-header">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
-        <div>
-          <div class="page-title" id="pageTitle">لوحة التحكم</div>
-          <div class="page-subtitle">منصة إدارة إيواءات دير البلح</div>
-        </div>
-      </div>
-    </header>
-    <div class="page-body">
-      <!-- Dashboard -->
-      <div id="dashboardPage" class="page-content">
-        <div class="card" style="background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%); margin-bottom: 24px;">
-          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 280px;">
-              <h2 style="font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">مرحبًا <span id="welcomeName">بك</span> 👋</h2>
-              <p style="color: var(--text-muted); font-size: 14px; margin: 0;">منصة إدارة بيانات الأسر النازحة • جاهز لاستيراد ملف</p>
-            </div>
-            <button class="btn btn-primary" onclick="showPage('import')">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M4 17V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V17M16 11L12 7M12 7L8 11M12 7V17"/></svg>
-              ابدأ تدقيق الكشوفات
-            </button>
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon blue">📊</div><div style="flex:1;"><div class="stat-label">إجمالي السجلات</div><div class="stat-value" id="statTotal">0</div><div class="stat-hint">من الملفات المستوردة</div></div></div>
-          <div class="stat-card"><div class="stat-icon red">⚠️</div><div style="flex:1;"><div class="stat-label">سجلات الهوية المكررة</div><div class="stat-value" id="statDuplicates">0</div><div class="stat-hint">تحتاج إلى مراجعة</div></div></div>
-          <div class="stat-card"><div class="stat-icon orange">📝</div><div style="flex:1;"><div class="stat-label">أسماء غير رباعية</div><div class="stat-value" id="statInvalidNames">0</div><div class="stat-hint">أقل من أربعة أجزاء</div></div></div>
-          <div class="stat-card"><div class="stat-icon red">📱</div><div style="flex:1;"><div class="stat-label">أرقام هواتف مخالفة</div><div class="stat-value" id="statInvalidPhones">0</div><div class="stat-hint">حسب البادئات المحددة</div></div></div>
-          <div class="stat-card"><div class="stat-icon green">👩</div><div style="flex:1;"><div class="stat-label">ربّات الأسر</div><div class="stat-value" id="statFemaleHeads">0</div><div class="stat-hint">أسماء أنثوية</div></div></div>
-          <div class="stat-card"><div class="stat-icon orange">⬜</div><div style="flex:1;"><div class="stat-label">الخلايا الفارغة</div><div class="stat-value" id="statEmptyCells">0</div><div class="stat-hint">بيانات ناقصة</div></div></div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">معايير التدقيق المعتمدة</div></div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📌 معيار التكرار</div><div style="font-size: 13px; color: var(--text-muted);">مطابقة رقم الهوية لاكتشاف السجلات المكررة</div></div>
-            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📝 الاسم الرباعي</div><div style="font-size: 13px; color: var(--text-muted);">يجب أن يحتوي الاسم على 4 أجزاء على الأقل</div></div>
-            <div style="padding: 16px; background: var(--bg-main); border-radius: 12px;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;">📱 بادئات الهواتف</div><div style="font-size: 13px; color: var(--text-muted);">059 / 59 / 056 / 56</div></div>
-          </div>
-        </div>
-      </div>
-      <!-- Import -->
-      <div id="importPage" class="page-content hidden">
-        <div class="card">
-          <div class="card-header"><div class="card-title">رفع وتدقيق الكشوفات</div><span class="badge badge-info">Excel / CSV</span></div>
-          <div class="alert alert-warning"><strong>⚠️ تنبيه:</strong> عند استيراد ملف جديد، سيتم مسح البيانات القديمة لنفس مركز الإيواء واستبدالها بالبيانات الجديدة.</div>
-          <div id="step1">
-            <h3 style="margin-bottom: 16px;">1. اختيار ملف الكشف</h3>
-            <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
-              <div class="upload-zone-icon">⇧</div>
-              <div class="upload-zone-title">اختر كشف الأسر المراد تدقيقه</div>
-              <div class="upload-zone-hint">يدعم XLSX وXLS وCSV</div>
-              <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileSelect(event)">
-            </div>
-          </div>
-          <div id="step2" class="hidden">
-            <h3 style="margin-bottom: 16px;">2. تحديد الأعمدة</h3>
-            <div class="alert alert-info">تم اكتشاف <strong id="recordCount">0</strong> سجل في الملف.</div>
-            <div class="form-group"><label class="form-label">اسم ورقة العمل</label><select class="form-select" id="sheetSelect" onchange="loadSheetData()"></select></div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-              <div class="form-group"><label class="form-label">اسم رب الأسرة *</label><select class="form-select" id="colName"></select></div>
-              <div class="form-group"><label class="form-label">رقم الهوية *</label><select class="form-select" id="colId"></select></div>
-              <div class="form-group"><label class="form-label">رقم الهاتف *</label><select class="form-select" id="colPhone"></select></div>
-              <div class="form-group"><label class="form-label">مركز الإيواء *</label><select class="form-select" id="shelterSelect"></select></div>
-            </div>
-            <div style="margin-top: 20px;"><div class="form-label">معاينة (أول 5 سجلات):</div><div id="previewTable" style="margin-top: 8px;"></div></div>
-            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-              <button class="btn btn-primary" onclick="proceedToConfirm()">متابعة ←</button>
-              <button class="btn btn-outline" onclick="resetImport()">إعادة التعيين</button>
-            </div>
-            <div id="step2Error" class="alert alert-danger hidden" style="margin-top: 16px;"></div>
-          </div>
-          <div id="step3" class="hidden">
-            <h3 style="margin-bottom: 16px;">3. تأكيد الاستيراد</h3>
-            <div class="stats-grid">
-              <div class="stat-card"><div class="stat-icon blue">📄</div><div style="flex:1;"><div class="stat-label">الملف</div><div class="stat-value" style="font-size: 16px;" id="confirmFileName">—</div></div></div>
-              <div class="stat-card"><div class="stat-icon green">📊</div><div style="flex:1;"><div class="stat-label">عدد السجلات</div><div class="stat-value" id="confirmRecordCount">0</div></div></div>
-              <div class="stat-card"><div class="stat-icon blue">🏠</div><div style="flex:1;"><div class="stat-label">مركز الإيواء</div><div class="stat-value" style="font-size: 14px;" id="confirmShelter">—</div></div></div>
-            </div>
-            <div class="alert alert-danger"><strong>⚠️ تحذير:</strong> سيتم مسح البيانات القديمة لهذا المركز واستبدالها بالبيانات الجديدة.</div>
-            <div id="step3Error" class="alert alert-danger hidden" style="margin-top: 16px;"></div>
-            <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-              <button class="btn btn-success btn-lg" onclick="confirmImport()" id="confirmBtn">✓ تأكيد المسح والاستيراد</button>
-              <button class="btn btn-outline" onclick="backToStep2()">← رجوع</button>
-            </div>
-          </div>
-          <div id="step4" class="hidden">
-            <h3 style="margin-bottom: 16px;">✓ تم الاستيراد بنجاح</h3>
-            <div class="alert alert-success">تم مسح البيانات القديمة واستيراد <strong id="resultTotal">0</strong> سجل جديد</div>
-            <div class="stats-grid">
-              <div class="stat-card"><div class="stat-icon red">⚠️</div><div style="flex:1;"><div class="stat-label">هويات مكررة</div><div class="stat-value" id="resultDuplicates">0</div></div></div>
-              <div class="stat-card"><div class="stat-icon orange">📝</div><div style="flex:1;"><div class="stat-label">أسماء غير رباعية</div><div class="stat-value" id="resultInvalidNames">0</div></div></div>
-              <div class="stat-card"><div class="stat-icon red">📱</div><div style="flex:1;"><div class="stat-label">هواتف مخالفة</div><div class="stat-value" id="resultInvalidPhones">0</div></div></div>
-              <div class="stat-card"><div class="stat-icon blue">👩</div><div style="flex:1;"><div class="stat-label">ربّات الأسر</div><div class="stat-value" id="resultFemaleHeads">0</div></div></div>
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-              <button class="btn btn-primary" onclick="showPage('audit')">عرض نتائج الفحص</button>
-              <button class="btn btn-success" onclick="exportComprehensive()">تصدير النتائج</button>
-              <button class="btn btn-outline" onclick="resetImport()">استيراد ملف آخر</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Audit -->
-      <div id="auditPage" class="page-content hidden">
-        <div class="card" style="margin-bottom: 20px; background: linear-gradient(135deg, #e8f2fc 0%, #f8fbff 100%);">
-          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <div style="flex: 1;"><h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">نتائج فحص البيانات الحالية</h3><p style="font-size: 13px; color: var(--text-muted); margin: 0;">إجمالي السجلات: <strong id="auditTotal">0</strong></p></div>
-          </div>
-        </div>
-        <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
-          <button class="btn btn-primary" data-audit="duplicates" onclick="showAuditTab('duplicates')"><span>⚠️</span><span>الهويات المكررة</span><span class="badge badge-neutral" id="badgeDuplicates">0</span></button>
-          <button class="btn btn-outline" data-audit="names" onclick="showAuditTab('names')"><span>📝</span><span>الأسماء غير الرباعية</span><span class="badge badge-neutral" id="badgeNames">0</span></button>
-          <button class="btn btn-outline" data-audit="phones" onclick="showAuditTab('phones')"><span>📱</span><span>الهواتف المخالفة</span><span class="badge badge-neutral" id="badgePhones">0</span></button>
-          <button class="btn btn-outline" data-audit="empty" onclick="showAuditTab('empty')"><span>⬜</span><span>الخلايا الفارغة</span><span class="badge badge-neutral" id="badgeEmpty">0</span></button>
-          <button class="btn btn-outline" data-audit="female" onclick="showAuditTab('female')"><span>👩</span><span>ربّات الأسر</span><span class="badge badge-neutral" id="badgeFemale">0</span></button>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title" id="auditTitle">الهويات المكررة</div><button class="btn btn-outline btn-sm" onclick="exportCurrentAudit()">تصدير Excel</button></div>
-          <div id="auditTable"></div>
-        </div>
-      </div>
-      <!-- Search -->
-      <div id="searchPage" class="page-content hidden">
-        <div class="alert alert-info"><strong>ℹ️ ملاحظة:</strong> البحث يعمل على البيانات الحالية فقط.</div>
-        <div class="card" style="margin-bottom: 20px;">
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <input type="text" class="form-input" id="searchText" placeholder="ابحث بالاسم أو رقم الهوية أو الهاتف..." style="flex: 1; min-width: 250px;">
-            <select class="form-select" id="searchShelter" style="min-width: 200px;"><option value="">جميع المراكز</option></select>
-            <button class="btn btn-primary" onclick="handleSearch()">بحث</button>
-          </div>
-        </div>
-        <div class="card"><div class="card-header"><div class="card-title">نتائج البحث (<span id="searchCount">0</span>)</div></div><div id="searchResults"></div></div>
-      </div>
-      <!-- Reports -->
-      <div id="reportsPage" class="page-content hidden">
-        <div class="alert alert-info"><strong>ℹ️ ملاحظة:</strong> التقارير تعمل على البيانات الحالية فقط. إجمالي السجلات: <strong id="reportsTotal">0</strong></div>
-        <div class="card" style="margin-bottom: 20px;">
-          <div class="card-header"><div class="card-title">تصفية حسب مركز الإيواء</div></div>
-          <select class="form-select" id="reportShelter" onchange="loadReportsData()" style="min-width: 200px;"><option value="">جميع المراكز</option></select>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">تنزيل نتائج التدقيق</div></div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">✅ البيانات الصحيحة</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">الهواتف المقبولة بدون تكرار الهوية</div><button class="btn btn-outline btn-sm" onclick="exportReport('valid')">تصدير Excel</button></div>
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">⚠️ السجلات المكررة</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">الهويات المتكررة تحتاج مراجعة</div><button class="btn btn-outline btn-sm" onclick="exportReport('duplicates')">تصدير Excel</button></div>
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">📝 الأسماء غير الرباعية</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">أقل من 4 أجزاء</div><button class="btn btn-outline btn-sm" onclick="exportReport('names')">تصدير Excel</button></div>
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">📱 الهواتف المخالفة</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">خارج البادئات المقبولة</div><button class="btn btn-outline btn-sm" onclick="exportReport('phones')">تصدير Excel</button></div>
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">⬜ الخلايا الفارغة</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">سجلات ينقصها بيانات أساسية</div><button class="btn btn-outline btn-sm" onclick="exportReport('empty')">تصدير Excel</button></div>
-            <div class="stat-card" style="flex-direction: column; align-items: stretch;"><div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">👩 ربّات الأسر</div><div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">أسماء أنثوية</div><button class="btn btn-outline btn-sm" onclick="exportReport('female')">تصدير Excel</button></div>
-          </div>
-          <div style="margin-top: 24px; padding: 20px; background: var(--primary-light); border-radius: 12px;">
-            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 8px;">📊 تقرير شامل متعدد الأوراق</div>
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">ملف Excel واحد يحتوي على جميع النتائج في أوراق منفصلة</div>
-            <button class="btn btn-primary" onclick="exportComprehensive()">تصدير التقرير الشامل</button>
-          </div>
-        </div>
-      </div>
-      <!-- Users -->
-      <div id="usersPage" class="page-content hidden">
-        <div class="card">
-          <div class="card-header"><div class="card-title">المستخدمون (<span id="usersCount">0</span>)</div><button class="btn btn-primary" onclick="openUserModal()">+ إضافة مستخدم</button></div>
-          <div id="usersTable"></div>
-        </div>
-      </div>
-      <!-- Shelters -->
-      <div id="sheltersPage" class="page-content hidden">
-        <div class="card">
-          <div class="card-header"><div class="card-title">مراكز الإيواء (<span id="sheltersCount">0</span>)</div><button class="btn btn-primary" onclick="openShelterModal()">+ إضافة مركز</button></div>
-          <div id="sheltersTable"></div>
-        </div>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- User Modal -->
-<div id="userModal" class="modal-overlay hidden">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title" id="userModalTitle">إضافة مستخدم جديد</div><button class="modal-close" onclick="closeUserModal()">✕</button></div>
-    <div class="modal-body">
-      <div id="userModalError" class="alert alert-danger hidden"></div>
-      <div id="userModalSuccess" class="alert alert-success hidden"></div>
-      <div class="form-group"><label class="form-label">اسم المستخدم *</label><input type="text" class="form-input" id="modalUsername"></div>
-      <div class="form-group"><label class="form-label">الاسم الكامل *</label><input type="text" class="form-input" id="modalFullName"></div>
-      <div class="form-group"><label class="form-label">الصلاحية</label><select class="form-select" id="modalRole"><option value="viewer">مشاهد (عرض فقط)</option><option value="editor">محرر (إضافة وتعديل)</option><option value="admin">مدير (تحكم كامل)</option></select></div>
-      <div class="form-group"><label class="form-label">كلمة المرور *</label><input type="password" class="form-input" id="modalPassword" autocomplete="new-password"><div class="form-hint">8 أحرف على الأقل</div></div>
-      <div class="form-group"><label class="form-label">تأكيد كلمة المرور *</label><input type="password" class="form-input" id="modalPasswordConfirm" autocomplete="new-password"></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-primary" onclick="saveUser()" id="saveUserBtn">حفظ</button><button class="btn btn-outline" onclick="closeUserModal()">إلغاء</button></div>
-  </div>
-</div>
-
-<!-- Shelter Modal -->
-<div id="shelterModal" class="modal-overlay hidden">
-  <div class="modal">
-    <div class="modal-header"><div class="modal-title" id="shelterModalTitle">إضافة مركز إيواء</div><button class="modal-close" onclick="closeShelterModal()">✕</button></div>
-    <div class="modal-body">
-      <div id="shelterModalError" class="alert alert-danger hidden"></div>
-      <div class="form-group"><label class="form-label">اسم المركز *</label><input type="text" class="form-input" id="shelterName"></div>
-      <div class="form-group"><label class="form-label">الموقع</label><input type="text" class="form-input" id="shelterLocation"></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-primary" onclick="saveShelter()" id="saveShelterBtn">حفظ</button><button class="btn btn-outline" onclick="closeShelterModal()">إلغاء</button></div>
-  </div>
-</div>
-
+<div id="appShell" class="shell hidden"><aside class="side"><div class="brand"><div class="logo">⌂</div><div><h1>إدارة إيواءات دير البلح</h1><small>منصة تدقيق الكشوفات</small></div></div><nav class="nav"><button class="active" data-page="dashboard"><span class="ico">▦</span>لوحة التحكم</button><button data-page="process"><span class="ico">⇧</span>رفع وتدقيق الكشوفات</button><button data-page="duplicates"><span class="ico">⧉</span>السجلات المكررة</button><button data-page="names"><span class="ico">♙</span>الأسماء غير الرباعية</button><button data-page="phones"><span class="ico">▯</span>تدقيق الهواتف</button><button data-page="reports"><span class="ico">▤</span>التقارير والتصدير</button><button data-page="settings"><span class="ico">⚙</span>الإعدادات</button></nav><div class="side-note">نسخة تشغيل محلية<br>تُعالج الملفات داخل المتصفح ولا ترفعها إلى خادم.</div></aside>
+<main class="main"><header class="top"><div><strong id="topTitle">لوحة التحكم</strong><br><small>منصة إدارة بيانات الأسر النازحة</small></div><div style="display:flex;gap:10px;align-items:center"><span class="pill" id="loggedUser">● جاهز لاستيراد ملف</span><button class="danger" style="padding:7px 12px;font-size:12px" onclick="logout()">تسجيل الخروج</button></div></header><div class="content">
+<section id="page-dashboard"><div class="welcome"><div><h2>مرحبًا بك في منصة إدارة الإيواءات</h2><p>تدقيق بيانات الأسر، اكتشاف الأخطاء، وتجهيز كشوفات واضحة للمراجعة والتصدير.</p></div><div class="welcome-art" role="img" aria-label="رسم توضيحي لخيام الإيواء"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="205" cy="30" r="17" fill="#f4c86b"/><path d="M0 120 Q60 105 115 120 T260 115 V150 H0Z" fill="#c7dff3"/><path d="M12 119 L61 49 L111 119Z" fill="#8eb9df" stroke="#416f9c" stroke-width="2"/><path d="M61 49 L61 119 L12 119Z" fill="#d9ebfa"/><path d="M61 49 L111 119 L61 119Z" fill="#6f9fc9"/><path d="M88 121 L137 62 L186 121Z" fill="#f7fbff" stroke="#416f9c" stroke-width="2"/><path d="M137 62 L137 121 L88 121Z" fill="#c1dcef"/><path d="M137 62 L186 121 L137 121Z" fill="#7daed6"/><path d="M155 124 L195 75 L235 124Z" fill="#e7f3fc" stroke="#416f9c" stroke-width="2"/><path d="M195 75 L195 124 L155 124Z" fill="#b8d5ed"/><path d="M195 75 L235 124 L195 124Z" fill="#77a5cf"/><path d="M61 49 L61 119 M137 62 L137 121 M195 75 L195 124" stroke="#315e87" stroke-width="2"/><path d="M0 134 Q45 126 83 136 T170 134 T260 131" fill="none" stroke="#9bbfdf" stroke-width="2"/></svg></div></div><div class="stats"><div class="stat"><span class="label">إجمالي السجلات المستوردة</span><strong id="totalCount">0</strong><small>من الملفات التي رفعتها</small></div><div class="stat"><span class="label">سجلات الهوية المكررة</span><strong id="dupCount">0</strong><small>تحتاج إلى مراجعة</small></div><div class="stat"><span class="label">أسماء غير رباعية</span><strong id="nameCount">0</strong><small>أقل من أربعة أجزاء</small></div><div class="stat"><span class="label">أرقام هواتف مخالفة</span><strong id="phoneCount">0</strong><small>حسب البادئات المحددة</small></div></div><div class="grid2"><div class="panel"><h3>ابدأ تدقيق الكشوفات</h3><p class="sub">ارفع ملف Excel أو CSV، وحدد أعمدة الاسم والهوية والهاتف، ثم شغّل الفحص.</p><button class="primary" onclick="showPage('process')">فتح صفحة رفع الكشوفات ←</button></div><div class="panel"><h3>معايير التدقيق</h3><p class="sub">مطابقة رقم الهوية، فحص الاسم الرباعي، والتحقق من بادئات الهاتف المقبولة: 059 أو 59 أو 056 أو 56.</p><span class="tag">لا يتم حذف السجلات تلقائيًا</span></div></div></section>
+<section id="page-process" class="hidden"><div class="section-title"><h2>رفع وتدقيق الكشوفات</h2><span class="tag">Excel / CSV</span></div><div class="panel"><h3>1. اختيار ملف الكشف</h3><p class="sub">تُعالج البيانات في المتصفح على هذا الجهاز. لا ترفع ملفات الأسر إلى أجهزة عامة.</p><div class="drop"><div class="symbol">⇧</div><strong>اختر كشف الأسر المراد تدقيقه</strong><p>يدعم XLSX وXLS وCSV. يُفضّل أن يحتوي الصف الأول على أسماء الأعمدة.</p><input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="max-width:100%"></div><div class="field"><label>اسم ورقة العمل</label><select id="sheetSelect" disabled><option>ارفع ملفًا أولًا</option></select></div><div class="notice">للمطابقة مع العنوان الأصلي الصحيح، ارفع الكشف الأساسي المعتمد أولًا وحدد عمود العنوان الأصلي. هذه النسخة تفحص الملف المختار؛ المطابقة بين ملفين ليست مفعّلة في هذه النسخة.</div></div><div class="panel"><h3>2. تحديد الأعمدة</h3><p class="sub">سيحاول النظام اكتشاف الأعمدة تلقائيًا، ويمكنك تعديلها يدويًا.</p><div class="columns"><div class="field"><label>اسم رب الأسرة</label><select id="nameCol" disabled></select></div><div class="field"><label>رقم الهوية</label><select id="idCol" disabled></select></div><div class="field"><label>رقم الهاتف</label><select id="phoneCol" disabled></select></div></div><div class="actions"><button id="runBtn" class="primary" disabled>تشغيل التدقيق</button><button class="secondary" id="resetBtn">مسح البيانات من الصفحة</button></div><div id="status" class="notice hidden"></div></div></section>
+<section id="page-duplicates" class="hidden"><div class="section-title"><h2>السجلات ذات الهوية المكررة</h2><button class="secondary" onclick="exportRows('duplicates')">تصدير Excel</button></div><div class="panel"><p class="sub">تُعرض كل السجلات التي يتكرر رقم هويتها. راجعها قبل اتخاذ قرار الحذف أو الدمج.</p><div class="tablewrap"><table id="dupTable"></table></div></div></section>
+<section id="page-names" class="hidden"><div class="section-title"><h2>الأسماء غير الرباعية</h2><button class="secondary" onclick="exportRows('names')">تصدير Excel</button></div><div class="panel"><p class="sub">الأسماء التي يقل عدد أجزائها بعد تقسيم المسافات عن أربعة.</p><div class="tablewrap"><table id="nameTable"></table></div></div></section>
+<section id="page-phones" class="hidden"><div class="section-title"><h2>تدقيق أرقام الهواتف</h2><button class="secondary" onclick="exportRows('phoneAudit')">تصدير تدقيق الهواتف Excel</button></div><div class="panel"><p class="sub">تظهر ملاحظة بجانب كل رقم: «مقبول» إذا بدأ بـ 059 أو 59 أو 056 أو 56، و«غير مقبول» إذا لم يبدأ بأيٍّ منها أو كان فارغًا.</p><div class="tablewrap"><table id="phoneTable"></table></div></div></section>
+<section id="page-reports" class="hidden"><div class="section-title"><h2>التقارير والتصدير</h2></div><div class="panel"><h3>تنزيل نتائج التدقيق</h3><p class="sub">صدّر كل نتيجة في ملف منفصل أو نزّل تقريرًا واحدًا يحتوي على أوراق متعددة.</p><div class="actions"><button class="primary" onclick="exportRows('validPhones')">✅ تصدير البيانات الصحيحة والهواتف المقبولة بدون تكرار الهوية</button><button class="secondary" onclick="exportRows('duplicates')">المكررات</button><button class="secondary" onclick="exportRows('names')">الأسماء غير الرباعية</button><button class="secondary" onclick="exportRows('phones')">الهواتف المخالفة</button><button class="secondary" onclick="exportRows('empties')">الخلايا الفارغة</button><button class="secondary" onclick="exportRows('femaleHeads')">ربّات الأسر (أسماء أنثوية)</button><button class="secondary" onclick="exportAll()">تصدير تقرير شامل</button></div><div class="notice">تصدير البيانات الصحيحة يستبعد الهوية الفارغة، وأي هوية مكررة، وأي سجل هاتفه غير مقبول. تُصدّر فقط السجلات ذات الهوية الفريدة ورقم الهاتف المقبول.</div></div></section>
+<section id="page-settings" class="hidden"><div class="section-title"><h2>الإعدادات ومعلومات النسخة</h2></div><div class="panel"><h3>إعدادات التدقيق</h3><p class="sub">بادئات الهواتف المقبولة: 059 و59 و056 و56. معيار التكرار: رقم الهوية. معيار الاسم غير الرباعي: أقل من أربعة أجزاء اسمية.</p><h3>الخصوصية</h3><p class="sub">هذه النسخة تعمل محليًا داخل المتصفح ولا تحتوي على حسابات مستخدمين أو قاعدة بيانات مركزية أو صلاحيات متعددة. لا تشارك الجهاز أو ملفات النتائج مع أشخاص غير مخولين.</p><h3>الخطوة اللازمة للنشر عبر الإنترنت</h3><p class="sub">يلزم إعداد استضافة وقاعدة بيانات آمنة وتسجيل دخول وصلاحيات واختبار أمني قبل استخدامها كمنصة مشتركة بين مسؤولي الإيواءات.</p></div></section>
+<div class="foot">منصة إدارة إيواءات دير البلح • نسخة تشغيل أولية • راجع النتائج قبل اعتمادها</div></div></main></div>
 <script>
-// ============================================================
-// Configuration
-// ============================================================
+const titles={dashboard:'لوحة التحكم',process:'رفع وتدقيق الكشوفات',duplicates:'السجلات المكررة',names:'الأسماء غير الرباعية',phones:'تدقيق الهواتف',reports:'التقارير والتصدير',settings:'الإعدادات'};let workbook=null,rows=[],headers=[],results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};
+function showPage(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=titles[p]||''}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function norm(s){return String(s??'').trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[ _-]/g,'')}
+function guess(keys,terms){return keys.find(k=>terms.some(t=>norm(k).includes(norm(t))))||''}
+function fillSelect(id,selected){const el=document.getElementById(id);el.innerHTML='';headers.forEach(h=>{let o=document.createElement('option');o.value=h;o.textContent=h;el.appendChild(o)});el.disabled=!headers.length;if(selected&&headers.includes(selected))el.value=selected}
+document.getElementById('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(!window.XLSX)throw new Error('تعذر تحميل مكتبة قراءة Excel. تأكد من اتصال الإنترنت ثم أعد المحاولة.');const data=await f.arrayBuffer();workbook=XLSX.read(data,{type:'array',raw:false});const sel=document.getElementById('sheetSelect');sel.innerHTML='';workbook.SheetNames.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});sel.disabled=false;loadSheet();}catch(err){alert(err.message||'تعذر قراءة الملف')}});
+document.getElementById('sheetSelect').addEventListener('change',loadSheet);
+function loadSheet(){if(!workbook)return;const ws=workbook.Sheets[document.getElementById('sheetSelect').value];const data=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});rows=data;headers=data.length?Object.keys(data[0]):(ws?((XLSX.utils.sheet_to_json(ws,{header:1})[0]||[]).map(String)):[]);fillSelect('nameCol',guess(headers,['اسم رب الاسره','اسم رب الأسرة','اسم الاسره','الاسم الكامل','الاسم']));fillSelect('idCol',guess(headers,['رقم الهويه','رقم الهوية','الهويه','هوية','id number','nationalid']));fillSelect('phoneCol',guess(headers,['رقم الهاتف','رقم الجوال','الهاتف','جوال','موبايل','phone','mobile']));document.getElementById('runBtn').disabled=!headers.length;document.getElementById('status').classList.remove('hidden');document.getElementById('status').textContent=`تمت قراءة ${rows.length} سجلًا من ورقة «${document.getElementById('sheetSelect').value}». راجع الأعمدة ثم شغّل التدقيق.`;}
+document.getElementById('runBtn').addEventListener('click',runAudit);function val(r,k){return k?String(r[k]??'').trim():''}function phoneNorm(s){return String(s??'').replace(/[\s()-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'')}
+const femaleNames=["آمنة", "آمنه", "آية", "آيه", "أسماء", "أمل", "أميرة", "أميره", "أية", "أيه", "إيمان", "اروى", "اسماء", "اسيا", "امل", "امنة", "امنه", "امنية", "امنيه", "امونة", "امونه", "اميرة", "اميره", "امينة", "امينه", "انوار", "اية", "ايمان", "ايه", "باسمة", "باسمه", "بثينة", "بثينه", "بركة", "بركه", "بسمة", "بسمه", "بسيمة", "بسيمه", "بشارة", "بشاره", "بشرى", "بيان", "ثورة", "ثوره", "جمانة", "جمانه", "جميلة", "جميله", "جنى", "جودة", "جوده", "جومانة", "جومانه", "حديفة", "حديفه", "حسنة", "حسنه", "حليمة", "حليمه", "حمدة", "حمده", "حمودة", "حموده", "حياة", "حياه", "خالدية", "خالديه", "خديجة", "خديجه", "خضرة", "خضره", "خلدية", "خلديه", "خولة", "خوله", "داليا", "دنيا", "ديانا", "ديما", "دينا", "رؤى", "رئيسة", "رئيسه", "رائدة", "رائده", "رابعة", "رابعه", "رانية", "رانيه", "راوية", "راويه", "رايقة", "رايقه", "ربا", "رحمة", "رحمه", "رزان", "رسمية", "رسميه", "رشا", "رغد", "رقية", "رقيه", "رنا", "رندة", "رنده", "روان", "رولا", "رويدة", "رويده", "ريم", "ريما", "زهرة", "زهره", "زهرية", "زهريه", "زهية", "زهيه", "ساجدة", "ساجده", "سارة", "ساره", "سارية", "ساريه", "سامية", "ساميه", "سجى", "سحر", "سعدية", "سعديه", "سلمى", "سلمي", "سلمية", "سلميه", "سلوى", "سما", "سماحة", "سماحه", "سمية", "سميرة", "سميره", "سميه", "سهيلة", "سهيله", "شادية", "شاديه", "شكرية", "شكريه", "شهد", "صالحة", "صالحه", "صبحة", "صبحه", "صبحية", "صبحيه", "صفية", "صفيه", "عائشة", "عائشه", "عايدة", "عايده", "عايشة", "عايشه", "عبيدة", "عبيده", "عبير", "عزة", "عزه", "عزيزة", "عزيزه", "عطرة", "عطره", "عميرة", "عميره", "غادة", "غاده", "غالية", "غاليه", "فادية", "فاديه", "فاطمة", "فاطمه", "فايزة", "فايزه", "فايقة", "فايقه", "فتحية", "فتحيه", "فدوة", "فدوه", "فدوى", "فرح", "فرحانة", "فرحانه", "فلسطينة", "فلسطينه", "فوزية", "فوزيه", "كفاية", "كفايه", "لطيفة", "لطيفه", "لمياء", "ليلى", "ليلي", "لينا", "ماجدة", "ماجده", "ماريا", "مرام", "مروة", "مروه", "مروى", "مريم", "مسيرة", "مسيره", "مفيدة", "مفيده", "مقبولة", "مقبوله", "منى", "مني", "منيرة", "منيره", "مي", "ميسرة", "ميسره", "ميمونة", "ميمونه", "نادرة", "نادره", "نادية", "ناديه", "ناهدة", "ناهده", "نجاة", "نجاه", "ندى", "ندي", "نزهة", "نزهه", "نسمة", "نسمه", "نسيبة", "نسيبه", "نصرة", "نصره", "نهاية", "نهايه", "نهلة", "نهله", "نور", "نورا", "نورة", "نوره", "نورهان", "هالة", "هاله", "هبة", "هبه", "هداية", "هدايه", "هدى", "هدي", "هدية", "هديه", "هذبة", "هذبه", "هنادي", "هيفا", "وردة", "ورده", "وصفية", "وصفيه", "وهبة", "وهبه", "يسرى", "يسري"];
+function isFemaleName(name){const parts=String(name??'').trim().split(/\s+/).filter(Boolean);if(!parts.length)return false;const first=parts[0].replace(/[أإآ]/g,'ا');return femaleNames.some(f=>first===f);}
+function runAudit(){if(!rows.length){alert('ارفع ملفًا يحتوي على بيانات أولًا.');return}const nk=document.getElementById('nameCol').value,ik=document.getElementById('idCol').value,pk=document.getElementById('phoneCol').value;if(!nk||!ik||!pk){alert('حدد أعمدة الاسم والهوية والهاتف.');return}const counts={};rows.forEach(r=>{const id=val(r,ik);if(id)counts[id]=(counts[id]||0)+1});results.duplicates=rows.filter(r=>{const id=val(r,ik);return id&&counts[id]>1});results.names=rows.filter(r=>{const n=val(r,nk);return n.split(/\s+/).filter(Boolean).length<4});results.empties=rows.filter(r=>!val(r,nk)||!val(r,ik)||!val(r,pk));results.femaleHeads=rows.filter(r=>isFemaleName(val(r,nk)));const phoneAuditHeader='ملاحظة رقم الهاتف';results.phoneAudit=rows.map(r=>{const p=phoneNorm(val(r,pk));const accepted=!!p&&(p.startsWith('059')||p.startsWith('59')||p.startsWith('056')||p.startsWith('56'));return {...r,[phoneAuditHeader]:accepted?'مقبول':'غير مقبول'}});results.phones=results.phoneAudit.filter(r=>r[phoneAuditHeader]==='غير مقبول');const seen=new Set();results.clean=rows.filter(r=>{const id=val(r,ik);if(!id)return true;if(seen.has(id))return false;seen.add(id);return true});results.validPhones=rows.filter(r=>{const id=val(r,ik);const p=phoneNorm(val(r,pk));const accepted=!!p&&(p.startsWith('059')||p.startsWith('59')||p.startsWith('056')||p.startsWith('56'));return !!id&&counts[id]===1&&accepted}).map(r=>({...r,[phoneAuditHeader]:'مقبول'}));document.getElementById('totalCount').textContent=rows.length.toLocaleString('en-US');document.getElementById('dupCount').textContent=results.duplicates.length.toLocaleString('en-US');document.getElementById('nameCount').textContent=results.names.length.toLocaleString('en-US');document.getElementById('phoneCount').textContent=results.phones.length.toLocaleString('en-US');renderTable('dupTable',results.duplicates);renderTable('nameTable',results.names);renderTable('phoneTable',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف'));document.getElementById('status').classList.remove('hidden');document.getElementById('status').className='notice success';document.getElementById('status').textContent=`اكتمل التدقيق: ${rows.length} سجلًا، ${results.duplicates.length} سجلًا ضمن مجموعة مكررة، ${results.names.length} اسمًا غير رباعي، ${results.phones.length} رقم هاتف مخالف، ${results.empties.length} سجلًا يحتوي على خلايا فارغة، و${results.femaleHeads.length} سجلًا لربّة أسرة (اسم أنثوي).`;showPage('dashboard')}
+function renderTable(id,data,displayHeaders=headers){const t=document.getElementById(id);if(!displayHeaders.length){t.innerHTML='';return}t.innerHTML='<thead><tr>'+displayHeaders.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(data.length?data.slice(0,500).map(r=>'<tr>'+displayHeaders.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${displayHeaders.length}">لا توجد سجلات للعرض</td></tr>` )+'</tbody>';if(data.length>500){t.insertAdjacentHTML('beforeend',`<caption>يُعرض أول 500 سجل فقط في الشاشة؛ ملف Excel يحتوي على جميع النتائج.</caption>`)}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportRows(type){if(!window.XLSX){alert('مكتبة Excel غير متاحة. تحقق من الإنترنت.');return}if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const data=type==='clean'?results.clean:results[type];if(!data){alert('شغّل التدقيق أولًا.');return}const outHeaders=(type==='phoneAudit'||type==='phones'||type==='validPhones')?headers.concat('ملاحظة رقم الهاتف'):headers;const ws=XLSX.utils.json_to_sheet(data,{header:outHeaders});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'النتائج');const names={clean:'الكشف_بعد_إزالة_التكرار',duplicates:'السجلات_المكررة',names:'الأسماء_غير_الرباعية',phones:'الهواتف_غير_المقبولة',phoneAudit:'تدقيق_أرقام_الهواتف',validPhones:'البيانات_الصحيحة_والهواتف_المقبولة_بدون_تكرار_الهوية',empties:'الخلايا_الفارغة',femaleHeads:'ربات_الأسر_الأسماء_الأنثوية'};XLSX.writeFile(wb,(names[type]||'التقرير')+'.xlsx')}
+function exportAll(){if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const wb=XLSX.utils.book_new();[['الكشف النهائي',results.clean,headers],['بيانات صحيحة وهاتف مقبول بلا تكرار',results.validPhones,headers.concat('ملاحظة رقم الهاتف')],['المكررات',results.duplicates,headers],['أسماء غير رباعية',results.names,headers],['هواتف غير مقبولة',results.phones,headers.concat('ملاحظة رقم الهاتف')],['تدقيق كل الهواتف',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف')],['الخلايا الفارغة',results.empties,headers],['ربّات الأسر (أسماء أنثوية)',results.femaleHeads,headers]].forEach(([n,d,h])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d,{header:h}),n));XLSX.writeFile(wb,'تقرير_تدقيق_إيواءات_دير_البلح.xlsx')}
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('هل تريد مسح بيانات الملف من الصفحة؟'))return;workbook=null;rows=[];headers=[];results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};document.getElementById('fileInput').value='';document.getElementById('sheetSelect').innerHTML='<option>ارفع ملفًا أولًا</option>';document.getElementById('sheetSelect').disabled=true;['nameCol','idCol','phoneCol'].forEach(id=>{document.getElementById(id).innerHTML='';document.getElementById(id).disabled=true});document.getElementById('runBtn').disabled=true;['totalCount','dupCount','nameCount','phoneCount'].forEach(id=>document.getElementById(id).textContent='0');['dupTable','nameTable','phoneTable'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('status').classList.add('hidden');showPage('dashboard')});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 const SUPABASE_URL = 'https://fcwlwzklzwtzqabpewwc.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_9BRXyExaTqv3EvxoCfQpdA_aNG2zpC0';
-const SUPABASE_FUNCTIONS_URL = SUPABASE_URL + '/functions/v1';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// ============================================================
-// Global State
-// ============================================================
-let currentUser = null;
-let authToken = null;
-let currentData = [];
-let workbook = null;
-let currentAuditTab = 'duplicates';
-let shelters = [];
+function togglePassword() {
+  const pwd = document.getElementById('password');
+  pwd.type = pwd.type === 'password' ? 'text' : 'password';
+}
 
-// ============================================================
-// Authentication
-// ============================================================
-async function checkAuth() {
+function checkAuth() {
   const token = localStorage.getItem('auth_token');
-  const userData = localStorage.getItem('user_data');
-  if (token && userData) {
+  if (token) {
     try {
-      const user = JSON.parse(userData);
-      if (user.exp > Date.now()) {
-        authToken = token;
-        currentUser = user;
-        showApp();
+      const data = JSON.parse(decodeURIComponent(escape(atob(token))));
+      if (data.exp && data.exp > Date.now()) {
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        const userBadge = document.getElementById('loggedUser');
+        if (userBadge) userBadge.textContent = '● ' + (data.full_name || data.username);
         return;
       }
     } catch (e) {}
     localStorage.removeItem('auth_token');
-    localStorage.removeItem('user_data');
   }
-  showLogin();
-}
-
-function showLogin() {
   document.getElementById('loginPage').classList.remove('hidden');
-  document.getElementById('appLayout').classList.add('hidden');
+  document.getElementById('appShell').classList.add('hidden');
 }
 
-function showApp() {
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('appLayout').classList.remove('hidden');
-  document.getElementById('userName').textContent = currentUser.full_name;
-  document.getElementById('userRole').textContent = 
-    currentUser.role === 'admin' ? 'مدير النظام' : 
-    currentUser.role === 'editor' ? 'محرر البيانات' : 'مستخدم عرض';
-  document.getElementById('userAvatar').textContent = currentUser.full_name.charAt(0);
-  document.getElementById('welcomeName').textContent = currentUser.full_name;
-  document.querySelectorAll('.admin-only').forEach(el => {
-    el.style.display = currentUser.role === 'admin' ? '' : 'none';
-  });
-  loadDashboard();
-  loadShelters();
-}
-
-async function logout() {
-  if (!confirm('هل تريد تسجيل الخروج؟')) return;
+function logout() {
   localStorage.removeItem('auth_token');
-  localStorage.removeItem('user_data');
-  authToken = null;
-  currentUser = null;
-  currentData = [];
-  showLogin();
+  location.reload();
 }
 
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const username = document.getElementById('username').value.trim();
-  const password = document.getElementById('password').value;
-  const loginBtn = document.getElementById('loginBtn');
-  const loginBtnText = document.getElementById('loginBtnText');
-  const errorDiv = document.getElementById('loginError');
-  
-  if (!username) { errorDiv.textContent = 'يرجى إدخال اسم المستخدم'; errorDiv.classList.remove('hidden'); return; }
-  if (!password) { errorDiv.textContent = 'يرجى إدخال كلمة المرور'; errorDiv.classList.remove('hidden'); return; }
-  
-  loginBtn.disabled = true;
-  loginBtnText.innerHTML = '<span class="login-spinner"></span> جاري تسجيل الدخول...';
-  errorDiv.classList.add('hidden');
-  
-  try {
-    // 🔑 تسجيل الدخول مباشرة من الواجهة بدون Edge Function
-    const { data: user, error } = await db
-      .from('users')
-      .select('*')
-      .eq('username', username)
-      .single();
-    
-    if (error || !user) {
-      throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+document.addEventListener('DOMContentLoaded', () => {
+  checkAuth();
+  const form = document.getElementById('loginForm');
+  if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const errorDiv = document.getElementById('loginError');
+
+    if (!username) { errorDiv.textContent = 'يرجى إدخال اسم المستخدم'; errorDiv.classList.remove('hidden'); return; }
+    if (!password) { errorDiv.textContent = 'يرجى إدخال كلمة المرور'; errorDiv.classList.remove('hidden'); return; }
+
+    loginBtn.disabled = true;
+    loginBtnText.innerHTML = '<span class="login-spinner"></span> جاري تسجيل الدخول...';
+    errorDiv.classList.add('hidden');
+
+    try {
+      const { data: user, error } = await db
+        .from('users')
+        .select('*')
+        .eq('username', username)
+        .single();
+
+      if (error || !user) throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+      if (!user.is_active) throw new Error('الحساب معطل - تواصل مع المدير');
+      if (user.password_hash !== password) throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+
+      const token = btoa(unescape(encodeURIComponent(JSON.stringify({
+        user_id: user.id,
+        username: user.username,
+        full_name: user.full_name,
+        role: user.role,
+        exp: Date.now() + 24 * 60 * 60 * 1000
+      }))));
+
+      localStorage.setItem('auth_token', token);
+      checkAuth();
+    } catch (err) {
+      errorDiv.textContent = err.message || 'حدث خطأ أثناء تسجيل الدخول';
+      errorDiv.classList.remove('hidden');
+    } finally {
+      loginBtn.disabled = false;
+      loginBtnText.textContent = 'تسجيل الدخول';
     }
-    
-    if (!user.is_active) {
-      throw new Error('الحساب معطل - تواصل مع المدير');
-    }
-    
-    if (user.password_hash !== password) {
-      throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
-    }
-    
-      // إنشاء token بسيط
-    const token = btoa(unescape(encodeURIComponent(JSON.stringify({
-      user_id: user.id,
-      username: user.username,
-      full_name: user.full_name,
-      role: user.role,
-      exp: Date.now() + 24 * 60 * 60 * 1000
-    }))));
-    
-    const userData = {
-      id: user.id,
-      username: user.username,
-      full_name: user.full_name,
-      role: user.role,
-      exp: Date.now() + 24 * 60 * 60 * 1000
-    };
-    
-    localStorage.setItem('auth_token', token);
-    localStorage.setItem('user_data', JSON.stringify(userData));
-    authToken = token;
-    currentUser = userData;
-    
-    showApp();
-  } catch (error) {
-    errorDiv.textContent = error.message || 'حدث خطأ أثناء تسجيل الدخول';
-    errorDiv.classList.remove('hidden');
-  } finally {
-    loginBtn.disabled = false;
-    loginBtnText.textContent = 'تسجيل الدخول';
-  }
+  });
 });
-
-function togglePassword() {
-  const input = document.getElementById('password');
-  input.type = input.type === 'password' ? 'text' : 'password';
-}
-
-// ============================================================
-// Navigation
-// ============================================================
-function showPage(page) {
-  document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
-  const target = document.getElementById(page + 'Page');
-  if (target) target.classList.remove('hidden');
-  document.querySelectorAll('.sidebar-link').forEach(link => {
-    link.classList.remove('active');
-    if (link.dataset.page === page) link.classList.add('active');
-  });
-  const titles = { 
-    dashboard: 'لوحة التحكم', import: 'رفع وتدقيق الكشوفات', 
-    audit: 'التدقيق والمراجعة', search: 'البحث عن الأسر', 
-    reports: 'التقارير والتصدير', users: 'إدارة المستخدمين', 
-    shelters: 'إدارة مراكز الإيواء' 
-  };
-  document.getElementById('pageTitle').textContent = titles[page] || page;
-  if (page === 'dashboard') loadDashboard();
-  if (page === 'audit') loadAuditData();
-  if (page === 'search') { loadSearchShelters(); handleSearch(); }
-  if (page === 'reports') { loadReportsShelters(); loadReportsData(); }
-  if (page === 'users') loadUsers();
-  if (page === 'shelters') loadSheltersPage();
-  if (page === 'import') loadShelters();
-  document.getElementById('sidebar').classList.remove('open');
-}
-
-function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
-
-// ============================================================
-// Dashboard
-// ============================================================
-async function loadDashboard() {
-  const { data: families } = await db.from('families').select('*');
-  if (!families) return;
-  currentData = families;
-  updateStats(families);
-}
-
-function updateStats(families) {
-  const idCounts = {};
-  families.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-  const duplicateCount = Object.values(idCounts).filter(c => c > 1).reduce((a, b) => a + b, 0);
-  document.getElementById('statTotal').textContent = families.length.toLocaleString('ar-EG');
-  document.getElementById('statDuplicates').textContent = duplicateCount.toLocaleString('ar-EG');
-  document.getElementById('statInvalidNames').textContent = families.filter(r => r.name_parts_count < 4 && r.full_name).length.toLocaleString('ar-EG');
-  document.getElementById('statInvalidPhones').textContent = families.filter(r => r.phone_status === 'invalid').length.toLocaleString('ar-EG');
-  document.getElementById('statFemaleHeads').textContent = families.filter(r => r.is_female_head).length.toLocaleString('ar-EG');
-  document.getElementById('statEmptyCells').textContent = families.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty').length.toLocaleString('ar-EG');
-}
-
-// ============================================================
-// Shelters
-// ============================================================
-async function loadShelters() {
-  const { data } = await db.from('shelters').select('*').eq('is_active', true).order('shelter_name');
-  shelters = data || [];
-  const select = document.getElementById('shelterSelect');
-  if (select) {
-    select.innerHTML = '<option value="">— اختر مركز الإيواء —</option>';
-    shelters.forEach(s => { select.innerHTML += '<option value="' + s.id + '">' + s.shelter_name + '</option>'; });
-  }
-}
-
-async function loadSearchShelters() {
-  const { data } = await db.from('shelters').select('*').eq('is_active', true).order('shelter_name');
-  const select = document.getElementById('searchShelter');
-  if (select && data) {
-    select.innerHTML = '<option value="">جميع المراكز</option>';
-    data.forEach(s => { select.innerHTML += '<option value="' + s.id + '">' + s.shelter_name + '</option>'; });
-  }
-}
-
-async function loadReportsShelters() {
-  const { data } = await db.from('shelters').select('*').eq('is_active', true).order('shelter_name');
-  const select = document.getElementById('reportShelter');
-  if (select && data) {
-    select.innerHTML = '<option value="">جميع المراكز</option>';
-    data.forEach(s => { select.innerHTML += '<option value="' + s.id + '">' + s.shelter_name + '</option>'; });
-  }
-}
-
-async function loadSheltersPage() {
-  const { data } = await db.from('shelters').select('*').order('shelter_name');
-  shelters = data || [];
-  document.getElementById('sheltersCount').textContent = shelters.length;
-  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr><th>اسم المركز</th><th>الموقع</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>';
-  shelters.forEach(s => {
-    html += '<tr>';
-    html += '<td style="font-weight: 600;">' + s.shelter_name + '</td>';
-    html += '<td>' + (s.location || '—') + '</td>';
-    html += '<td><span class="badge ' + (s.is_active ? 'badge-success' : 'badge-neutral') + '">' + (s.is_active ? 'نشط' : 'معطّل') + '</span></td>';
-    html += '<td><button class="btn btn-outline btn-sm" onclick="toggleShelter(\'' + s.id + '\', ' + !s.is_active + ')">' + (s.is_active ? 'تعطيل' : 'تفعيل') + '</button></td>';
-    html += '</tr>';
-  });
-  html += '</tbody></table></div>';
-  document.getElementById('sheltersTable').innerHTML = html;
-}
-
-async function toggleShelter(id, isActive) {
-  await db.from('shelters').update({ is_active: isActive }).eq('id', id);
-  loadSheltersPage();
-}
-
-function openShelterModal() {
-  document.getElementById('shelterModalTitle').textContent = 'إضافة مركز إيواء';
-  document.getElementById('shelterName').value = '';
-  document.getElementById('shelterLocation').value = '';
-  document.getElementById('shelterModalError').classList.add('hidden');
-  document.getElementById('shelterModal').classList.remove('hidden');
-}
-
-function closeShelterModal() { document.getElementById('shelterModal').classList.add('hidden'); }
-
-async function saveShelter() {
-  const name = document.getElementById('shelterName').value.trim();
-  const location = document.getElementById('shelterLocation').value.trim();
-  const errorDiv = document.getElementById('shelterModalError');
-  if (!name) { errorDiv.textContent = 'اسم المركز مطلوب'; errorDiv.classList.remove('hidden'); return; }
-  const { error } = await db.from('shelters').insert({ shelter_name: name, location: location, is_active: true });
-  if (error) { errorDiv.textContent = error.message; errorDiv.classList.remove('hidden'); return; }
-  closeShelterModal();
-  loadSheltersPage();
-}
-
-// ============================================================
-// Import
-// ============================================================
-function handleFileSelect(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    workbook = XLSX.read(e.target.result, { type: 'array' });
-    const sheetSelect = document.getElementById('sheetSelect');
-    sheetSelect.innerHTML = '';
-    workbook.SheetNames.forEach(name => { sheetSelect.innerHTML += '<option value="' + name + '">' + name + '</option>'; });
-    loadSheetData();
-    document.getElementById('step1').classList.add('hidden');
-    document.getElementById('step2').classList.remove('hidden');
-  };
-  reader.readAsArrayBuffer(file);
-}
-
-function loadSheetData() {
-  const sheetName = document.getElementById('sheetSelect').value;
-  if (!sheetName || !workbook) return;
-  const sheet = workbook.Sheets[sheetName];
-  const data = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-  if (data.length === 0) return;
-  document.getElementById('recordCount').textContent = data.length.toLocaleString('ar-EG');
-  const headers = Object.keys(data[0]);
-  const colName = document.getElementById('colName');
-  const colId = document.getElementById('colId');
-  const colPhone = document.getElementById('colPhone');
-  colName.innerHTML = '<option value="">— اختر —</option>';
-  colId.innerHTML = '<option value="">— اختر —</option>';
-  colPhone.innerHTML = '<option value="">— اختر —</option>';
-  headers.forEach(h => {
-    colName.innerHTML += '<option value="' + h + '">' + h + '</option>';
-    colId.innerHTML += '<option value="' + h + '">' + h + '</option>';
-    colPhone.innerHTML += '<option value="' + h + '">' + h + '</option>';
-  });
-  headers.forEach(h => {
-    const lower = h.toLowerCase();
-    if ((lower.includes('اسم') || lower.includes('name')) && !colName.value) colName.value = h;
-    if ((lower.includes('هوية') || lower.includes('national') || lower.includes('id')) && !colId.value) colId.value = h;
-    if ((lower.includes('هاتف') || lower.includes('جوال') || lower.includes('phone') || lower.includes('mobile')) && !colPhone.value) colPhone.value = h;
-  });
-  renderPreview(data.slice(0, 5), headers);
-}
-
-function renderPreview(data, headers) {
-  const container = document.getElementById('previewTable');
-  if (!data || data.length === 0) { container.innerHTML = ''; return; }
-  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr>';
-  headers.slice(0, 6).forEach(h => { html += '<th>' + h + '</th>'; });
-  html += '</tr></thead><tbody>';
-  data.forEach(row => {
-    html += '<tr>';
-    headers.slice(0, 6).forEach(h => { html += '<td>' + String(row[h] || '').substring(0, 50) + '</td>'; });
-    html += '</tr>';
-  });
-  html += '</tbody></table></div>';
-  container.innerHTML = html;
-}
-
-function proceedToConfirm() {
-  const shelterId = document.getElementById('shelterSelect').value;
-  const colName = document.getElementById('colName').value;
-  const colId = document.getElementById('colId').value;
-  const colPhone = document.getElementById('colPhone').value;
-  const errorDiv = document.getElementById('step2Error');
-  if (!colName || !colId || !colPhone) { errorDiv.textContent = 'يجب تحديد جميع الأعمدة الأساسية'; errorDiv.classList.remove('hidden'); return; }
-  if (!shelterId) { errorDiv.textContent = 'يجب اختيار مركز الإيواء'; errorDiv.classList.remove('hidden'); return; }
-  errorDiv.classList.add('hidden');
-  const sheetName = document.getElementById('sheetSelect').value;
-  const sheet = workbook.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-  document.getElementById('confirmFileName').textContent = document.getElementById('fileInput').files[0].name;
-  document.getElementById('confirmRecordCount').textContent = rows.length.toLocaleString('ar-EG');
-  document.getElementById('confirmShelter').textContent = shelters.find(s => s.id === shelterId)?.shelter_name || '—';
-  document.getElementById('step2').classList.add('hidden');
-  document.getElementById('step3').classList.remove('hidden');
-}
-
-function backToStep2() {
-  document.getElementById('step3').classList.add('hidden');
-  document.getElementById('step2').classList.remove('hidden');
-  document.getElementById('step3Error').classList.add('hidden');
-}
-
-async function confirmImport() {
-  const shelterId = document.getElementById('shelterSelect').value;
-  const colName = document.getElementById('colName').value;
-  const colId = document.getElementById('colId').value;
-  const colPhone = document.getElementById('colPhone').value;
-  const confirmBtn = document.getElementById('confirmBtn');
-  const errorDiv = document.getElementById('step3Error');
-  confirmBtn.disabled = true;
-  confirmBtn.innerHTML = '<span class="login-spinner"></span> جاري المسح والاستيراد...';
-  errorDiv.classList.add('hidden');
-  try {
-    await db.from('families').delete().eq('shelter_id', shelterId);
-    const sheetName = document.getElementById('sheetSelect').value;
-    const sheet = workbook.Sheets[sheetName];
-    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-    const families = rows.map(row => {
-      const fullName = String(row[colName] || '').trim();
-      const nationalId = String(row[colId] || '').trim();
-      const phone = String(row[colPhone] || '').trim();
-      return {
-        shelter_id: shelterId,
-        full_name: fullName,
-        national_id: nationalId,
-        phone: phone,
-        is_female_head: isFemaleName(fullName),
-        name_parts_count: countNameParts(fullName),
-        phone_status: validatePhone(phone),
-        original_data: row,
-      };
-    });
-    const BATCH_SIZE = 500;
-    for (let i = 0; i < families.length; i += BATCH_SIZE) {
-      const chunk = families.slice(i, i + BATCH_SIZE);
-      const { error } = await db.from('families').insert(chunk);
-      if (error) throw error;
-    }
-    const idCounts = {};
-    families.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-    const duplicateCount = Object.values(idCounts).filter(c => c > 1).reduce((a, b) => a + b, 0);
-    document.getElementById('resultTotal').textContent = families.length.toLocaleString('ar-EG');
-    document.getElementById('resultDuplicates').textContent = duplicateCount.toLocaleString('ar-EG');
-    document.getElementById('resultInvalidNames').textContent = families.filter(r => r.name_parts_count < 4 && r.full_name).length.toLocaleString('ar-EG');
-    document.getElementById('resultInvalidPhones').textContent = families.filter(r => r.phone_status === 'invalid').length.toLocaleString('ar-EG');
-    document.getElementById('resultFemaleHeads').textContent = families.filter(r => r.is_female_head).length.toLocaleString('ar-EG');
-    currentData = families;
-    document.getElementById('step3').classList.add('hidden');
-    document.getElementById('step4').classList.remove('hidden');
-  } catch (error) {
-    errorDiv.textContent = 'حدث خطأ: ' + error.message;
-    errorDiv.classList.remove('hidden');
-  } finally {
-    confirmBtn.disabled = false;
-    confirmBtn.innerHTML = '✓ تأكيد المسح والاستيراد';
-  }
-}
-
-function resetImport() {
-  document.getElementById('step1').classList.remove('hidden');
-  document.getElementById('step2').classList.add('hidden');
-  document.getElementById('step3').classList.add('hidden');
-  document.getElementById('step4').classList.add('hidden');
-  document.getElementById('fileInput').value = '';
-  workbook = null;
-  currentData = [];
-}
-
-// ============================================================
-// Validation
-// ============================================================
-const FEMALE_NAMES = new Set(['فاطمة','عائشة','مريم','خديجة','زينب','رقية','أمينة','آمنة','سارة','هدى','نور','ليلى','سلمى','هند','رانيا','دانا','لينا','ريم','دينا','سمر','هبة','منى','سها','رنا','غادة','نادية','سامية','علية','جميلة','حليمة','آسيا','بلقيس','ياسمين','جنى','تالا','لارا','جودي','ميساء','أسماء','سعاد','سعيدة','حمدة','منيرة','شذى','وفاء','إيمان','أمل','سهام','نوال','حنان','سائدة','فردوس','جنات','كوثر','تقوى','وردة','زهرة','دلال','غيداء','ميس','ألاء','آية','تسنيم','سجى','شروق','مها','هيا','روان','جوان','سندس','نرمين','سهى','إسلام','جهاد','عبير','نجلاء','سميرة','فريدة','لطيفة','صفية','راضية','زينة','شادية','خولة','سمية','ميسون','نفيسة','ثريا','هيفاء','لمياء','نهاد','ابتسام','اعتدال','إخلاص','بثينة','بشرى','تغريد','تمام','جليلة','حياة','خلود','دارين','دعاء','ديما','ربى','رحمة','رزان','رشا','رفيف','رمال','رهف','رويدة','ريما','ريمان','زهور','سارا','سدن','سلسبيل','سما','سماح','سماء','سوزان','سوسن','ضحى','ضياء','طاهرة','ظلال','عفاف','علياء','غدير','غرام','غزل','فتحية','فدوى','فريال','فطوم','فلة','لمى','لميس','لنا','لورا','لورينا','لونا','مايا','مجدولين','مرح','مروة','مشيرة','ملك','ناردين','نبال','نجوى','ندى','نسرين','نغم','نيروز','هالة','هديل']);
-
-function normalizeArabic(text) {
-  if (!text) return '';
-  return String(text).trim().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ');
-}
-
-function isFemaleName(fullName) {
-  if (!fullName) return false;
-  const parts = normalizeArabic(fullName).split(' ').filter(Boolean);
-  if (parts.length === 0) return false;
-  const firstName = parts[0];
-  if (FEMALE_NAMES.has(firstName)) return true;
-  for (const name of FEMALE_NAMES) { if (normalizeArabic(name) === firstName) return true; }
-  return false;
-}
-
-function countNameParts(fullName) {
-  if (!fullName) return 0;
-  return String(fullName).trim().split(/\s+/).filter(p => p.length > 0).length;
-}
-
-function normalizePhone(phone) {
-  if (!phone) return '';
-  const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  let result = String(phone).trim();
-  arabicNums.forEach((n, i) => { result = result.replace(new RegExp(n, 'g'), i); });
-  result = result.replace(/[\s\-\(\)]/g, '');
-  return result;
-}
-
-function validatePhone(phone) {
-  const normalized = normalizePhone(phone);
-  if (!normalized) return 'empty';
-  if (!/^\d+$/.test(normalized)) return 'invalid';
-  const prefixes = ['059', '59', '056', '56'];
-  for (const prefix of prefixes) {
-    if (normalized.startsWith(prefix)) {
-      const expectedLength = prefix.startsWith('0') ? 10 : 9;
-      if (normalized.length === expectedLength) return 'valid';
-    }
-  }
-  return 'invalid';
-}
-
-// ============================================================
-// Audit
-// ============================================================
-async function loadAuditData() {
-  const { data: families } = await db.from('families').select('*');
-  if (!families) return;
-  currentData = families;
-  const idCounts = {};
-  families.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-  const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
-  const duplicates = families.filter(r => r.national_id && duplicateIds.has(r.national_id));
-  const names = families.filter(r => r.name_parts_count < 4 && r.full_name);
-  const phones = families.filter(r => r.phone_status === 'invalid');
-  const empty = families.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
-  const female = families.filter(r => r.is_female_head);
-  document.getElementById('auditTotal').textContent = families.length.toLocaleString('ar-EG');
-  document.getElementById('badgeDuplicates').textContent = duplicates.length;
-  document.getElementById('badgeNames').textContent = names.length;
-  document.getElementById('badgePhones').textContent = phones.length;
-  document.getElementById('badgeEmpty').textContent = empty.length;
-  document.getElementById('badgeFemale').textContent = female.length;
-  showAuditTab('duplicates');
-}
-
-function showAuditTab(tab) {
-  currentAuditTab = tab;
-  document.querySelectorAll('[data-audit]').forEach(btn => {
-    btn.classList.remove('btn-primary');
-    btn.classList.add('btn-outline');
-  });
-  const activeBtn = document.querySelector('[data-audit="' + tab + '"]');
-  if (activeBtn) { activeBtn.classList.remove('btn-outline'); activeBtn.classList.add('btn-primary'); }
-  const titles = { duplicates: 'الهويات المكررة', names: 'الأسماء غير الرباعية', phones: 'الهواتف المخالفة', empty: 'الخلايا الفارغة', female: 'ربّات الأسر' };
-  document.getElementById('auditTitle').textContent = titles[tab];
-  let data = [];
-  if (tab === 'duplicates') {
-    const idCounts = {};
-    currentData.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
-    data = currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
-  } else if (tab === 'names') {
-    data = currentData.filter(r => r.name_parts_count < 4 && r.full_name);
-  } else if (tab === 'phones') {
-    data = currentData.filter(r => r.phone_status === 'invalid');
-  } else if (tab === 'empty') {
-    data = currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
-  } else if (tab === 'female') {
-    data = currentData.filter(r => r.is_female_head);
-  }
-  renderAuditTable(data, tab);
-}
-
-function renderAuditTable(data, tab) {
-  const container = document.getElementById('auditTable');
-  if (!data || data.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><div class="empty-state-title">لا توجد سجلات</div><div class="empty-state-text">لا توجد سجلات مطابقة في هذه الفئة</div></div>';
-    return;
-  }
-  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr><th>الاسم</th><th>رقم الهوية</th><th>الهاتف</th><th>ملاحظات</th></tr></thead><tbody>';
-  data.forEach(r => {
-    html += '<tr>';
-    html += '<td style="font-weight: 600;">' + (r.full_name || '—') + '</td>';
-    html += '<td>' + (r.national_id || '—') + '</td>';
-    html += '<td>' + (r.phone || '—') + '</td>';
-    html += '<td>';
-    if (tab === 'duplicates') html += '<span class="badge badge-danger">هوية مكررة</span>';
-    else if (tab === 'names') html += '<span class="badge badge-warning">' + r.name_parts_count + ' أجزاء فقط</span>';
-    else if (tab === 'phones') html += '<span class="badge badge-danger">هاتف مخالف</span>';
-    else if (tab === 'empty') html += '<span class="badge badge-neutral">بيانات ناقصة</span>';
-    else if (tab === 'female') html += '<span class="badge badge-info">ربّة أسرة</span>';
-    html += '</td></tr>';
-  });
-  html += '</tbody></table></div>';
-  container.innerHTML = html;
-}
-
-function exportCurrentAudit() {
-  let data = [];
-  let filename = '';
-  if (currentAuditTab === 'duplicates') {
-    const idCounts = {};
-    currentData.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
-    data = currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
-    filename = 'المكررات';
-  } else if (currentAuditTab === 'names') {
-    data = currentData.filter(r => r.name_parts_count < 4 && r.full_name);
-    filename = 'الأسماء_غير_الرباعية';
-  } else if (currentAuditTab === 'phones') {
-    data = currentData.filter(r => r.phone_status === 'invalid');
-    filename = 'الهواتف_المخالفة';
-  } else if (currentAuditTab === 'empty') {
-    data = currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
-    filename = 'الخلايا_الفارغة';
-  } else if (currentAuditTab === 'female') {
-    data = currentData.filter(r => r.is_female_head);
-    filename = 'ربّات_الأسر';
-  }
-  exportToExcel(data, filename);
-}
-
-// ============================================================
-// Search
-// ============================================================
-async function handleSearch() {
-  const searchText = document.getElementById('searchText').value.trim();
-  const shelterId = document.getElementById('searchShelter').value;
-  let query = db.from('families').select('*');
-  if (shelterId) query = query.eq('shelter_id', shelterId);
-  const { data } = await query;
-  if (!data) return;
-  let filtered = data;
-  if (searchText) {
-    const text = searchText.toLowerCase();
-    filtered = data.filter(r =>
-      (r.full_name && r.full_name.toLowerCase().includes(text)) ||
-      (r.national_id && r.national_id.includes(text)) ||
-      (r.phone && r.phone.includes(text))
-    );
-  }
-  document.getElementById('searchCount').textContent = filtered.length;
-  renderSearchResults(filtered);
-}
-
-function renderSearchResults(data) {
-  const container = document.getElementById('searchResults');
-  if (!data || data.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">لا توجد نتائج</div><div class="empty-state-text">جرّب كلمات بحث مختلفة</div></div>';
-    return;
-  }
-  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr><th>الاسم</th><th>رقم الهوية</th><th>الهاتف</th><th>الحالة</th></tr></thead><tbody>';
-  data.forEach(r => {
-    html += '<tr>';
-    html += '<td style="font-weight: 600;">' + (r.full_name || '—') + '</td>';
-    html += '<td>' + (r.national_id || '—') + '</td>';
-    html += '<td>' + (r.phone || '—') + '</td>';
-    html += '<td>';
-    if (r.is_female_head) html += '<span class="badge badge-info" style="margin-left: 4px;">ربّة أسرة</span>';
-    if (r.phone_status === 'valid') html += '<span class="badge badge-success">هاتف مقبول</span>';
-    else if (r.phone_status === 'invalid') html += '<span class="badge badge-danger">هاتف مخالف</span>';
-    else html += '<span class="badge badge-neutral">بدون هاتف</span>';
-    html += '</td></tr>';
-  });
-  html += '</tbody></table></div>';
-  container.innerHTML = html;
-}
-
-// ============================================================
-// Reports
-// ============================================================
-async function loadReportsData() {
-  const shelterId = document.getElementById('reportShelter').value;
-  let query = db.from('families').select('*');
-  if (shelterId) query = query.eq('shelter_id', shelterId);
-  const { data } = await query;
-  currentData = data || [];
-  document.getElementById('reportsTotal').textContent = currentData.length.toLocaleString('ar-EG');
-}
-
-function filterReportData(type) {
-  if (type === 'valid') {
-    const idCounts = {};
-    currentData.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-    return currentData.filter(r => r.national_id && idCounts[r.national_id] === 1 && r.phone_status === 'valid');
-  }
-  if (type === 'duplicates') {
-    const idCounts = {};
-    currentData.forEach(r => { if (!r.national_id) return; idCounts[r.national_id] = (idCounts[r.national_id] || 0) + 1; });
-    const duplicateIds = new Set(Object.keys(idCounts).filter(id => idCounts[id] > 1));
-    return currentData.filter(r => r.national_id && duplicateIds.has(r.national_id));
-  }
-  if (type === 'names') return currentData.filter(r => r.name_parts_count < 4 && r.full_name);
-  if (type === 'phones') return currentData.filter(r => r.phone_status === 'invalid');
-  if (type === 'empty') return currentData.filter(r => !r.full_name || !r.national_id || r.phone_status === 'empty');
-  if (type === 'female') return currentData.filter(r => r.is_female_head);
-  return currentData;
-}
-
-function exportReport(type) {
-  const data = filterReportData(type);
-  const names = { valid: 'البيانات_الصحيحة', duplicates: 'المكررات', names: 'الأسماء_غير_الرباعية', phones: 'الهواتف_المخالفة', empty: 'الخلايا_الفارغة', female: 'ربّات_الأسر' };
-  exportToExcel(data, names[type] || 'تقرير');
-}
-
-function exportComprehensive() {
-  const wb = XLSX.utils.book_new();
-  const toRows = (arr) => arr.map(r => ({
-    'اسم رب الأسرة': r.full_name || '', 'رقم الهوية': r.national_id || '', 'رقم الهاتف': r.phone || '',
-    'ربّة أسرة': r.is_female_head ? 'نعم' : 'لا', 'عدد أجزاء الاسم': r.name_parts_count || '',
-    'حالة الهاتف': r.phone_status === 'valid' ? 'مقبول' : r.phone_status === 'invalid' ? 'مخالف' : 'فارغ',
-  }));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('valid'))), 'البيانات الصحيحة');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('duplicates'))), 'المكررات');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('names'))), 'الأسماء غير الرباعية');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('phones'))), 'الهواتف المخالفة');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('empty'))), 'الخلايا الفارغة');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(toRows(filterReportData('female'))), 'ربّات الأسر');
-  XLSX.writeFile(wb, 'تقرير_شامل_' + new Date().toISOString().split('T')[0] + '.xlsx');
-}
-
-function exportToExcel(data, filename) {
-  if (!data || data.length === 0) { alert('لا توجد بيانات للتصدير'); return; }
-  const rows = data.map(r => ({
-    'اسم رب الأسرة': r.full_name || '', 'رقم الهوية': r.national_id || '', 'رقم الهاتف': r.phone || '',
-    'ربّة أسرة': r.is_female_head ? 'نعم' : 'لا', 'عدد أجزاء الاسم': r.name_parts_count || '',
-    'حالة الهاتف': r.phone_status === 'valid' ? 'مقبول' : r.phone_status === 'invalid' ? 'مخالف' : 'فارغ',
-  }));
-  const ws = XLSX.utils.json_to_sheet(rows);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
-  XLSX.writeFile(wb, filename + '_' + new Date().toISOString().split('T')[0] + '.xlsx');
-}
-
-// ============================================================
-// Users Management
-// ============================================================
-async function loadUsers() {
-  if (currentUser.role !== 'admin') return;
-  const { data, error } = await db.from('users').select('*').order('created_at', { ascending: false });
-  if (error) { document.getElementById('usersTable').innerHTML = '<div class="alert alert-danger">خطأ: ' + error.message + '</div>'; return; }
-  document.getElementById('usersCount').textContent = (data || []).length;
-  if (!data || data.length === 0) {
-    document.getElementById('usersTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><div class="empty-state-title">لا يوجد مستخدمون</div></div>';
-    return;
-  }
-  const roleLabels = { admin: 'مدير', editor: 'محرر', viewer: 'مشاهد' };
-  const roleColors = { admin: 'badge-danger', editor: 'badge-info', viewer: 'badge-neutral' };
-  let html = '<div class="table-wrapper"><table class="data-table"><thead><tr><th>اسم المستخدم</th><th>الاسم الكامل</th><th>الصلاحية</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>إجراءات</th></tr></thead><tbody>';
-  data.forEach(u => {
-    html += '<tr>';
-    html += '<td style="font-weight: 600;">' + u.username + '</td>';
-    html += '<td>' + u.full_name + '</td>';
-    html += '<td><span class="badge ' + (roleColors[u.role] || 'badge-neutral') + '">' + (roleLabels[u.role] || u.role) + '</span></td>';
-    html += '<td><span class="badge ' + (u.is_active ? 'badge-success' : 'badge-neutral') + '">' + (u.is_active ? 'نشط' : 'معطّل') + '</span></td>';
-    html += '<td>' + new Date(u.created_at).toLocaleDateString('ar-EG') + '</td>';
-    html += '<td>';
-    html += '<button class="btn btn-outline btn-sm" onclick="toggleUser(\'' + u.id + '\', ' + !u.is_active + ')" style="margin-left: 4px;">' + (u.is_active ? 'تعطيل' : 'تفعيل') + '</button>';
-    if (u.username !== currentUser.username) {
-      html += '<button class="btn btn-danger btn-sm" onclick="deleteUser(\'' + u.id + '\')">حذف</button>';
-    }
-    html += '</td></tr>';
-  });
-  html += '</tbody></table></div>';
-  document.getElementById('usersTable').innerHTML = html;
-}
-
-async function toggleUser(id, isActive) {
-  if (!confirm('هل تريد ' + (isActive ? 'تفعيل' : 'تعطيل') + ' هذا الحساب؟')) return;
-  await db.from('users').update({ is_active: isActive }).eq('id', id);
-  loadUsers();
-}
-
-async function deleteUser(id) {
-  if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
-  await db.from('users').delete().eq('id', id);
-  loadUsers();
-}
-
-function openUserModal() {
-  document.getElementById('userModalTitle').textContent = 'إضافة مستخدم جديد';
-  document.getElementById('modalUsername').value = '';
-  document.getElementById('modalFullName').value = '';
-  document.getElementById('modalRole').value = 'viewer';
-  document.getElementById('modalPassword').value = '';
-  document.getElementById('modalPasswordConfirm').value = '';
-  document.getElementById('userModalError').classList.add('hidden');
-  document.getElementById('userModalSuccess').classList.add('hidden');
-  document.getElementById('userModal').classList.remove('hidden');
-}
-
-function closeUserModal() { document.getElementById('userModal').classList.add('hidden'); }
-
-async function saveUser() {
-  const username = document.getElementById('modalUsername').value.trim();
-  const full_name = document.getElementById('modalFullName').value.trim();
-  const role = document.getElementById('modalRole').value;
-  const password = document.getElementById('modalPassword').value;
-  const password_confirm = document.getElementById('modalPasswordConfirm').value;
-  const errorDiv = document.getElementById('userModalError');
-  const successDiv = document.getElementById('userModalSuccess');
-  const saveBtn = document.getElementById('saveUserBtn');
-  if (!username || !full_name || !password) { errorDiv.textContent = 'جميع الحقول مطلوبة'; errorDiv.classList.remove('hidden'); successDiv.classList.add('hidden'); return; }
-  if (password !== password_confirm) { errorDiv.textContent = 'كلمتا المرور غير متطابقتين'; errorDiv.classList.remove('hidden'); successDiv.classList.add('hidden'); return; }
-  if (password.length < 8) { errorDiv.textContent = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'; errorDiv.classList.remove('hidden'); successDiv.classList.add('hidden'); return; }
-  saveBtn.disabled = true;
-  saveBtn.textContent = 'جاري الحفظ...';
-  errorDiv.classList.add('hidden');
-  try {
-    const response = await fetch(SUPABASE_FUNCTIONS_URL + '/create-user', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + authToken },
-      body: JSON.stringify({ username, password, full_name, role }),
-    });
-    const data = await response.json();
-    if (!data.success) throw new Error(data.error || 'فشل إنشاء المستخدم');
-    successDiv.textContent = '✓ تم إنشاء المستخدم بنجاح';
-    successDiv.classList.remove('hidden');
-    setTimeout(() => { closeUserModal(); loadUsers(); }, 1000);
-  } catch (error) {
-    errorDiv.textContent = error.message;
-    errorDiv.classList.remove('hidden');
-  } finally {
-    saveBtn.disabled = false;
-    saveBtn.textContent = 'حفظ';
-  }
-}
-
-// ============================================================
-// Initialize
-// ============================================================
-checkAuth();
 </script>
-</body>
-</html>
+
+</body></html>
