@@ -2,8 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منصة إدارة إيواءات دير البلح</title>
+<meta name="theme-color" content="#2563EB">
+<title>منصة إدارة إيواءات دير البلح | التدقيق والمطابقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('family-match-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
 :root{--bg-main:#f8fbff;--primary:#6ba6df;--primary-light:#e8f2fc;--primary-dark:#5a95ce;--text-main:#172b40;--text-muted:#6b7c93;--border:#d5e0ec;--success:#176b4e;--success-light:#e6f4ee;--danger:#a62632;--danger-light:#fdecee;--warning:#c08a2b;--warning-light:#fdf5e2;--white:#ffffff;--shadow-sm:0 1px 3px rgba(23,43,64,0.06);--shadow-md:0 4px 12px rgba(23,43,64,0.08);--shadow-lg:0 10px 30px rgba(23,43,64,0.1);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;}
 
@@ -32,8 +38,348 @@
 
 /* Layout */
 
-</style></head><body>
 
+/* Dark Mode Theme */
+:root {
+  --bg-main: #0b1120 !important;
+  --bg: #0b1120 !important;
+  --white: #111827 !important;
+  --ink: #e2e8f0 !important;
+  --text-main: #e2e8f0 !important;
+  --muted: #94a3b8 !important;
+  --text-muted: #94a3b8 !important;
+  --line: #1e293b !important;
+  --border: #1e293b !important;
+  --primary: #3b82f6 !important;
+  --primary-light: #1e3a5f !important;
+  --primary-dark: #2563eb !important;
+  --navy: #0f172a !important;
+  --blue: #3b82f6 !important;
+  --green: #34d399 !important;
+  --red: #f87171 !important;
+}
+body { background: #0b1120 !important; color: #e2e8f0 !important; }
+.login-page { background: linear-gradient(135deg, #090d16 0%, #111827 100%) !important; }
+.login-container { background: #111827 !important; border-color: #1e293b !important; box-shadow: 0 20px 40px rgba(0,0,0,0.5) !important; }
+.login-title, .login-field label { color: #f1f5f9 !important; }
+.login-subtitle, .login-footer { color: #94a3b8 !important; }
+.login-input-wrapper input { background: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+.login-input-wrapper input:focus { border-color: #3b82f6 !important; }
+.side { background: #0f172a !important; border-left-color: #1e293b !important; color: #e2e8f0 !important; }
+.brand { border-bottom-color: #1e293b !important; }
+.brand h1, .top strong, .panel h3, .section-title h2, .stat strong, strong { color: #f1f5f9 !important; }
+.brand small, .top small, .stat .label, .stat small, .sub, label { color: #94a3b8 !important; }
+.nav button { color: #cbd5e1 !important; }
+.nav button.active, .nav button:hover { background: #1e293b !important; color: #60a5fa !important; }
+.top { background: #111827 !important; border-bottom-color: #1e293b !important; }
+.welcome { background: linear-gradient(115deg, #1e293b, #0f172a) !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+.welcome h2 { color: #f8fafc !important; }
+.welcome p { color: #cbd5e1 !important; }
+.stat, .panel { background: #111827 !important; border-color: #1e293b !important; }
+.drop { background: #0f172a !important; border-color: #334155 !important; }
+.field input, .field select, .search, input, select { background: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+th { background: #1e293b !important; color: #e2e8f0 !important; }
+td, th { border-bottom-color: #1e293b !important; }
+.secondary { background: #1e293b !important; color: #93c5fd !important; }
+.primary { background: #2563eb !important; color: #ffffff !important; }
+.danger { background: #3f1d24 !important; color: #fca5a5 !important; }
+.notice { background: #292011 !important; color: #fcd34d !important; }
+.pill { background: #064e3b !important; color: #6ee7b7 !important; }
+.tag { background: #292011 !important; color: #fbbf24 !important; }
+
+</style>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F5F7FB; --card: #FFFFFF; --surface: #F8FAFD;
+  --primary: #2563EB; --secondary: #0D9488; --heading: #172554;
+  --text: #29364C; --muted: #64748B; --success: #16A34A;
+  --warning: #F59E0B; --danger: #DC2626; --border: #E2E8F0;
+  --border-strong: #C9D7EA; --blue-tint: #EFF5FF; --teal-tint: #EAF9F7;
+  --green-tint: #EDF9F0; --amber-tint: #FFF7E9; --red-tint: #FFF1F0;
+  --secondary-ink: #0F766E; --success-ink: #15803D; --warning-ink: #985700;
+  --shadow: 0 12px 36px rgba(25, 46, 94, .055);
+  --line: var(--border); --ink: var(--text); --green: var(--success-ink);
+  --amber: var(--warning-ink); --red: var(--danger);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1120; --card: #151F32; --surface: #1E293B;
+  --primary: #60A5FA; --secondary: #2DD4BF; --heading: #F8FAFC;
+  --text: #DCE5F2; --muted: #94A3B8; --success: #4ADE80;
+  --warning: #FBBF24; --danger: #F87171; --border: #334155;
+  --border-strong: #43536B; --blue-tint: rgba(96, 165, 250, .11);
+  --teal-tint: rgba(45, 212, 191, .10); --green-tint: rgba(74, 222, 128, .10);
+  --amber-tint: rgba(251, 191, 36, .10); --red-tint: rgba(248, 113, 113, .10);
+  --secondary-ink: #2DD4BF; --success-ink: #4ADE80; --warning-ink: #FBBF24;
+  --shadow: 0 16px 36px rgba(0, 0, 0, .13);
+}
+body { background: var(--bg); color: var(--text); font: 400 15px/1.7 "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; transition: background-color .25s, color .25s; }
+h1, h2, h3 { font-family: Cairo, "IBM Plex Sans Arabic", sans-serif; line-height: 1.45; }
+strong, label { color: var(--heading); }
+svg { width: 19px; height: 19px; stroke-width: 1.85; flex: none; }
+button { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { cursor: not-allowed; opacity: .48; box-shadow: none !important; }
+:focus-visible { outline: 3px solid rgba(37, 99, 235, .28); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.shell { grid-template-columns: 255px minmax(0, 1fr); }
+.side { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 23px 15px; background: var(--card); color: var(--text); border-left: 1px solid var(--border); transition: background-color .25s, border-color .25s; }
+.brand { gap: 11px; padding: 2px 6px 23px; border-bottom: 1px solid var(--border); }
+.logo { flex: none; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(145deg, #2563EB, #0D9488); color: #fff; font-size: inherit; }
+.logo svg { width: 22px; height: 22px; }
+.brand h1 { margin: 0 0 2px; color: var(--heading); font-size: 14px; }
+.brand small { color: var(--muted); font-size: 10px; font-weight: 500; }
+.nav { gap: 5px; padding-top: 21px; }
+.nav button { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 9px 13px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
+.nav button svg { width: 18px; height: 18px; }
+.nav button:hover { background: var(--surface); color: var(--heading); }
+.nav button.active { border-color: var(--border); background: var(--blue-tint); color: var(--primary); box-shadow: inset -3px 0 var(--primary); font-weight: 700; }
+.side-note { display: flex; gap: 9px; align-items: flex-start; padding: 12px; margin: 28px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 11px; }
+.side-note svg { width: 17px; height: 17px; margin-top: 2px; color: var(--secondary); }
+.main { min-width: 0; }
+.top { position: sticky; z-index: 10; top: 0; height: 76px; padding: 0 30px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: 0 3px 14px rgba(25, 46, 94, .025); transition: background-color .25s, border-color .25s; }
+.top #topTitle { color: var(--heading); font-family: Cairo, sans-serif; font-size: 16px; }
+.top small { color: var(--muted); font-size: 11px; font-weight: 500; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: var(--green-tint); color: var(--success-ink); border: 1px solid var(--success); font-weight: 700; white-space: nowrap; }
+.pill svg { width: 15px; height: 15px; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--heading); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.theme-toggle:hover { border-color: var(--primary); background: var(--blue-tint); }
+.theme-icon { display: inline-flex; align-items: center; }
+.theme-icon svg { width: 17px; height: 17px; color: var(--primary); }
+.moon-icon, :root[data-theme="dark"] .sun-icon { display: none; }
+:root[data-theme="dark"] .moon-icon { display: inline-flex; }
+.content { max-width: 1440px; padding: 27px 30px 48px; }
+.welcome { position: relative; overflow: hidden; min-height: 182px; padding: 27px 30px; border: 0; border-radius: 18px; background: linear-gradient(112deg, #172B78 4%, #2458B9 54%, #0D8C92 105%); color: #fff; box-shadow: var(--shadow); }
+:root[data-theme="dark"] .welcome { background: linear-gradient(112deg, #101C3B 4%, #153C71 54%, #0C6267 105%); }
+.welcome::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 70% 0%, rgba(180, 245, 239, .17), transparent 35%); }
+.welcome h2 { position: relative; z-index: 1; color: #fff; font-size: 24px; font-weight: 800; }
+.welcome p { position: relative; z-index: 1; max-width: 560px; color: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 500; }
+.welcome-art { position: relative; z-index: 1; }
+.welcome-art svg { filter: drop-shadow(0 9px 16px rgba(0, 21, 60, .2)); }
+.stats { gap: 14px; }
+.stat, .panel { border: 1px solid var(--border); border-radius: 15px; background: var(--card); box-shadow: var(--shadow); transition: background-color .25s, border-color .25s; }
+.stat { position: relative; overflow: hidden; padding: 19px; }
+.stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--stat-accent); }
+.stat:nth-child(1) { --stat-accent: var(--primary); }
+.stat:nth-child(2) { --stat-accent: var(--warning); }
+.stat:nth-child(3) { --stat-accent: var(--secondary); }
+.stat:nth-child(4) { --stat-accent: var(--danger); }
+.stat .label { color: var(--muted); font-size: 12px; }
+.stat strong { margin: 10px 0 2px; color: var(--stat-accent); font: 800 29px/1.4 Cairo, sans-serif; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: 11px; }
+.panel { padding: 22px; }
+.dashboard-tag { margin-top: 13px; }
+.panel h3 { color: var(--heading); font-size: 17px; }
+.sub { color: var(--muted); font-size: 13px; font-weight: 400; }
+.drop { border-color: var(--border-strong); border-radius: 13px; background: var(--surface); transition: background-color .2s, border-color .2s; }
+.drop:hover { border-color: var(--primary); background: var(--blue-tint); }
+.drop .symbol { color: var(--primary); }
+.drop .symbol svg { width: 30px; height: 30px; }
+.drop p { color: var(--muted); }
+.drop input[type=file] { color: var(--text); }
+.primary, .secondary, .danger { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; }
+.primary { background: #2563EB; color: #fff; }
+.primary:hover:not(:disabled) { background: #1D4ED8; box-shadow: 0 8px 18px rgba(37, 99, 235, .22); transform: translateY(-1px); }
+.secondary { border-color: var(--border); background: var(--blue-tint); color: var(--primary); }
+.secondary:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.danger { background: var(--red-tint); color: var(--danger); }
+.actions { gap: 10px; }
+.field label { color: var(--heading); font-size: 12px; }
+.field input, .field select, .search { min-height: 44px; border-color: var(--border-strong); border-radius: 10px; background: var(--card); color: var(--text); }
+.field select:disabled { background: var(--surface); color: var(--muted); }
+.field input:focus, .field select:focus, .search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); }
+.notice { border: 1px solid var(--warning); background: var(--amber-tint); color: var(--warning-ink); font-size: 12px; }
+.notice.success { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
+.tablewrap { border: 1px solid var(--border); border-radius: 10px; scrollbar-color: var(--border-strong) transparent; }
+table { min-width: 580px; color: var(--text); }
+th, td { border-bottom-color: var(--border); }
+th { background: var(--surface); color: var(--heading); }
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: var(--blue-tint); }
+.tag { border: 1px solid var(--warning); background: var(--amber-tint); color: var(--warning-ink); }
+.section-title h2 { color: var(--heading); font-size: 22px; }
+.foot { color: var(--muted); font-weight: 400; }
+@media (max-width: 1050px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; min-width: 0; height: auto; overflow: visible; padding: 12px 17px 8px; border-left: 0; border-bottom: 1px solid var(--border); }
+  .brand { padding: 0 0 10px; }
+  .nav { display: flex; min-width: 0; max-width: 100%; gap: 7px; padding: 10px 0 2px; overflow-x: auto; scrollbar-color: var(--border-strong) transparent; }
+  .nav button { flex: none; min-height: 40px; padding: 7px 11px; font-size: 11px; }
+  .side-note { display: none; }
+  .content { padding: 20px 18px 38px; }
+}
+@media (max-width: 600px) {
+  .top { min-height: 66px; height: auto; padding: 9px 16px; }
+  .top #topTitle { font-size: 14px; }
+  .top small { font-size: 10px; }
+  .pill { display: none; }
+  .theme-toggle { padding: 8px; }
+  .theme-toggle > span:last-child { display: none; }
+  .content { padding: 16px 14px 34px; }
+  .welcome { padding: 22px; }
+  .welcome h2 { font-size: 20px; }
+  .welcome-art { display: none; }
+  .stat { padding: 15px; }
+  .stat strong { font-size: 25px; }
+  .columns, .grid2 { grid-template-columns: 1fr; }
+  .section-title { align-items: flex-start; flex-wrap: wrap; }
+  .actions button { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+<style>
+.matcher { min-width: 0; }
+.matcher h2, .matcher h3 { margin: 0; color: var(--heading); }
+.match-hero { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 27px 29px; border-radius: 18px; overflow: hidden; background: linear-gradient(112deg, #172B78 4%, #2458B9 54%, #0D8C92 105%); color: #fff; box-shadow: var(--shadow); }
+:root[data-theme="dark"] .match-hero { background: linear-gradient(112deg, #101C3B 4%, #153C71 54%, #0C6267 105%); }
+.match-hero h2 { margin: 10px 0 5px; color: #fff; font-size: clamp(23px, 2.3vw, 30px); font-weight: 800; }
+.match-hero p { max-width: 610px; margin: 0; color: rgba(255,255,255,.85); font-size: 13px; line-height: 1.9; }
+.match-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 100px; background: rgba(255,255,255,.1); color: #E4FAF8; font-size: 11px; font-weight: 700; }
+.match-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8AF4DC; }
+.match-hero-steps { flex: none; width: 220px; padding: 15px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; background: rgba(6,33,75,.22); }
+.match-hero-steps strong { display: block; margin-bottom: 7px; color: #fff; font-size: 12px; }
+.match-hero-steps span { display: block; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.85); font-size: 11px; }
+.match-privacy { display: flex; align-items: center; gap: 11px; padding: 13px 16px; margin-top: 16px; border: 1px solid var(--border); border-right: 3px solid var(--secondary); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); }
+.match-privacy svg { width: 20px; height: 20px; color: var(--secondary); }
+.match-privacy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.match-privacy strong { color: var(--heading); }
+.match-section-heading { margin: 30px 0 15px; }
+.match-section-heading .match-kicker, .match-kicker { color: var(--secondary-ink); font-size: 11px; font-weight: 700; }
+.match-section-heading h2 { margin: 3px 0; font-size: 21px; font-weight: 800; }
+.match-section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.match-grid, .match-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.match-card, .match-stat, .match-result { min-width: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); transition: background-color .25s, border-color .25s, box-shadow .25s, transform .25s; }
+.match-card { padding: 22px; }
+.match-file-card { position: relative; overflow: hidden; }
+.match-file-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,var(--match-accent),transparent 80%); }
+.match-file-card:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(25,46,94,.11); }
+.match-base-card { --match-accent: var(--primary); --match-ink: var(--primary); --match-tint: var(--blue-tint); }
+.match-check-card { --match-accent: var(--secondary); --match-ink: var(--secondary-ink); --match-tint: var(--teal-tint); }
+.match-file-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin-bottom: 17px; }
+.match-file-title { display: flex; align-items: center; gap: 11px; }
+.match-file-icon, .match-search-icon, .match-compare-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--match-tint,var(--blue-tint)); color: var(--match-accent,var(--primary)); }
+.match-file-icon svg, .match-search-icon svg, .match-compare-icon svg { width: 22px; height: 22px; }
+.match-file-title small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
+.match-file-title h3 { font-size: 16px; }
+.match-file-tag { flex: none; padding: 4px 8px; border-radius: 7px; background: var(--match-tint); color: var(--match-ink); font-size: 10px; font-weight: 700; }
+.match-upload { position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; min-height: 151px; padding: 18px 10px; border: 1.5px dashed var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); text-align: center; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.match-upload:hover, .match-upload:focus-within { border-color: var(--match-accent); background: var(--match-tint); }
+.match-upload svg { width: 22px; height: 22px; margin-bottom: 6px; color: var(--match-accent); }
+.match-upload strong { color: var(--heading); font-size: 13px; }
+.match-upload span { color: var(--muted); font-size: 11px; }
+.match-upload small { padding: 3px 8px; margin-top: 8px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); direction: ltr; font: 700 10px Arial,sans-serif; }
+.match-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.match-file-feedback { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 8px 10px; margin-top: 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+.match-file-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--muted); }
+.match-file-card.has-file .match-file-dot { background: var(--success); box-shadow: 0 0 0 4px var(--green-tint); }
+.match-file-feedback small { display: block; color: var(--muted); font-size: 10px; line-height: 1.2; }
+.match-filename { color: var(--muted); font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+.match-file-card.has-file .match-filename { color: var(--success-ink); }
+.match-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.match-field { min-width: 0; }
+.match-field label { display: block; margin-bottom: 6px; color: var(--heading); font-size: 11px; font-weight: 700; }
+.match-select { position: relative; }
+.match-select select { width: 100%; min-height: 44px; padding: 8px 11px 8px 32px; appearance: none; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); color: var(--text); font-size: 11px; text-overflow: ellipsis; }
+.match-select select:disabled { background: var(--surface); color: var(--muted); cursor: not-allowed; }
+.match-select select:focus, .matcher textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
+.match-select svg { position: absolute; inset-inline-end: 10px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.match-help { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.match-file-help { padding-top: 11px; margin-top: 16px; border-top: 1px solid var(--border); }
+.match-search-card { margin-top: 18px; }
+.match-search-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.match-search-head h2 { font-size: 18px; }
+.match-search-head p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.match-search-layout { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 18px; margin-top: 17px; }
+.match-field-label { display: block; margin-bottom: 7px; color: var(--heading); font-size: 12px; font-weight: 700; }
+.matcher textarea { width: 100%; min-height: 118px; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); color: var(--text); font: inherit; font-size: 13px; resize: vertical; }
+.matcher textarea::placeholder { color: var(--muted); opacity: .85; }
+.match-search-guide { padding: 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.match-search-guide svg { width: 20px; height: 20px; color: var(--secondary); }
+.match-search-guide h3 { margin: 8px 0 3px; font-size: 14px; }
+.match-search-guide p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.match-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+.match-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; padding: 9px 15px; border: 1px solid transparent; border-radius: 9px; font-size: 12px; font-weight: 700; }
+.match-btn svg { width: 17px; height: 17px; }
+.match-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(22,51,104,.14); }
+.match-btn:disabled { opacity: .48; }
+.match-search-btn { border-color: var(--border); background: var(--blue-tint); color: var(--primary); }
+.match-export-btn { background: #0F766E; color: #fff; }
+.match-export-btn:hover:not(:disabled) { background: #115E59; }
+.match-search-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.match-summary-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid; border-radius: 8px; font-size: 11px; font-weight: 600; }
+.match-summary-chip svg { width: 15px; height: 15px; }
+.match-summary-chip strong { font-size: 15px; }
+.match-summary-found { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
+.match-summary-missing { border-color: var(--warning); background: var(--amber-tint); color: var(--warning-ink); }
+.match-search-status:not(:empty) { padding: 9px 11px; margin-top: 10px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.9; overflow-wrap: anywhere; }
+.match-compare-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; margin-top: 18px; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(105deg,var(--blue-tint),var(--card) 55%,var(--teal-tint)); box-shadow: var(--shadow); }
+.match-compare-panel.is-ready { border-color: var(--primary); }
+.match-compare-intro { display: flex; align-items: center; gap: 11px; }
+.match-compare-intro h2 { font-size: 16px; }
+.match-compare-intro p { margin: 0; color: var(--muted); font-size: 11px; }
+.match-compare-panel .match-actions { margin: 0; flex: none; }
+.match-compare-btn { min-height: 50px; padding-inline: 19px; background: linear-gradient(115deg,#2563EB,#0D9488); color: #fff; font-size: 13px; }
+.match-reset-btn { border-color: var(--border-strong); background: var(--card); color: var(--text); }
+.match-reset-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.match-status { display: flex; align-items: center; gap: 9px; padding: 11px 13px; margin-top: 12px; border: 1px solid; border-radius: 9px; font-size: 12px; }
+.match-status:empty { display: none; }
+.match-status svg { width: 17px; height: 17px; }
+.match-status.ok { border-color: var(--success); background: var(--green-tint); color: var(--success-ink); }
+.match-status.err { border-color: var(--danger); background: var(--red-tint); color: var(--danger); }
+.match-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.match-stat { padding: 17px; }
+.match-stat-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.match-stat .label { color: var(--muted); font-size: 11px; font-weight: 600; }
+.match-stat svg { width: 20px; height: 20px; color: var(--match-stat-accent); }
+.match-stat .num { margin-top: 7px; color: var(--match-stat-accent); font: 800 30px/1.4 Cairo,sans-serif; font-variant-numeric: tabular-nums; }
+.match-stat-total { --match-stat-accent: var(--primary); }
+.match-stat-found { --match-stat-accent: var(--success-ink); }
+.match-stat-missing { --match-stat-accent: var(--warning-ink); }
+.match-result { position: relative; padding: 21px; overflow: hidden; }
+.match-result::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--match-result-accent); }
+.match-result-found { --match-result-accent: var(--success); --match-result-ink: var(--success-ink); --match-result-tint: var(--green-tint); }
+.match-result-missing { --match-result-accent: var(--warning); --match-result-ink: var(--warning-ink); --match-result-tint: var(--amber-tint); }
+.match-result-head { display: flex; align-items: center; gap: 9px; }
+.match-result-head svg { width: 21px; height: 21px; color: var(--match-result-ink); }
+.match-result h3 { font-size: 16px; }
+.match-result p { min-height: 42px; margin: 11px 0 14px; color: var(--muted); font-size: 12px; }
+.match-result .match-btn { border-color: var(--match-result-accent); background: var(--match-result-tint); color: var(--match-result-ink); }
+.match-preview-card { margin-top: 16px; }
+.match-preview-head { display: flex; align-items: center; gap: 8px; }
+.match-preview-head svg { color: var(--primary); }
+.match-preview-head h2 { font-size: 17px; }
+.match-preview-card .match-help { margin: 5px 0 13px; }
+.match-preview { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; }
+.match-preview table { min-width: 650px; border-collapse: separate; border-spacing: 0; white-space: nowrap; font-size: 12px; }
+.match-preview th, .match-preview td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.match-preview th { background: var(--surface); color: var(--heading); }
+.match-foot { display: flex; gap: 9px; align-items: flex-start; padding: 13px; margin-top: 22px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.9; }
+.match-foot svg { width: 17px; height: 17px; margin-top: 2px; color: var(--primary); }
+.match-foot p { margin: 0; }
+@media (max-width: 1150px) {
+  .match-grid, .match-results { grid-template-columns: 1fr; }
+  .match-compare-panel { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .match-hero-steps, .match-search-guide { display: none; }
+  .match-search-layout { grid-template-columns: 1fr; }
+  .match-stats { grid-template-columns: 1fr; }
+  .match-stat { display: flex; align-items: center; justify-content: space-between; }
+  .match-stat .num { margin: 0; }
+}
+@media (max-width: 560px) {
+  .match-hero { padding: 21px; }
+  .match-card { padding: 18px; }
+  .match-fields { grid-template-columns: 1fr; }
+  .match-search-head { align-items: flex-start; }
+  .match-compare-panel { padding: 17px; }
+  .match-compare-panel .match-actions, .match-actions .match-btn, .match-result .match-btn { width: 100%; }
+  .match-result p { min-height: 0; }
+}
+</style></head><body>
 <div id="loginPage" class="login-page">
   <div class="login-container">
     <div class="login-header">
@@ -65,19 +411,57 @@
 </div>
 
 
-<div id="appShell" class="shell hidden"><aside class="side"><div class="brand"><div class="logo">⌂</div><div><h1>إدارة إيواءات دير البلح</h1><small>منصة تدقيق الكشوفات</small></div></div><nav class="nav"><button class="active" data-page="dashboard"><span class="ico">▦</span>لوحة التحكم</button><button data-page="process"><span class="ico">⇧</span>رفع وتدقيق الكشوفات</button><button data-page="duplicates"><span class="ico">⧉</span>السجلات المكررة</button><button data-page="names"><span class="ico">♙</span>الأسماء غير الرباعية</button><button data-page="phones"><span class="ico">▯</span>تدقيق الهواتف</button><button data-page="reports"><span class="ico">▤</span>التقارير والتصدير</button><button data-page="settings"><span class="ico">⚙</span>الإعدادات</button></nav><div class="side-note">نسخة تشغيل محلية<br>تُعالج الملفات داخل المتصفح ولا ترفعها إلى خادم.</div></aside>
-<main class="main"><header class="top"><div><strong id="topTitle">لوحة التحكم</strong><br><small>منصة إدارة بيانات الأسر النازحة</small></div><div style="display:flex;gap:10px;align-items:center"><span class="pill" id="loggedUser">● جاهز لاستيراد ملف</span><button class="danger" style="padding:7px 12px;font-size:12px" onclick="logout()">تسجيل الخروج</button></div></header><div class="content">
-<section id="page-dashboard"><div class="welcome"><div><h2>مرحبًا بك في منصة إدارة الإيواءات</h2><p>تدقيق بيانات الأسر، اكتشاف الأخطاء، وتجهيز كشوفات واضحة للمراجعة والتصدير.</p></div><div class="welcome-art" role="img" aria-label="رسم توضيحي لخيام الإيواء"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="205" cy="30" r="17" fill="#f4c86b"/><path d="M0 120 Q60 105 115 120 T260 115 V150 H0Z" fill="#c7dff3"/><path d="M12 119 L61 49 L111 119Z" fill="#8eb9df" stroke="#416f9c" stroke-width="2"/><path d="M61 49 L61 119 L12 119Z" fill="#d9ebfa"/><path d="M61 49 L111 119 L61 119Z" fill="#6f9fc9"/><path d="M88 121 L137 62 L186 121Z" fill="#f7fbff" stroke="#416f9c" stroke-width="2"/><path d="M137 62 L137 121 L88 121Z" fill="#c1dcef"/><path d="M137 62 L186 121 L137 121Z" fill="#7daed6"/><path d="M155 124 L195 75 L235 124Z" fill="#e7f3fc" stroke="#416f9c" stroke-width="2"/><path d="M195 75 L195 124 L155 124Z" fill="#b8d5ed"/><path d="M195 75 L235 124 L195 124Z" fill="#77a5cf"/><path d="M61 49 L61 119 M137 62 L137 121 M195 75 L195 124" stroke="#315e87" stroke-width="2"/><path d="M0 134 Q45 126 83 136 T170 134 T260 131" fill="none" stroke="#9bbfdf" stroke-width="2"/></svg></div></div><div class="stats"><div class="stat"><span class="label">إجمالي السجلات المستوردة</span><strong id="totalCount">0</strong><small>من الملفات التي رفعتها</small></div><div class="stat"><span class="label">سجلات الهوية المكررة</span><strong id="dupCount">0</strong><small>تحتاج إلى مراجعة</small></div><div class="stat"><span class="label">أسماء غير رباعية</span><strong id="nameCount">0</strong><small>أقل من أربعة أجزاء</small></div><div class="stat"><span class="label">أرقام هواتف مخالفة</span><strong id="phoneCount">0</strong><small>حسب البادئات المحددة</small></div></div><div class="grid2"><div class="panel"><h3>ابدأ تدقيق الكشوفات</h3><p class="sub">ارفع ملف Excel أو CSV، وحدد أعمدة الاسم والهوية والهاتف، ثم شغّل الفحص.</p><button class="primary" onclick="showPage('process')">فتح صفحة رفع الكشوفات ←</button></div><div class="panel"><h3>معايير التدقيق</h3><p class="sub">مطابقة رقم الهوية، فحص الاسم الرباعي، والتحقق من بادئات الهاتف المقبولة: 059 أو 59 أو 056 أو 56.</p><span class="tag">لا يتم حذف السجلات تلقائيًا</span></div></div></section>
-<section id="page-process" class="hidden"><div class="section-title"><h2>رفع وتدقيق الكشوفات</h2><span class="tag">Excel / CSV</span></div><div class="panel"><h3>1. اختيار ملف الكشف</h3><p class="sub">تُعالج البيانات في المتصفح على هذا الجهاز. لا ترفع ملفات الأسر إلى أجهزة عامة.</p><div class="drop"><div class="symbol">⇧</div><strong>اختر كشف الأسر المراد تدقيقه</strong><p>يدعم XLSX وXLS وCSV. يُفضّل أن يحتوي الصف الأول على أسماء الأعمدة.</p><input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="max-width:100%"></div><div class="field"><label>اسم ورقة العمل</label><select id="sheetSelect" disabled><option>ارفع ملفًا أولًا</option></select></div><div class="notice">للمطابقة مع العنوان الأصلي الصحيح، ارفع الكشف الأساسي المعتمد أولًا وحدد عمود العنوان الأصلي. هذه النسخة تفحص الملف المختار؛ المطابقة بين ملفين ليست مفعّلة في هذه النسخة.</div></div><div class="panel"><h3>2. تحديد الأعمدة</h3><p class="sub">سيحاول النظام اكتشاف الأعمدة تلقائيًا، ويمكنك تعديلها يدويًا.</p><div class="columns"><div class="field"><label>اسم رب الأسرة</label><select id="nameCol" disabled></select></div><div class="field"><label>رقم الهوية</label><select id="idCol" disabled></select></div><div class="field"><label>رقم الهاتف</label><select id="phoneCol" disabled></select></div></div><div class="actions"><button id="runBtn" class="primary" disabled>تشغيل التدقيق</button><button class="secondary" id="resetBtn">مسح البيانات من الصفحة</button></div><div id="status" class="notice hidden"></div></div></section>
-<section id="page-duplicates" class="hidden"><div class="section-title"><h2>السجلات ذات الهوية المكررة</h2><button class="secondary" onclick="exportRows('duplicates')">تصدير Excel</button></div><div class="panel"><p class="sub">تُعرض كل السجلات التي يتكرر رقم هويتها. راجعها قبل اتخاذ قرار الحذف أو الدمج.</p><div class="tablewrap"><table id="dupTable"></table></div></div></section>
-<section id="page-names" class="hidden"><div class="section-title"><h2>الأسماء غير الرباعية</h2><button class="secondary" onclick="exportRows('names')">تصدير Excel</button></div><div class="panel"><p class="sub">الأسماء التي يقل عدد أجزائها بعد تقسيم المسافات عن أربعة.</p><div class="tablewrap"><table id="nameTable"></table></div></div></section>
-<section id="page-phones" class="hidden"><div class="section-title"><h2>تدقيق أرقام الهواتف</h2><button class="secondary" onclick="exportRows('phoneAudit')">تصدير تدقيق الهواتف Excel</button></div><div class="panel"><p class="sub">تظهر ملاحظة بجانب كل رقم: «مقبول» إذا بدأ بـ 059 أو 59 أو 056 أو 56، و«غير مقبول» إذا لم يبدأ بأيٍّ منها أو كان فارغًا.</p><div class="tablewrap"><table id="phoneTable"></table></div></div></section>
-<section id="page-reports" class="hidden"><div class="section-title"><h2>التقارير والتصدير</h2></div><div class="panel"><h3>تنزيل نتائج التدقيق</h3><p class="sub">صدّر كل نتيجة في ملف منفصل أو نزّل تقريرًا واحدًا يحتوي على أوراق متعددة.</p><div class="actions"><button class="primary" onclick="exportRows('validPhones')">✅ تصدير البيانات الصحيحة والهواتف المقبولة بدون تكرار الهوية</button><button class="secondary" onclick="exportRows('duplicates')">المكررات</button><button class="secondary" onclick="exportRows('names')">الأسماء غير الرباعية</button><button class="secondary" onclick="exportRows('phones')">الهواتف المخالفة</button><button class="secondary" onclick="exportRows('empties')">الخلايا الفارغة</button><button class="secondary" onclick="exportRows('femaleHeads')">ربّات الأسر (أسماء أنثوية)</button><button class="secondary" onclick="exportAll()">تصدير تقرير شامل</button></div><div class="notice">تصدير البيانات الصحيحة يستبعد الهوية الفارغة، وأي هوية مكررة، وأي سجل هاتفه غير مقبول. تُصدّر فقط السجلات ذات الهوية الفريدة ورقم الهاتف المقبول.</div></div></section>
+<div id="appShell" class="shell hidden"><aside class="side"><div class="brand"><div class="logo"><i data-lucide="git-compare" aria-hidden="true"></i></div><div><h1>إدارة إيواءات دير البلح</h1><small>منصة تدقيق ومطابقة الكشوفات</small></div></div><nav class="nav" aria-label="أقسام المنصة"><button class="active" data-page="dashboard" type="button"><i data-lucide="layout-dashboard" aria-hidden="true"></i>لوحة التحكم</button><button data-page="process" type="button"><i data-lucide="files" aria-hidden="true"></i>رفع وتدقيق الكشوفات</button><button data-page="matching" type="button"><i data-lucide="git-compare" aria-hidden="true"></i>مطابقة كشوف الأسر</button><button data-page="duplicates" type="button"><i data-lucide="copy-check" aria-hidden="true"></i>السجلات المكررة</button><button data-page="names" type="button"><i data-lucide="users" aria-hidden="true"></i>الأسماء غير الرباعية</button><button data-page="phones" type="button"><i data-lucide="smartphone" aria-hidden="true"></i>تدقيق الهواتف</button><button data-page="reports" type="button"><i data-lucide="file-spreadsheet" aria-hidden="true"></i>التقارير والتصدير</button><button data-page="settings" type="button"><i data-lucide="settings-2" aria-hidden="true"></i>الإعدادات</button></nav><div class="side-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>تتم معالجة ملفات التدقيق والمطابقة داخل المتصفح، دون رفع بيانات الأسر إلى خادم.</span></div></aside>
+<main class="main"><header class="top"><div><strong id="topTitle">لوحة التحكم</strong><br><small>منصة إدارة بيانات الأسر النازحة</small></div><div class="top-actions"><span class="pill"><i data-lucide="shield-check" aria-hidden="true"></i> معالجة محلية</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الليلي" aria-pressed="false"><span class="theme-icon sun-icon"><i data-lucide="sun" aria-hidden="true"></i></span><span class="theme-icon moon-icon"><i data-lucide="moon" aria-hidden="true"></i></span><span id="themeLabel">الوضع النهاري</span></button></div></header><div class="content">
+<section id="page-dashboard">
+  <div class="welcome"><div><h2>مرحبًا بك في منصة إدارة الإيواءات</h2><p>دقّق بيانات الأسر، طابق أرقام الهويات بين كشفين، وجهّز نتائج واضحة للمراجعة والتصدير.</p></div><div class="welcome-art" role="img" aria-label="رسم توضيحي لخيام الإيواء"><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="205" cy="30" r="17" fill="#f4c86b"/><path d="M0 120 Q60 105 115 120 T260 115 V150 H0Z" fill="#c7dff3"/><path d="M12 119 L61 49 L111 119Z" fill="#8eb9df" stroke="#416f9c" stroke-width="2"/><path d="M61 49 L61 119 L12 119Z" fill="#d9ebfa"/><path d="M61 49 L111 119 L61 119Z" fill="#6f9fc9"/><path d="M88 121 L137 62 L186 121Z" fill="#f7fbff" stroke="#416f9c" stroke-width="2"/><path d="M137 62 L137 121 L88 121Z" fill="#c1dcef"/><path d="M137 62 L186 121 L137 121Z" fill="#7daed6"/><path d="M155 124 L195 75 L235 124Z" fill="#e7f3fc" stroke="#416f9c" stroke-width="2"/><path d="M195 75 L195 124 L155 124Z" fill="#b8d5ed"/><path d="M195 75 L235 124 L195 124Z" fill="#77a5cf"/><path d="M61 49 L61 119 M137 62 L137 121 M195 75 L195 124" stroke="#315e87" stroke-width="2"/><path d="M0 134 Q45 126 83 136 T170 134 T260 131" fill="none" stroke="#9bbfdf" stroke-width="2"/></svg></div></div>
+  <div class="stats"><div class="stat"><span class="label">إجمالي السجلات المستوردة</span><strong id="totalCount">0</strong><small>من الملفات التي رفعتها</small></div><div class="stat"><span class="label">سجلات الهوية المكررة</span><strong id="dupCount">0</strong><small>تحتاج إلى مراجعة</small></div><div class="stat"><span class="label">أسماء غير رباعية</span><strong id="nameCount">0</strong><small>أقل من أربعة أجزاء</small></div><div class="stat"><span class="label">أرقام هواتف مخالفة</span><strong id="phoneCount">0</strong><small>حسب البادئات المحددة</small></div></div>
+  <div class="grid2"><div class="panel"><h3>تدقيق كشف الأسر</h3><p class="sub">ارفع ملف Excel أو CSV، وحدد أعمدة الاسم والهوية والهاتف، ثم شغّل الفحص.</p><button class="primary" type="button" onclick="showPage('process')"><i data-lucide="files" aria-hidden="true"></i> فتح صفحة التدقيق</button></div><div class="panel"><h3>مطابقة كشفين</h3><p class="sub">ارفع الكشف المرجعي والكشف الثاني، وطابق الهويات ثم صدّر الأسر المسجلة وغير المسجلة.</p><button class="secondary" type="button" onclick="showPage('matching')"><i data-lucide="git-compare" aria-hidden="true"></i> فتح صفحة المطابقة</button><div class="dashboard-tag"><span class="tag">لا يتم حذف السجلات تلقائيًا</span></div></div></div>
+</section>
+<section id="page-process" class="hidden"><div class="section-title"><h2>رفع وتدقيق الكشوفات</h2><span class="tag">Excel / CSV</span></div><div class="panel"><h3>1. اختيار ملف الكشف</h3><p class="sub">تُعالج البيانات في المتصفح على هذا الجهاز. لا ترفع ملفات الأسر إلى أجهزة عامة.</p><div class="drop"><div class="symbol"><i data-lucide="files" aria-hidden="true"></i></div><strong>اختر كشف الأسر المراد تدقيقه</strong><p>يدعم XLSX وXLS وCSV. يُفضّل أن يحتوي الصف الأول على أسماء الأعمدة.</p><input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="max-width:100%"></div><div class="field"><label for="sheetSelect">اسم ورقة العمل</label><select id="sheetSelect" disabled><option>ارفع ملفًا أولًا</option></select></div><div class="notice">هذه الصفحة تدقق كشفًا واحدًا لاكتشاف الأخطاء والتكرار. لمقارنة أرقام الهويات بين ملفين، انتقل إلى صفحة «مطابقة كشوف الأسر» من القائمة.</div></div><div class="panel"><h3>2. تحديد الأعمدة</h3><p class="sub">سيحاول النظام اكتشاف الأعمدة تلقائيًا، ويمكنك تعديلها يدويًا.</p><div class="columns"><div class="field"><label for="nameCol">اسم رب الأسرة</label><select id="nameCol" disabled></select></div><div class="field"><label for="idCol">رقم الهوية</label><select id="idCol" disabled></select></div><div class="field"><label for="phoneCol">رقم الهاتف</label><select id="phoneCol" disabled></select></div></div><div class="actions"><button id="runBtn" class="primary" type="button" disabled><i data-lucide="scan-line" aria-hidden="true"></i> تشغيل التدقيق</button><button class="secondary" id="resetBtn" type="button"><i data-lucide="refresh-ccw" aria-hidden="true"></i> مسح البيانات من الصفحة</button></div><div id="status" class="notice hidden" role="status" aria-live="polite"></div></div></section>
+<section id="page-duplicates" class="hidden"><div class="section-title"><h2>السجلات ذات الهوية المكررة</h2><button class="secondary" onclick="exportRows('duplicates')"><i data-lucide="download" aria-hidden="true"></i> تصدير Excel</button></div><div class="panel"><p class="sub">تُعرض كل السجلات التي يتكرر رقم هويتها. راجعها قبل اتخاذ قرار الحذف أو الدمج.</p><div class="tablewrap"><table id="dupTable"></table></div></div></section>
+<section id="page-names" class="hidden"><div class="section-title"><h2>الأسماء غير الرباعية</h2><button class="secondary" onclick="exportRows('names')"><i data-lucide="download" aria-hidden="true"></i> تصدير Excel</button></div><div class="panel"><p class="sub">الأسماء التي يقل عدد أجزائها بعد تقسيم المسافات عن أربعة.</p><div class="tablewrap"><table id="nameTable"></table></div></div></section>
+<section id="page-phones" class="hidden"><div class="section-title"><h2>تدقيق أرقام الهواتف</h2><button class="secondary" onclick="exportRows('phoneAudit')"><i data-lucide="download" aria-hidden="true"></i> تصدير تدقيق الهواتف Excel</button></div><div class="panel"><p class="sub">تظهر ملاحظة بجانب كل رقم: «مقبول» إذا بدأ بـ 059 أو 59 أو 056 أو 56، و«غير مقبول» إذا لم يبدأ بأيٍّ منها أو كان فارغًا.</p><div class="tablewrap"><table id="phoneTable"></table></div></div></section>
+<section id="page-reports" class="hidden"><div class="section-title"><h2>التقارير والتصدير</h2></div><div class="panel"><h3>تنزيل نتائج التدقيق</h3><p class="sub">صدّر كل نتيجة في ملف منفصل أو نزّل تقريرًا واحدًا يحتوي على أوراق متعددة.</p><div class="actions"><button class="primary" onclick="exportRows('validPhones')"><i data-lucide="check-circle-2" aria-hidden="true"></i> تصدير البيانات الصحيحة والهواتف المقبولة بدون تكرار الهوية</button><button class="secondary" onclick="exportRows('duplicates')"><i data-lucide="download" aria-hidden="true"></i> المكررات</button><button class="secondary" onclick="exportRows('names')"><i data-lucide="download" aria-hidden="true"></i> الأسماء غير الرباعية</button><button class="secondary" onclick="exportRows('phones')"><i data-lucide="download" aria-hidden="true"></i> الهواتف المخالفة</button><button class="secondary" onclick="exportRows('empties')"><i data-lucide="download" aria-hidden="true"></i> الخلايا الفارغة</button><button class="secondary" onclick="exportRows('femaleHeads')"><i data-lucide="download" aria-hidden="true"></i> ربّات الأسر (أسماء أنثوية)</button><button class="secondary" onclick="exportAll()"><i data-lucide="file-spreadsheet" aria-hidden="true"></i> تصدير تقرير شامل</button></div><div class="notice">تصدير البيانات الصحيحة يستبعد الهوية الفارغة، وأي هوية مكررة، وأي سجل هاتفه غير مقبول. تُصدّر فقط السجلات ذات الهوية الفريدة ورقم الهاتف المقبول.</div></div></section>
 <section id="page-settings" class="hidden"><div class="section-title"><h2>الإعدادات ومعلومات النسخة</h2></div><div class="panel"><h3>إعدادات التدقيق</h3><p class="sub">بادئات الهواتف المقبولة: 059 و59 و056 و56. معيار التكرار: رقم الهوية. معيار الاسم غير الرباعي: أقل من أربعة أجزاء اسمية.</p><h3>الخصوصية</h3><p class="sub">هذه النسخة تعمل محليًا داخل المتصفح ولا تحتوي على حسابات مستخدمين أو قاعدة بيانات مركزية أو صلاحيات متعددة. لا تشارك الجهاز أو ملفات النتائج مع أشخاص غير مخولين.</p><h3>الخطوة اللازمة للنشر عبر الإنترنت</h3><p class="sub">يلزم إعداد استضافة وقاعدة بيانات آمنة وتسجيل دخول وصلاحيات واختبار أمني قبل استخدامها كمنصة مشتركة بين مسؤولي الإيواءات.</p></div></section>
-<div class="foot">منصة إدارة إيواءات دير البلح • نسخة تشغيل أولية • راجع النتائج قبل اعتمادها</div></div></main></div>
+<section id="page-matching" class="hidden" aria-labelledby="matchingHeading"><div class="matcher">
+  <div class="match-hero"><div><span class="match-eyebrow">مساحة عمل موحّدة للمطابقة</span><h2 id="matchingHeading">نظام مطابقة كشوف الأسر</h2><p>قارن أرقام الهويات بين كشفين، استخرج الأسر المسجلة ببيانات الكشف الأساسي، واحتفظ ببيانات الكشف الثاني للأسر غير المسجلة.</p></div><div class="match-hero-steps"><strong>مسار العمل</strong><span>01 / ارفع الكشفين</span><span>02 / حدّد ورقة العمل والهوية</span><span>03 / طابق وراجع وصدّر</span></div></div>
+  <div class="match-privacy"><i data-lucide="lock-keyhole" aria-hidden="true"></i><p><strong>خصوصية بيانات الأسر:</strong> تتم معالجة ملفَي المطابقة داخل المتصفح ولا يُرسلان إلى خادم. بيانات التدقيق والمطابقة منفصلة؛ يلزم اتصال بالإنترنت لتحميل مكتبة Excel عند فتح الصفحة أول مرة.</p></div>
+  <div class="match-section-heading"><span class="match-kicker">01 / إعداد مصادر البيانات</span><h2>ارفع الكشوف وحدّد الأعمدة</h2><p>ابدأ بالكشف المرجعي، ثم أضف الكشف المطلوب فحصه.</p></div>
+  <div class="match-grid">
+    <div class="match-card match-file-card match-base-card" id="baseCard"><div class="match-file-head"><div class="match-file-title"><span class="match-file-icon"><i data-lucide="database" aria-hidden="true"></i></span><div><small>الملف 01 / مصدر البيانات</small><h3>الكشف الأساسي (المرجعي)</h3></div></div><span class="match-file-tag">المرجع</span></div>
+      <label class="match-upload" for="baseFile"><i data-lucide="files" aria-hidden="true"></i><strong>اختر ملف الكشف الأساسي</strong><span>اضغط لتصفح الملف من جهازك</span><small>XLSX · XLS · CSV</small><input id="baseFile" class="match-file-input" type="file" accept=".xlsx,.xls,.csv"></label>
+      <div class="match-file-feedback"><span class="match-file-dot" aria-hidden="true"></span><div><small>حالة الملف</small><div class="match-filename" id="baseName" role="status" aria-live="polite">لم يتم اختيار ملف بعد</div></div></div>
+      <div class="match-fields"><div class="match-field"><label for="baseSheet">ورقة العمل</label><div class="match-select"><select id="baseSheet" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div><div class="match-field"><label for="baseId">عمود رقم الهوية</label><div class="match-select"><select id="baseId" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div></div>
+      <p class="match-help match-file-help">الصيغ المقبولة: Excel ‏(.xlsx أو .xls) وCSV ‏(.csv). عند العثور على الهوية، يُصدَّر السجل من هذا الكشف بجميع أعمدته.</p>
+    </div>
+    <div class="match-card match-file-card match-check-card" id="checkCard"><div class="match-file-head"><div class="match-file-title"><span class="match-file-icon"><i data-lucide="file-spreadsheet" aria-hidden="true"></i></span><div><small>الملف 02 / الكشف المطلوب فحصه</small><h3>الكشف الثاني</h3></div></div><span class="match-file-tag">للفحص</span></div>
+      <label class="match-upload" for="checkFile"><i data-lucide="file-spreadsheet" aria-hidden="true"></i><strong>اختر ملف الكشف الثاني</strong><span>اضغط لتصفح الملف من جهازك</span><small>XLSX · XLS · CSV</small><input id="checkFile" class="match-file-input" type="file" accept=".xlsx,.xls,.csv"></label>
+      <div class="match-file-feedback"><span class="match-file-dot" aria-hidden="true"></span><div><small>حالة الملف</small><div class="match-filename" id="checkName" role="status" aria-live="polite">لم يتم اختيار ملف بعد</div></div></div>
+      <div class="match-fields"><div class="match-field"><label for="checkSheet">ورقة العمل</label><div class="match-select"><select id="checkSheet" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div><div class="match-field"><label for="checkId">عمود رقم الهوية</label><div class="match-select"><select id="checkId" disabled><option>ارفع الملف أولًا</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div></div>
+      <p class="match-help match-file-help">الأسر غير الموجودة في الكشف الأساسي ستُصدَّر من الكشف الثاني نفسه، مع الحفاظ على أعمدته وبياناته الأصلية.</p>
+    </div>
+  </div>
+  <div class="match-card match-search-card"><div class="match-search-head"><span class="match-search-icon"><i data-lucide="search" aria-hidden="true"></i></span><div><span class="match-kicker">02 / بحث مستقل</span><h2>استخراج أسر بأرقام هويات محددة</h2><p>ابحث عن عدة أرقام داخل الكشف الأساسي، دون الحاجة إلى رفع الكشف الثاني.</p></div></div>
+    <div class="match-search-layout"><div><label class="match-field-label" for="singleId">أرقام الهويات المطلوبة</label><textarea id="singleId" rows="4" placeholder="أدخل أرقام الهويات، كل رقم في سطر مستقل أو افصل بينها بفاصلة&#10;801234567&#10;802345678"></textarea><p class="match-help">سيبحث النظام عن الأرقام في الكشف الأساسي ويصدّر السجلات الموجودة ببياناتها الكاملة.</p>
+      <div class="match-actions"><button id="findSingleBtn" class="match-btn match-search-btn" type="button"><i data-lucide="search" aria-hidden="true"></i> البحث في الكشف الأساسي</button><button id="exportSingleBtn" class="match-btn match-export-btn" type="button" disabled><i data-lucide="download" aria-hidden="true"></i> تصدير بيانات الأسر Excel</button></div>
+      <div id="searchSummary" class="match-search-summary" hidden aria-live="polite"><span class="match-summary-chip match-summary-found"><i data-lucide="check-circle-2" aria-hidden="true"></i> هويات عُثر عليها <strong id="foundCount">0</strong></span><span class="match-summary-chip match-summary-missing"><i data-lucide="alert-circle" aria-hidden="true"></i> هويات لم يُعثر عليها <strong id="missingCount">0</strong></span></div><div id="singleStatus" class="match-search-status" role="status" aria-live="polite"></div>
+    </div><aside class="match-search-guide"><i data-lucide="scan-search" aria-hidden="true"></i><h3>بحث مرن وسريع</h3><p>أدخل رقماً في كل سطر أو افصل الأرقام بفواصل، ثم نزّل السجلات التي عُثر عليها من الكشف الأساسي.</p></aside></div>
+  </div>
+  <div class="match-compare-panel" id="comparePanel"><div class="match-compare-intro"><span class="match-compare-icon"><i data-lucide="git-compare" aria-hidden="true"></i></span><div><span class="match-kicker">03 / تنفيذ المطابقة</span><h2>جاهز لبدء المطابقة؟</h2><p>بعد تجهيز الملفين، ابدأ المقارنة واستعرض النتائج.</p></div></div><div class="match-actions"><button id="compareBtn" class="match-btn match-compare-btn" type="button" disabled><i data-lucide="git-compare" aria-hidden="true"></i> بدء المطابقة</button><button id="matchResetBtn" class="match-btn match-reset-btn" type="button"><i data-lucide="refresh-ccw" aria-hidden="true"></i> مسح بيانات المطابقة</button></div></div>
+  <div id="matchStatus" class="match-status" role="status" aria-live="polite"></div>
+  <div id="output" hidden><div class="match-section-heading"><span class="match-kicker">04 / ملخص المعالجة</span><h2>نظرة عامة على نتائج المطابقة</h2><p>إحصائيات مباشرة من الكشفين اللذين اخترتهما.</p></div>
+    <div class="match-stats"><div class="match-stat match-stat-total"><div class="match-stat-head"><span class="label">سجلات الكشف الثاني المفحوصة</span><i data-lucide="users" aria-hidden="true"></i></div><div class="num" id="totalNum">0</div></div><div class="match-stat match-stat-found"><div class="match-stat-head"><span class="label">الأسر المطابقة من الكشف الأساسي</span><i data-lucide="check-circle-2" aria-hidden="true"></i></div><div class="num" id="matchedNum">0</div></div><div class="match-stat match-stat-missing"><div class="match-stat-head"><span class="label">الأسر غير المسجلة من الكشف الثاني</span><i data-lucide="alert-circle" aria-hidden="true"></i></div><div class="num" id="unmatchedNum">0</div></div></div>
+    <div class="match-section-heading"><span class="match-kicker">05 / ملفات النتائج</span><h2>تنزيل البيانات النهائية</h2><p>كل ملف يحتفظ ببيانات الكشف الأصلي الذي أُخذ منه.</p></div>
+    <div class="match-results"><div class="match-result match-result-found"><div class="match-result-head"><i data-lucide="check-circle-2" aria-hidden="true"></i><h3>الأسر المسجلة / المطابقة</h3></div><p>بيانات كاملة مأخوذة من الكشف الأساسي، بجميع أعمدته الأصلية.</p><button id="exportMatched" class="match-btn" type="button"><i data-lucide="download" aria-hidden="true"></i> تصدير الأسر المسجلة Excel</button></div><div class="match-result match-result-missing"><div class="match-result-head"><i data-lucide="alert-circle" aria-hidden="true"></i><h3>الأسر غير المسجلة</h3></div><p>بيانات محفوظة كما وردت في الكشف الثاني، مع أعمدته وترتيبها الأصلي.</p><button id="exportUnmatched" class="match-btn" type="button"><i data-lucide="download" aria-hidden="true"></i> تصدير الأسر غير المسجلة Excel</button></div></div>
+    <div class="match-card match-preview-card"><div class="match-preview-head"><i data-lucide="eye" aria-hidden="true"></i><h2>معاينة الأسر غير المسجلة</h2></div><p class="match-help">تعرض المعاينة أول 10 سجلات فقط من الكشف الثاني. التصدير يشمل جميع السجلات الناتجة.</p><div id="preview" class="match-preview" tabindex="0" aria-label="جدول معاينة الأسر غير المسجلة"></div></div>
+  </div>
+  <div class="match-foot"><i data-lucide="info" aria-hidden="true"></i><p>تتم مقارنة رقم الهوية بعد إزالة المسافات والشرطات والرموز غير الرقمية. تُحافظ ملفات Excel المصدّرة على قيم الأعمدة المقروءة من الملف. إذا كانت أرقام الهوية مخزنة بصيغة علمية أو فقدت أصفارًا بادئة في الملف الأصلي، يُفضّل أن يكون عمود الهوية منسقًا كنص.</p></div>
+</div></section>
+<div class="foot">منصة إدارة إيواءات دير البلح • معالجة محلية للكشوف • راجع النتائج قبل اعتمادها</div></div></main></div>
 <script>
-const titles={dashboard:'لوحة التحكم',process:'رفع وتدقيق الكشوفات',duplicates:'السجلات المكررة',names:'الأسماء غير الرباعية',phones:'تدقيق الهواتف',reports:'التقارير والتصدير',settings:'الإعدادات'};let workbook=null,rows=[],headers=[],results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};
-function showPage(p){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=titles[p]||''}
+const titles={dashboard:'لوحة التحكم',process:'رفع وتدقيق الكشوفات',matching:'مطابقة كشوف الأسر',duplicates:'السجلات المكررة',names:'الأسماء غير الرباعية',phones:'تدقيق الهواتف',reports:'التقارير والتصدير',settings:'الإعدادات'};let workbook=null,rows=[],headers=[],results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};
+function showPage(p){document.querySelectorAll('.content > section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=titles[p]||''}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function norm(s){return String(s??'').trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[ _-]/g,'')}
 function guess(keys,terms){return keys.find(k=>terms.some(t=>norm(k).includes(norm(t))))||''}
@@ -92,9 +476,65 @@ function runAudit(){if(!rows.length){alert('ارفع ملفًا يحتوي عل�
 function renderTable(id,data,displayHeaders=headers){const t=document.getElementById(id);if(!displayHeaders.length){t.innerHTML='';return}t.innerHTML='<thead><tr>'+displayHeaders.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(data.length?data.slice(0,500).map(r=>'<tr>'+displayHeaders.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${displayHeaders.length}">لا توجد سجلات للعرض</td></tr>` )+'</tbody>';if(data.length>500){t.insertAdjacentHTML('beforeend',`<caption>يُعرض أول 500 سجل فقط في الشاشة؛ ملف Excel يحتوي على جميع النتائج.</caption>`)}}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function exportRows(type){if(!window.XLSX){alert('مكتبة Excel غير متاحة. تحقق من الإنترنت.');return}if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const data=type==='clean'?results.clean:results[type];if(!data){alert('شغّل التدقيق أولًا.');return}const outHeaders=(type==='phoneAudit'||type==='phones'||type==='validPhones')?headers.concat('ملاحظة رقم الهاتف'):headers;const ws=XLSX.utils.json_to_sheet(data,{header:outHeaders});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'النتائج');const names={clean:'الكشف_بعد_إزالة_التكرار',duplicates:'السجلات_المكررة',names:'الأسماء_غير_الرباعية',phones:'الهواتف_غير_المقبولة',phoneAudit:'تدقيق_أرقام_الهواتف',validPhones:'البيانات_الصحيحة_والهواتف_المقبولة_بدون_تكرار_الهوية',empties:'الخلايا_الفارغة',femaleHeads:'ربات_الأسر_الأسماء_الأنثوية'};XLSX.writeFile(wb,(names[type]||'التقرير')+'.xlsx')}
-function exportAll(){if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const wb=XLSX.utils.book_new();[['الكشف النهائي',results.clean,headers],['بيانات صحيحة وهاتف مقبول بلا تكرار',results.validPhones,headers.concat('ملاحظة رقم الهاتف')],['المكررات',results.duplicates,headers],['أسماء غير رباعية',results.names,headers],['هواتف غير مقبولة',results.phones,headers.concat('ملاحظة رقم الهاتف')],['تدقيق كل الهواتف',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف')],['الخلايا الفارغة',results.empties,headers],['ربّات الأسر (أسماء أنثوية)',results.femaleHeads,headers]].forEach(([n,d,h])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d,{header:h}),n));XLSX.writeFile(wb,'تقرير_تدقيق_إيواءات_دير_البلح.xlsx')}
+function exportAll(){if(!headers.length){alert('ارفع ملفًا وشغّل التدقيق أولًا.');return}const wb=XLSX.utils.book_new();[['الكشف النهائي',results.clean,headers],['بيانات صحيحة بهاتف مقبول',results.validPhones,headers.concat('ملاحظة رقم الهاتف')],['المكررات',results.duplicates,headers],['أسماء غير رباعية',results.names,headers],['هواتف غير مقبولة',results.phones,headers.concat('ملاحظة رقم الهاتف')],['تدقيق كل الهواتف',results.phoneAudit,headers.concat('ملاحظة رقم الهاتف')],['الخلايا الفارغة',results.empties,headers],['ربّات الأسر (أسماء أنثوية)',results.femaleHeads,headers]].forEach(([n,d,h])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d,{header:h}),n));XLSX.writeFile(wb,'تقرير_تدقيق_إيواءات_دير_البلح.xlsx')}
 document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('هل تريد مسح بيانات الملف من الصفحة؟'))return;workbook=null;rows=[];headers=[];results={duplicates:[],names:[],phones:[],phoneAudit:[],clean:[],validPhones:[],empties:[],femaleHeads:[]};document.getElementById('fileInput').value='';document.getElementById('sheetSelect').innerHTML='<option>ارفع ملفًا أولًا</option>';document.getElementById('sheetSelect').disabled=true;['nameCol','idCol','phoneCol'].forEach(id=>{document.getElementById(id).innerHTML='';document.getElementById(id).disabled=true});document.getElementById('runBtn').disabled=true;['totalCount','dupCount','nameCount','phoneCount'].forEach(id=>document.getElementById(id).textContent='0');['dupTable','nameTable','phoneTable'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('status').classList.add('hidden');showPage('dashboard')});
 </script>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);let baseBook=null,checkBook=null,baseRows=[],checkRows=[],matchedRows=[],unmatchedRows=[],baseHeaders=[],checkHeaders=[],singleRows=[];
+  function setStatus(msg,type='ok'){const s=$('matchStatus');s.textContent=msg;s.className='match-status '+type;const icon=document.createElement('i');icon.setAttribute('data-lucide',type==='err'?'alert-circle':'check-circle-2');icon.setAttribute('aria-hidden','true');s.prepend(icon);if(window.lucide)window.lucide.createIcons()}
+  function norm(v){if(v===null||v===undefined)return '';let s=String(v).trim();if(!s)return '';return s.replace(/[\s\-‐‑‒–—_./\\()]/g,'').replace(/[^0-9]/g,'')}
+  function readFile(file,which){if(!file)return; if(typeof XLSX==='undefined'){setStatus('تعذّر تحميل مكتبة Excel. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.','err');return}const reader=new FileReader();reader.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:false});if(which==='base'){baseBook=wb;$('baseName').textContent=file.name;fillSheets(wb,'baseSheet','baseId');$('baseCard').classList.add('has-file')}else{checkBook=wb;$('checkName').textContent=file.name;fillSheets(wb,'checkSheet','checkId');$('checkCard').classList.add('has-file')}checkReady()}catch(err){setStatus('تعذرت قراءة الملف. تأكد أن الملف بصيغة Excel أو CSV صالح.','err')}};reader.readAsArrayBuffer(file)}
+  function fillSheets(wb,sheetId,idId){const s=$(sheetId);s.innerHTML='';wb.SheetNames.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.disabled=false;loadSheet(sheetId,idId)}
+  function loadSheet(sheetId,idId){const wb=sheetId==='baseSheet'?baseBook:checkBook;if(!wb)return;const name=$(sheetId).value;const ws=wb.Sheets[name];const arr=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const headers=(arr[0]||[]).map((v,i)=>String(v||('عمود '+(i+1))).trim());const sel=$(idId);sel.innerHTML='';headers.forEach((h,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(h||('عمود '+(i+1)))+' — العمود '+(i+1);sel.appendChild(o)});sel.disabled=!headers.length;sel.dataset.headers=JSON.stringify(headers);if(headers.length){const likely=headers.findIndex(h=>/هوية|رقم.*(هوية|وطني)|identity|national.?id|id number/i.test(h));sel.value=String(likely>=0?likely:0)}}
+  function rowsFrom(wb,sheetId){const ws=wb.Sheets[$(sheetId).value];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});const headers=(aoa.shift()||[]).map((v,i)=>String(v||('عمود '+(i+1))).trim());const rows=aoa.filter(r=>r.some(v=>String(v??'').trim()!==''));return {headers,rows}}
+  function checkReady(){const ready=!!(baseBook&&checkBook&&$('baseId').options.length&&$('checkId').options.length);$('compareBtn').disabled=!ready;$('comparePanel').classList.toggle('is-ready',ready)}
+  $('baseFile').addEventListener('change',e=>readFile(e.target.files[0],'base'));$('checkFile').addEventListener('change',e=>readFile(e.target.files[0],'check'));$('baseSheet').addEventListener('change',()=>{loadSheet('baseSheet','baseId');checkReady()});$('checkSheet').addEventListener('change',()=>{loadSheet('checkSheet','checkId');checkReady()});
+  $('findSingleBtn').addEventListener('click',()=>{
+    const raw=$('singleId').value;
+    const ids=[...new Set(raw.split(/[\n\r,;،]+/).map(v=>norm(v)).filter(Boolean))];
+    singleRows=[];
+    $('exportSingleBtn').disabled=true;
+    $('searchSummary').hidden=true;
+    if(!baseBook){$('singleStatus').textContent='يرجى رفع الكشف الأساسي أولًا.';return;}
+    if(!ids.length){$('singleStatus').textContent='أدخل رقم هوية واحدًا على الأقل. افصل بين الأرقام بأسطر أو فواصل.';return;}
+    try{
+      const b=rowsFrom(baseBook,'baseSheet');
+      baseHeaders=b.headers;
+      const bi=Number($('baseId').value);
+      const wanted=new Set(ids);
+      singleRows=b.rows.filter(r=>wanted.has(norm(r[bi])));
+      const found=new Set(singleRows.map(r=>norm(r[bi])).filter(Boolean));
+      const missing=ids.filter(id=>!found.has(id));
+      $('foundCount').textContent=found.size.toLocaleString('en-US');
+      $('missingCount').textContent=missing.length.toLocaleString('en-US');
+      $('searchSummary').hidden=false;
+      if(singleRows.length){
+        $('singleStatus').textContent='عدد أرقام الهوية المدخلة: '+ids.length+'؛ السجلات التي عُثر عليها: '+singleRows.length+'؛ أرقام لم يُعثر عليها: '+missing.length+(missing.length?' — '+missing.join('، '):'')+'. سيتم تصدير البيانات الكاملة من الكشف الأساسي.';
+        $('exportSingleBtn').disabled=false;
+      }else{
+        $('singleStatus').textContent='لم يتم العثور على أي من أرقام الهوية المدخلة في الكشف الأساسي.';
+      }
+    }catch(err){$('singleStatus').textContent='تعذر البحث. تأكد من رفع الكشف الأساسي واختيار ورقة العمل وعمود الهوية.';}
+  });
+  $('exportSingleBtn').addEventListener('click',()=>{
+    if(!singleRows.length)return;
+    exportXlsx([...baseHeaders,'نتيجة المطابقة'],singleRows.map(r=>[...r,'تم العثور عليه — بيانات من الكشف الأساسي']),'بيانات_الهويات_المحددة_من_الكشف_الأساسي.xlsx');
+  });
+  $('compareBtn').addEventListener('click',()=>{try{if(typeof XLSX==='undefined')throw Error('مكتبة Excel غير متاحة. تحقق من الإنترنت.');const b=rowsFrom(baseBook,'baseSheet'),c=rowsFrom(checkBook,'checkSheet');baseHeaders=b.headers;checkHeaders=c.headers;baseRows=b.rows;checkRows=c.rows;const bi=Number($('baseId').value),ci=Number($('checkId').value);const ids=new Set(baseRows.map(r=>norm(r[bi])).filter(Boolean));matchedRows=baseRows.filter(r=>{const id=norm(r[bi]);return id&&checkRows.some(cr=>norm(cr[ci])===id)});unmatchedRows=checkRows.filter(r=>{const id=norm(r[ci]);return !id||!ids.has(id)});$('totalNum').textContent=checkRows.length.toLocaleString('en-US');$('matchedNum').textContent=matchedRows.length.toLocaleString('en-US');$('unmatchedNum').textContent=unmatchedRows.length.toLocaleString('en-US');$('output').hidden=false;setStatus('اكتملت المطابقة. ملف المسجلين مأخوذ من الكشف الأساسي، وملف غير المسجلين مأخوذ من الكشف الثاني.');renderPreview();}catch(e){setStatus(e.message||'حدث خطأ أثناء المطابقة.','err')}});
+  function renderPreview(){const headers=checkHeaders;const rows=unmatchedRows.slice(0,10);let html='<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>';if(!rows.length)html+='<tr><td colspan="'+Math.max(headers.length,1)+'">لا توجد أسر غير مسجلة.</td></tr>';rows.forEach(r=>{html+='<tr>'+headers.map((_,i)=>'<td>'+esc(r[i]??'')+'</td>').join('')+'</tr>'});html+='</tbody></table>'; $('preview').innerHTML=html}
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function exportXlsx(headers,rows,name){if(typeof XLSX==='undefined'){setStatus('مكتبة Excel غير متاحة. تحقق من الإنترنت.','err');return}const aoa=[headers,...rows];const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=headers.map((h,i)=>({wch:Math.min(35,Math.max(12,String(h).length+3))}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'نتائج المطابقة');XLSX.writeFile(wb,name,{compression:true})}
+  $('exportMatched').addEventListener('click',()=>exportXlsx([...baseHeaders,'نتيجة المطابقة'],matchedRows.map(r=>[...r,'مطابق — بيانات من الكشف الأساسي']),'الأسر_المسجلة_حسب_الكشف_الأساسي.xlsx'));
+  $('exportUnmatched').addEventListener('click',()=>exportXlsx([...checkHeaders,'نتيجة المطابقة'],unmatchedRows.map(r=>[...r,'غير مسجل — بيانات من الكشف الثاني']),'الأسر_غير_المسجلة_حسب_الكشف_الثاني.xlsx'));
+  $('matchResetBtn').addEventListener('click',()=>{baseBook=checkBook=null;baseRows=checkRows=matchedRows=unmatchedRows=singleRows=[];baseHeaders=checkHeaders=[];$('singleId').value='';$('singleStatus').textContent='';$('searchSummary').hidden=true;$('exportSingleBtn').disabled=true;$('baseFile').value='';$('checkFile').value='';$('baseName').textContent='لم يتم اختيار ملف بعد';$('checkName').textContent='لم يتم اختيار ملف بعد';$('baseCard').classList.remove('has-file');$('checkCard').classList.remove('has-file');$('comparePanel').classList.remove('is-ready');['baseSheet','checkSheet','baseId','checkId'].forEach(id=>{ $(id).innerHTML='<option>ارفع الملف أولًا</option>';$(id).disabled=true});$('compareBtn').disabled=true;$('output').hidden=true;$('matchStatus').className='match-status';$('matchStatus').textContent=''});
+})();
+const themeToggle=document.getElementById('themeToggle');
+function syncThemeToggle(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');document.getElementById('themeLabel').textContent=dark?'الوضع الليلي':'الوضع النهاري';document.querySelector('meta[name="theme-color"]').content=dark?'#0B1120':'#2563EB'}
+themeToggle.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('family-match-theme',document.documentElement.dataset.theme)}catch(e){}syncThemeToggle()});
+syncThemeToggle();
+window.addEventListener('DOMContentLoaded',()=>{if(window.lucide)window.lucide.createIcons()});
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61895d2799fafa7',t:'MTc5NTg2MDY1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61895d2799fafa7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://fcwlwzklzwtzqabpewwc.supabase.co';
@@ -181,4 +621,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-</body></html>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a622a6c0bad1afa7',t:'MTc5NTk2NjIwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a622a6c0bad1afa7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
