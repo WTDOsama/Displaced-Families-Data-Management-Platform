@@ -5,6 +5,8 @@
 <title>منصة إدارة إيواءات دير البلح</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
+:root{--bg-main:#f8fbff;--primary:#6ba6df;--primary-light:#e8f2fc;--primary-dark:#5a95ce;--text-main:#172b40;--text-muted:#6b7c93;--border:#d5e0ec;--success:#176b4e;--success-light:#e6f4ee;--danger:#a62632;--danger-light:#fdecee;--warning:#c08a2b;--warning-light:#fdf5e2;--white:#ffffff;--shadow-sm:0 1px 3px rgba(23,43,64,0.06);--shadow-md:0 4px 12px rgba(23,43,64,0.08);--shadow-lg:0 10px 30px rgba(23,43,64,0.1);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;}
+
 :root{--navy:#e8f2fc;--blue:#6ba6df;--bg:#f8fbff;--ink:#172b40;--muted:#465b70;--line:#d5e0ec;--white:#fff;--green:#176b4e;--amber:#855000;--red:#a62632}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#edf5fd;color:#18344e;padding:22px 15px;border-left:1px solid #dce9f6}.brand{display:flex;gap:12px;align-items:center;padding:0 5px 24px;border-bottom:1px solid #d5e4f3}.logo{width:45px;height:45px;border-radius:13px;background:#d9ebfc;color:#3d78b0;display:grid;place-items:center;font-size:23px}.brand h1{font-size:16px;margin:0 0 5px}.brand small{color:#405c76;font-weight:600}.nav{padding-top:20px;display:grid;gap:7px}.nav button{background:transparent;color:#29465f;text-align:right;font-weight:700}.nav button.active,.nav button:hover{background:#d5e9fc;color:#123f6b;font-weight:800}.nav .ico{display:inline-block;width:27px}.side-note{font-size:11px;color:#718ba4;line-height:1.9;margin:28px 8px}.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.pill{background:#e7f6ef;color:var(--green);padding:7px 10px;border-radius:20px;font-size:12px}.content{padding:28px;max-width:1400px;margin:auto}.welcome{background:linear-gradient(115deg,#e8f4ff,#d9ebfc);color:#294660;border:1px solid #d5e7f8;border-radius:18px;padding:25px 28px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.welcome h2{margin:0 0 10px;font-size:24px}.welcome p{margin:0;color:#334f69;line-height:1.8;font-weight:500}.welcome .big{font-size:48px;opacity:.7;color:#76a9d8}.welcome-art{width:230px;max-width:34%;flex:0 0 230px}.welcome-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px rgba(41,76,108,.08))}strong{color:#172b40}label{color:#20384f}input,select{color:#172b40}button{font-weight:800}.top small{color:#40566c;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px}.stat .label{font-size:13px;color:#344b61;font-weight:700}.stat strong{display:block;font-size:27px;margin:12px 0 5px}.stat small{color:#465b70;font-weight:500}.panel{margin-bottom:18px}.panel h3{margin:0 0 8px;font-size:17px}.sub{font-size:13px;color:#40566c;line-height:1.8;margin:0 0 16px;font-weight:500}.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.drop{border:2px dashed #b8cce0;border-radius:13px;padding:25px;text-align:center;background:#f9fbfe}.drop .symbol{font-size:34px;color:var(--blue)}.drop p{color:var(--muted);font-size:13px;line-height:1.8}.primary{background:#6ba6df;color:white}.secondary{background:#eaf1f8;color:#204b72}.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.search{border:1px solid #ced9e5;border-radius:9px;padding:11px;background:white;min-width:0;width:100%}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{padding:12px 14px;border-radius:10px;background:#fff7e6;color:#79510b;font-size:12px;line-height:1.8;margin-top:12px}.success{background:#eaf8f1;color:#166746}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line)}th{background:#eaf1f8;color:#20384f;font-weight:800}td.empty{text-align:center;color:var(--muted);padding:25px}.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#fff0d7;color:#885400;font-size:11px}.hidden{display:none!important}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.section-title h2{margin:0;font-size:22px}.foot{font-size:11px;color:#40566c;text-align:center;padding:18px;font-weight:600}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:12px}.brand{padding-bottom:12px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px}.nav button{font-size:12px;padding:9px}.side-note{display:none}.top{padding:0 16px}.content{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.welcome h2{font-size:20px}.welcome .big{display:none}.welcome-art{width:155px;flex-basis:155px}}@media(max-width:480px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.top{height:60px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}}
 
 /* Login */
@@ -31,6 +33,37 @@
 /* Layout */
 
 </style></head><body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-logo">⌂</div>
+      <h1 class="login-title">منصة إدارة إيواءات دير البلح</h1>
+      <p class="login-subtitle">نظام إدارة وتدقيق بيانات الأسر</p>
+    </div>
+    <form class="login-form" id="loginForm" onsubmit="return false;">
+      <div id="loginError" class="login-error hidden"></div>
+      <div class="login-field">
+        <label for="username">اسم المستخدم</label>
+        <div class="login-input-wrapper">
+          <input type="text" id="username" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+        </div>
+      </div>
+      <div class="login-field">
+        <label for="password">كلمة المرور</label>
+        <div class="login-input-wrapper">
+          <input type="password" id="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+          <button type="button" class="password-toggle" onclick="togglePassword()">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="login-button" id="loginBtn">
+        <span id="loginBtnText">تسجيل الدخول</span>
+      </button>
+    </form>
+    <div class="login-footer"><p>© 2026 منصة إدارة إيواءات دير البلح</p></div>
+  </div>
+</div>
+
 
 <div id="appShell" class="shell hidden"><aside class="side"><div class="brand"><div class="logo">⌂</div><div><h1>إدارة إيواءات دير البلح</h1><small>منصة تدقيق الكشوفات</small></div></div><nav class="nav"><button class="active" data-page="dashboard"><span class="ico">▦</span>لوحة التحكم</button><button data-page="process"><span class="ico">⇧</span>رفع وتدقيق الكشوفات</button><button data-page="duplicates"><span class="ico">⧉</span>السجلات المكررة</button><button data-page="names"><span class="ico">♙</span>الأسماء غير الرباعية</button><button data-page="phones"><span class="ico">▯</span>تدقيق الهواتف</button><button data-page="reports"><span class="ico">▤</span>التقارير والتصدير</button><button data-page="settings"><span class="ico">⚙</span>الإعدادات</button></nav><div class="side-note">نسخة تشغيل محلية<br>تُعالج الملفات داخل المتصفح ولا ترفعها إلى خادم.</div></aside>
 <main class="main"><header class="top"><div><strong id="topTitle">لوحة التحكم</strong><br><small>منصة إدارة بيانات الأسر النازحة</small></div><div style="display:flex;gap:10px;align-items:center"><span class="pill" id="loggedUser">● جاهز لاستيراد ملف</span><button class="danger" style="padding:7px 12px;font-size:12px" onclick="logout()">تسجيل الخروج</button></div></header><div class="content">
